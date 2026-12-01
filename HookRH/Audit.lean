@@ -1,3 +1,4 @@
+import HookRH.UpperBoundPlaces
 import HookRH.OneRowHooks
 import HookRH.HeckeRatioPlaces
 import HookRH.LiftCostPlaces
@@ -100,3 +101,7 @@ import HookRH.Radial
 #print axioms HookRH.hookNumber_descentPair_eq_prod_factorial
 #print axioms HookRH.jetSize_eq_log_hookProd
 #print axioms HookRH.localDirection_none_eq
+#print axioms HookRH.UpperBoundPlaces.log_invGainFactor_eq
+#print axioms HookRH.UpperBoundPlaces.log_norm_invGainFactor
+#print axioms HookRH.UpperBoundPlaces.log_invGainFactor_add_sum_eq_zero
+#print axioms HookRH.UpperBoundPlaces.exists_family_localGramLe
