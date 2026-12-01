@@ -65,6 +65,8 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredWeil.lean` | the adelic Weil representation in the homogeneous coordinates: tensor products agree (`tmul_modelEquiv`), `modelEquiv` intertwines the Heisenberg operators (`modelEquiv_heisenbergOp`), the adelic unitary group acts by the same block-diagonal matrices (`adeleMatrix_mulVec_centredSum`), `ω(g)` splits as the transported real Weil operator `relWeil` tensored with the finite one (`omega_tmul`), and the theta functional takes the same values (`theta_tmul_modelEquiv`) |
 | `HookRH/CentredJets.lean` | two results of the GRH formalisation's `ThetaJets` restated in the homogeneous coordinates: rational vectors (`vecAtPoint_eq_centredSum`, with `centredImage γ = κ̄⁻¹ · τ(γ)`, the same scale at every place) and the translation law for theta functions (`centredTheta_translate_finiteImage`, with the relative scales moved into the form `B_D = ∑ ρ_τ⁻² l̄ z`), plus the product formula on rational vectors (`beta_centredImage_mul_finite_eq_one`) |
 | `HookRH/CentredWeights.lean` | the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ` of the GRH formalisation split into a mean, moved by the tower (`mean_liftWeight`), and a centred part, the same at every stage `j` (`centre_liftWeight`, `liftWeight_eq_mean_add_centre`) |
+| `HookRH/CentredIntegrated.lean` | the integrated action `v ⊗ f` (`New.Space.integrated`) in the homogeneous coordinates: `centredIntegrated` over `centredSum` agrees with it along `modelEquiv` (`centredIntegrated_modelEquiv`); the real coordinate `centredCoord y = y_∞ / κ̄`, one scale for all places, with `relInv (centredCoord y) = realCoord y`; the Heisenberg action (`rho_centredIntegrated`) and the Weil action (`omega_centredIntegrated`) on `v ⊗ f` in these coordinates |
+| `HookRH/CentredTwists.lean` | the determinant twists `∏_w (det y_w)^{γ_w}` of `New.realPairWeil`: a common integer shift of the weights is a power of the global character `∏_w det` (`realPairWeil_add_const`); the slice weight `targetWeight` and the lift weights along the tower differ from their base by such a shift (`realPairWeil_targetWeight`, `realPairWeil_neg_liftWeight`); the descent pair's exponent `detExp` is the same at every place (`detExp_descentPair_indep`), so its twist is a global character (`realPairWeil_detExp_descentPair`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -78,7 +80,7 @@ In the GRH formalisation the Fock space attached to a hermitian space is the ade
 every infinite place (`New.realSigns` ignores the place) and a finite one. The identification is
 multiplication by `New.WeilData.scaleIdele`, whose infinite components
 `κ_w = (2π Im Φ_w(ȷ))^{-1/2}` depend on the place. The place weights `γ_w` of the Weil
-representation are a second source of place dependence, not yet treated.
+representation are a second source of place dependence (items 7 and 8 below).
 
 Done so far:
 
@@ -113,9 +115,31 @@ Done so far:
 6. `HookRH/StaircaseColumns.lean` reads the diagram `μ⁻_j` off the GRH formalisation's own
    `descentPair`: it is the staircase assumed in `RelativeFockBridge.lean` and `Radial.lean`, and it
    does not depend on the place.
+7. `HookRH/CentredIntegrated.lean` restates the integrated action `v ⊗ f = ∫ v(x) ϱ(x) f dx`
+   (`New.Space.integrated`), through which the proof builds its vectors from archimedean Fock
+   vectors. Over `centredSum` it is the same operator (`centredIntegrated_modelEquiv`), and an
+   adelic Heisenberg operator `ϱ(y)` acts on it through `y_∞ / κ̄`, one scale for all places,
+   instead of `New.realCoord y = y_∞ / κ_w` (`rho_centredIntegrated`); the Weil representation acts
+   through `relWeil` (`omega_centredIntegrated`).
+8. `HookRH/CentredTwists.lean` treats the place weights `γ_w` of `New.realPairWeil`. They are
+   integer exponents of unit-modulus determinants, so they cannot be centred like the scales: the
+   mean is not an integer in general and fractional powers of `det` have no canonical branch. What
+   carries over is the common part: shifting all weights by one integer multiplies the action by a
+   power of the global character `∏_w det` (`realPairWeil_add_const`). The tower moves the lift
+   weights by `j Δ` at every place, so it changes the twist only by that character
+   (`realPairWeil_neg_liftWeight`), and the descent pair's exponent `detExp` is a function of the
+   column counts, which `StaircaseColumns.lean` shows are the same at every place: its twist has no
+   place-dependent part at all (`realPairWeil_detExp_descentPair`).
 
-Still to do: treat the place weights `γ_w`, restate the other files that use `New.adelicSum`, and
-prove the relative moment identity (`ArchimedeanMellinBridge`). The GRH formalisation itself is not
+The proof proper (`New`) uses `New.adelicSum` directly only in `New/Determinant/Exchange/RealVectors.lean`,
+inside a change of variables where `New.realCoord (adelicSum y) = y.1` cancels the scales; no
+place-dependent statement leaves that proof, so it needs no restatement.
+
+Still to do: the place weights that are not common shifts, such as the weight `c_τ` of the
+character in `rowLength τ = c_τ − z` (`New/OneLift/HeckeValues/CharacterLiftNorm.lean`; the `z` is a
+common shift), the remaining `Lib/Weil` files that use
+`New.adelicSum` (`ProductsAndTransport`, `AdelicRepresentation`, `RealTheta`, ...), and the
+relative moment identity (`ArchimedeanMellinBridge`). The GRH formalisation itself is not
 modified.
 
 The files above import modules of the GRH formalisation, including some from `New`, and their
