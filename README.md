@@ -1,0 +1,58 @@
+# Hook-RH
+
+The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
+([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
+commit [`5621350`](https://github.com/leanprover-community/riemann-hypothesis/commit/56213504fa5f5b758a85fd6d8aa19df1db58ce1b))
+are products of hook lengths.
+
+`New.hookNumber κ N` is the Fock (Fischer) norm over ℤ of a product of leading principal minors,
+`P_κ = ∏_τ ∏_{h < N_τ} Δ_{τ,h}^{κ_τ(h)}`. The GRH proof uses it only through `hookNumber_pos` and
+`hookNumber_le`. This repository proves its value:
+
+```lean
+theorem HookRH.hookNumber_eq_prod_hookProd (κ : Φ → ℕ → ℕ) (N : Φ → ℕ) :
+    New.hookNumber κ N = ∏ τ, (HookRH.hookProd (rowLen (κ τ) (N τ)) : ℤ)
+
+theorem HookRH.fockHookStatement : FockHookStatement
+-- hookNumber κ N * ∏_τ ∏_{i<j} (β_i − β_j) = ∏_τ ∏_i β_i!,  β_i = λ_τ(i) + N_τ − 1 − i
+```
+
+## Layout
+
+| file | content |
+|---|---|
+| `HookRH/Fock/Basic.lean` | the Fischer pairing, adjunctions, row operators, derivations of determinants |
+| `HookRH/SorryAnalysis.lean` | the tactic `sorry_analysis` and its axiom (see below) |
+| `HookRH/Fock/Cayley.lean` | the column step: `det(∂)` adjoint to `det X`, raising operators, uniqueness |
+| `HookRH/Fock/CayleyConst.lean` | the Cayley constant `∏_i (μ_i + n − i)`, as a count |
+| `HookRH/Fock/HookIdentity.lean` | the Fock hook identity for one matrix (`HookRH.Fock.fischer_hwv_eq_hookProd`) |
+| `HookRH/Tableaux/Hooks.lean` | hook products and Frobenius's identity |
+| `HookRH/ColourSplit.lean` | the Fock norm is multiplicative over places |
+| `HookRH/Bridge.lean` | the bookkeeping to `New.hookNumber`: pairings over ℤ and ℚ, one place, the places, the beta-number form |
+| `HookRH/RelativeFock.lean` | relative coordinates across the infinite places: centring, product one, relative Mellin moments, their nesting |
+| `HookRH/RelativeFockBridge.lean` | the proposed moment identity for the polynomial-weighted Gaussian Fock space (`ArchimedeanMellinBridge`), stated as a proposition, not proved |
+| `HookRH/Audit.lean` | `#print axioms` for the main results |
+| `paper/fock_hook_identity.tex` | a short paper (draft; compile with `xelatex` or `lualatex`) |
+
+The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti).
+
+## Axioms
+
+`fockHookStatement` depends on `propext`, `Classical.choice`, `Quot.sound` and
+`HookRH.sorryAnalysisAx`: one classical analysis step, the uniqueness of highest-weight vectors
+(`HookRH.Fock.hwv_unique`, by density of the Gauss decomposition), is stated with the tactic
+`sorry_analysis` and not yet formalised. Nothing else is assumed. The value of the Cayley constant
+at the identity (`HookRH.Fock.evalI_detD_hwv_mul_det`) and the multiplicativity over places use the
+standard axioms only.
+
+## Building
+
+The GRH formalisation is pinned at commit `56213504fa5f5b758a85fd6d8aa19df1db58ce1b` (`lakefile.toml`). Lean `v4.37.0-rc1` and
+Mathlib `31ce06ea` are its pins.
+
+```bash
+lake exe cache get
+lake build
+lake env lean HookRH/Audit.lean
+```
+

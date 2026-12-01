@@ -1,0 +1,21 @@
+name = "HookRH"
+version = "0.1.0"
+description = "The Fock hook identity for the hook numbers of the GRH formalisation (leanprover-community/riemann-hypothesis)"
+defaultTargets = ["HookRH"]
+# Mathlib is built for the module system and these files are not: silence the per-import warning.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+# The GRH formalisation, which defines `New.hookNumber`.
+[[require]]
+name = "GRH"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "56213504fa5f5b758a85fd6d8aa19df1db58ce1b"
+
+[[lean_lib]]
+name = "HookRH"

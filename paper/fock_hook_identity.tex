@@ -1,0 +1,337 @@
+% Draft. Compile with xelatex or lualatex (the Lean excerpts use Unicode).
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}[2]{\langle #1,#2\rangle_{F}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[Hook numbers in a formal proof of GRH]{Hook numbers in a formal proof of GRH:\\ a Lean-checked closed form}
+\author{DRAFT}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+In the Lean formalization of the generalized Riemann hypothesis for Dirichlet $L$-functions
+(\texttt{leanprover-community/riemann-hypothesis}, commit \texttt{5621350}), the weights of the auxiliary forms enter
+through an integer $\mathrm{hk}(\kappa,N)$, the Fischer norm of a product of leading principal
+minors. The proof uses only that $\mathrm{hk}>0$ and that $\mathrm{hk}\le (L^L)^3$. We show that
+$\mathrm{hk}(\kappa,N)$ is the product of the hook lengths of the Young diagrams that $\kappa$
+encodes, and we derive closed forms for the hook numbers that occur in the proof. The statement is
+formalized in Lean~4 about the GRH formalisation's own definition (\texttt{Hook-RH}, which depends
+only on that formalisation), modulo one classical analytic lemma, the uniqueness of highest-weight vectors,
+which is stated and isolated by name.
+\end{abstract}
+
+\maketitle
+
+\section{Context}\label{sec:context}
+
+This note grew out of an attempt to reorganise the archimedean side of the GRH formalisation
+around a second, \emph{relative} Fock space, normalised across the infinite places. Its
+combinatorics should be clearer than that of the Gram determinants the proof actually manipulates.
+We record the idea, what it can and cannot do, and how the result below fits into it.
+
+\subsection*{Normalising the absolute values at the archimedean places}
+Let $f$ be the number of infinite places $v$, and let $x=(x_v)_v$ be logarithmic sizes, one per
+place. Remove their common scale:
+\[
+\tilde x_v=x_v-\frac1f\sum_w x_w,\qquad \sum_v\tilde x_v=0,\qquad \prod_v e^{\tilde x_v}=1 .
+\]
+The norm-one coordinates $e^{\tilde x_v}$ are unchanged by a common translation $x_v\mapsto x_v+c$.
+On the stage-$q$ staircase of the proof, $q=m-j$, the local highest-weight polynomial is
+\[
+P_q(Z)=\Delta_q(Z)^{B}\prod_{1\le h<q}\Delta_h(Z)^{g-1},\qquad g=\mathrm{gap},\quad
+B=\mathrm{halfGap}-t/2-1 .
+\]
+This is the polynomial $v_{\mu^-_j}$ below, whose beta-numbers form the progression
+$B+g u$, $u<q$.
+
+\subsection*{The relative Fock space}
+At each complex place take a standard complex Gaussian matrix $Z_v$, which is the Bargmann--Fock
+measure of the Fischer pairing (Section~\ref{sec:readings}). Weight the product measure by
+$\prod_v|P_q(Z_v)|^2$. The radial coordinates are the squared diagonal entries $r_{u,v}$ of the $QR$
+factor of $Z_v$; their logarithms are centred across places, not across $u$. The proposal is that,
+for the weighted measure,
+\[
+\frac{\displaystyle\int\prod_v|P_q(Z_v)|^2\;\exp\Bigl(\sum_{u,v}\tilde\eta_{u,v}\log r_{u,v}\Bigr)d\mu}
+{\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
+=\prod_{u<q}\prod_v\frac{\Gamma(a_u+\tilde\eta_{u,v})}{\Gamma(a_u)},\qquad a_u=B+1+g u .
+\]
+In the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage
+$q+1$ multiplies stage $q$ by the factor at $u=q$. Centring removes the first cumulant, so the
+relative radial coordinates are, to second order, Gaussian with covariance
+$\sum_u\psi'(a_u)\,(I-\tfrac1f J)$, where $J$ is the all-ones matrix.
+
+\subsection*{Why it has clearer combinatorial properties}
+Every quantity becomes a product of Gamma values along arithmetic progressions of step $g$, and those
+are Barnes functions:
+\begin{itemize}
+\item Normalise $\Gamma_2(\cdot\mid1,g)$ by $\Gamma_2(z+g)=\Gamma_2(z)/\Gamma(z)$. Then
+$\prod_{u<q}\Gamma(z+gu)=\Gamma_2(z\mid1,g)/\Gamma_2(z+qg\mid1,g)$.
+\item Since $g$ is an integer, Gauss multiplication rewrites this as Barnes $G$ values sampled on a
+grid of spacing $1/g$.
+\item Over the chain of lifts the stages nest, so the product over $j$ is a triple gamma
+$\Gamma_3(\cdot\mid 1,g,g)$.
+\end{itemize}
+In short: one Gamma per box, a $G$ (or $\Gamma_2$) per diagram, a $\Gamma_3$ per chain. For integer
+shifts $\delta$ the moments are ratios of hook products, $H(\lambda+\delta)/H(\lambda)$, which are
+purely combinatorial. The denominator of the relative moment is the hook number itself: by the
+Bargmann--Fock reading, $\int|P_q|^2d\mu=\mathrm{hk}(\mu^-_j)$. Theorem~\ref{thm:main} evaluates it
+as a hook product, in closed form (Section~\ref{sec:consequences}); this is the algebraic part of the proposal that is
+proved here.
+
+\subsection*{What the normalisation does not do}
+It is a reorganisation of the archimedean data, not an improvement of the arithmetic estimates.
+\begin{itemize}
+\item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
+over all places is already $1$. The proof's height budget (\lean{HeightLe}) is a sum of
+place-by-place excesses, and it already optimises over a free scalar normalisation. Rescalings that
+do not depend on the twist cancel in the ratios the proof uses.
+\item \emph{Unit-modulus phases are invisible.} Every quantity bounded is a Gram determinant or a
+squared absolute value, so a phase on rows or columns of the frame matrices changes no term. A
+transcendental phase, for instance Hardy's $e^{i\theta(t)}$, would moreover destroy the $\ell$-adic
+height bounds.
+\item \emph{The fluctuations are negligible at the actual parameters.} With $a_u\approx g(u+\tfrac12)$
+the variance is of order $(\log q)/g$, astronomically small. The content is in the main term, which
+is linear in $g$ and Barnes-exact.
+\end{itemize}
+
+\subsection*{Status}
+The centring, the product-one property, translation invariance and the nesting of stages are proved
+in Lean (\lean{HookRH/RelativeFock.lean}, standard axioms only). The moment identity itself (\lean{ArchimedeanMellinBridge},
+\lean{HookRH/RelativeFockBridge.lean}) is a stated proposition, not proved. Its denominator is the subject of this note: Theorem~\ref{thm:main} identifies
+$\int|P|^2\,d\mu$, read through the Fischer pairing, with a product of hook lengths. That theorem is
+proved in Lean for the GRH formalisation's own \lean{New.hookNumber}.
+
+\section{The object}
+
+Let $\sigma$ be a set of variables. The \emph{Fischer} (Bargmann--Fock) pairing on
+$\mathbb{Q}[x_v : v\in\sigma]$ is
+\[
+\F{p}{q}=\sum_{\alpha}\alpha!\,p_\alpha\,q_\alpha=p(\partial)\,q\big|_{0},\qquad \alpha!=\prod_v \alpha_v!.
+\]
+Let $\Phi$ be a finite set (the \emph{places}, or colours), $N\colon\Phi\to\mathbb{N}$, and
+$\kappa\colon\Phi\times\mathbb{N}\to\mathbb{N}$. For each $\tau\in\Phi$ take an array of variables
+$x_{(\tau,a),b}$ with rows $a<N_\tau$ and columns $b\in\mathbb{N}$, and let $\Delta_{\tau,h}$ be the
+leading $h\times h$ minor of block $\tau$. The \emph{highest-weight polynomial} and the \emph{hook
+number} are
+\[
+P_\kappa=\prod_{\tau\in\Phi}\ \prod_{h<N_\tau}\Delta_{\tau,h}^{\kappa_\tau(h)},\qquad
+\mathrm{hk}(\kappa,N)=\F{P_\kappa}{P_\kappa}\in\mathbb{Z}_{>0}.
+\]
+The number $\kappa_\tau(h)$ counts the columns of height $h$ of a Young diagram $\lambda_\tau$,
+whose rows are $\lambda_\tau(i)=\sum_{i<h<N_\tau}\kappa_\tau(h)$. In Lean this is
+\lean{New.hookNumber κ N} (\lean{src/Lib/GLn/SchurModule/Basic.lean}).
+
+\begin{remark}[Role in the GRH proof]
+$\mathrm{hk}$ normalizes the forms on $V^\circ$. For the diagram $\mu^-_j$ it is the frame constant
+in $\sum_T\langle\eta_T,\xi\rangle\eta_T=\mathrm{hk}^2\,\xi$ (\lean{GluingMaps.lean}), and it is the
+scalar by which Gram matrices are inverted (\lean{Dual.lean}, \lean{NormBound.lean}). The proof uses
+exactly two facts: \lean{hookNumber\_pos} and \lean{hookNumber\_le},
+$\mathrm{hk}\le (L^L)^3$ for diagrams with at most $L$ boxes in total.
+\end{remark}
+
+\section{The statement}
+
+For a partition $\lambda$, write $H(\lambda)=\prod_{\square\in\lambda}h(\square)$ for the product
+of its hook lengths, and $f^\lambda$ for the number of standard tableaux of shape $\lambda$.
+
+\begin{theorem}[Fock hook identity]\label{thm:main}
+$\displaystyle \mathrm{hk}(\kappa,N)=\prod_{\tau\in\Phi}H(\lambda_\tau)$.
+Equivalently, with beta-numbers $\beta^\tau_i=\lambda_\tau(i)+N_\tau-1-i$,
+\[
+\mathrm{hk}(\kappa,N)\cdot\prod_\tau\prod_{i<j}\bigl(\beta^\tau_i-\beta^\tau_j\bigr)=\prod_\tau\prod_i\beta^\tau_i!\,.
+\]
+\end{theorem}
+
+Both forms are proved in Lean, about the GRH formalisation's own \lean{New.hookNumber}
+(repository \texttt{Hook-RH}, module \lean{HookRH.Bridge}); the second one without division:
+\begin{Verbatim}[fontsize=\small,frame=single]
+def FockHookStatement : Prop :=
+  ∀ (Φ : Type) [Fintype Φ] [DecidableEq Φ] (κ : Φ → ℕ → ℕ) (N : Φ → ℕ),
+    New.hookNumber κ N * ((∏ τ, betaVand (κ τ) (N τ) : ℕ) : ℤ)
+      = ((∏ τ, betaFact (κ τ) (N τ) : ℕ) : ℤ)
+
+theorem fockHookStatement : FockHookStatement
+theorem hookNumber_eq_prod_hookProd (κ : Φ → ℕ → ℕ) (N : Φ → ℕ) :
+    New.hookNumber κ N = ∏ τ, (HookRH.hookProd (rowLen (κ τ) (N τ)) : ℤ)
+\end{Verbatim}
+Here \lean{rowLen κ N i} $=\sum_{i<h<N}\kappa(h)$, and \lean{betaVand}, \lean{betaFact} are
+$\prod_{i<j}(\beta_i-\beta_j)$ and $\prod_i\beta_i!$.
+For one matrix ($|\Phi|=1$) the identity reads:
+\begin{Verbatim}[fontsize=\small,frame=single]
+theorem HookRH.Fock.fischer_hwv_eq_hookProd : ∀ (n : ℕ) (ν : Fin n → ℕ), Antitone ν →
+    fischer (hwv ν) (hwv ν) = (hookProd ν : ℚ)
+\end{Verbatim}
+where \lean{hwv ν} $=\prod_i \Delta_{i+1}^{\nu_i-\nu_{i+1}}$ on the generic $n\times n$ matrix.
+
+\begin{corollary}
+$f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$ \quad(\lean{fSYT\_mul\_fischer\_hwv}).
+\end{corollary}
+
+\section{One number, several readings}\label{sec:readings}
+
+The same integer $\mathrm{hk}(\lambda)=\|v_\lambda\|^2$ (one colour, $v_\lambda=P_\kappa$) has the
+following equivalent descriptions. Each gives a different meaning to Theorem~\ref{thm:main}. The
+last column says what is in Lean.
+
+\medskip
+\noindent\begin{tabular}{p{0.2\textwidth}p{0.47\textwidth}p{0.23\textwidth}}
+\hline
+Reading & $\mathrm{hk}(\lambda)$ equals & Lean\\\hline
+Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$ & definition (\lean{fockPairing}, \lean{fischer})\\
+Bargmann--Fock (Ginibre) & $\displaystyle\mathbb{E}\,|v_\lambda(Z)|^2$, $Z$ a matrix of i.i.d.\ standard complex Gaussians ($\mathbb{E}|z|^{2a}=a!$) & not formalized\\
+Hook product & $\prod_{\square\in\lambda}h(\square)$ & \lean{fischer\_hwv\_eq\_hookProd}\\
+Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$ & \lean{FockHookStatement}, \lean{frobenius}\\
+Tableaux & $|\lambda|!/f^\lambda$ & \lean{fSYT\_mul\_fischer\_hwv}\\
+Representations & $\|s_\lambda(X)\|^2/\dim V_\lambda=\prod(N+c(\square))\big/\tfrac{\prod(N+c(\square))}{H(\lambda)}$: $v_\lambda$ is the highest-weight matrix coefficient of $V_\lambda$ & not formalized\\
+Cayley--Capelli & $\prod$ over columns of the eigenvalues $\prod_i(\mu_i+n-i)$ of $\det(\partial)\det X$ on highest-weight vectors & \lean{cayleyConst}\\
+Evaluation at $I$ & product over columns of $\bigl(\det(\partial)(v_\mu\det X)\bigr)(I)$, a signed count of permutations & \lean{evalI\_detD\_hwv\_mul\_det}\\
+\hline
+\end{tabular}
+
+\medskip
+\noindent\emph{Fischer vs.\ Bargmann--Fock.} On polynomials with real coefficients,
+$\F{p}{q}=\pi^{-d}\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,e^{-|z|^2}\,dz$, since the monomials are
+orthogonal for both and $\pi^{-1}\int|z|^{2a}e^{-|z|^2}dz=a!$ \cite{Ba,Fi}. So
+Theorem~\ref{thm:main} is a moment identity for the complex Ginibre ensemble,
+\[
+\mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
+\]
+whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$. The Lean development works throughout with
+the Fischer form, which needs no analysis. The Gaussian reading is the one in which the frame
+constants of the GRH proof are mean squares.
+
+\noindent\emph{Fock vs.\ Fischer, in the proof.} The adjunctions $x_v^*=\partial_v$ and
+$\det X^*=\det(\partial)$ are the Fischer reading. The uniqueness step is the representation-theoretic
+reading, where $v_\lambda$ spans the $N^-\times N^+$-invariants of weight $(\lambda,\lambda)$. The
+constant is computed in the combinatorial reading.
+
+\section{The proof}
+
+\subsection*{Reductions}
+(i) \emph{Colours.} The blocks use disjoint variables, so $\F{\prod_\tau p_\tau}{\prod_\tau p_\tau}
+=\prod_\tau\F{p_\tau}{p_\tau}$. (ii) \emph{One square matrix.} The Fischer pairing is invariant under
+injective renaming of variables (\lean{fischer\_rename}); a diagram with $\ell(\lambda)<n$ only uses
+the top-left $\ell\times\ell$ block (\lean{hwv\_of\_last\_eq\_zero}), and $H$ ignores empty rows.
+Theorem~\ref{thm:main} then follows by induction on columns from the next proposition, since adding a
+full first column to $\mu$ multiplies $H$ by $\prod_i(\mu_i+n-i)$ (\lean{hookProd\_add\_one}).
+
+\begin{proposition}[Column step]\label{prop:step}
+For $\mu$ with at most $n$ rows,
+$\|v_\mu\det X\|_F^2=\prod_{i=0}^{n-1}(\mu_i+n-i)\cdot\|v_\mu\|_F^2$
+\quad(\lean{fischer\_hwv\_mul\_det\_eq}).
+\end{proposition}
+
+\begin{proof}[Proof outline]
+\emph{Adjunction.} $\det(\partial)=\sum_\sigma\sgn\sigma\prod_i\partial_{\sigma(i),i}$ is adjoint to
+multiplication by $\det X$ (\lean{fischer\_det\_mul}), so
+$\|v_\mu\det X\|^2=\F{v_\mu}{Q}$ with $Q=\det(\partial)(v_\mu\det X)$.
+
+\emph{Raising operators.} Let $L_{ab}=\sum_j x_{aj}\partial_{bj}$ and
+$R_{ab}=\sum_i x_{ia}\partial_{ib}$. For $a<b$ they kill every leading minor; $L_{aa},R_{aa}$ act on
+$v_\mu$ by $\mu_a$. Since $L_{ab}^*=L_{ba}$ and $L_{ba}$ is a derivation killing $\det X$, pairing
+against arbitrary $g$ shows that $Q$ is killed by the raising operators and has weight $\mu$
+(\lean{polar\_cayley\_of\_lt}, \lean{polar\_cayley\_self}). The pairing is non-degenerate
+(\lean{eq\_of\_fischer}).
+
+\emph{Uniqueness (analytic input).} A polynomial of bi-weight $\mu$ killed by the raising operators
+is a multiple of $v_\mu$ (\lean{hwv\_unique}). Classical proof: invariance under unitriangular
+matrices and density of the Gauss decomposition $X=LDU$ reduce it to diagonal matrices
+\cite{GW}. Hence $Q=\kappa(\mu)\,v_\mu$, and $\kappa(\mu)=Q(I)$ since $v_\mu(I)=1$.
+
+\emph{The constant is a count.} Translation by $I$ commutes with $\partial$, so $Q(I)=\Psi_{[n]}$,
+where for $R\subseteq[n]$ and a polynomial $G$,
+\[
+\Psi_R(G)=\sum_{\sigma\,\text{fixing }R^c}\sgn\sigma\cdot[x^{e_\sigma|R}]\,G(I+X),\qquad
+e_\sigma|R=\textstyle\sum_{i\in R}[\sigma(i),i].
+\]
+Expanding $\Delta_k(I+X)$ and splitting squarefree coefficients of products over subsets gives
+(\lean{psi\_shiftI\_lmin\_mul})
+\[
+\Psi_R\bigl(\Delta_k(I+X)\,G\bigr)=\sum_{A\subseteq R\cap[0,k)}|A|!\;\Psi_{R\setminus A}(G).
+\]
+By induction on the smallest element of $R$ (\lean{subset\_identity}), for any heights $h_p\le n$,
+\[
+\Psi_R\Bigl(\prod_p\Delta_{h_p}(I+X)\Bigr)=\prod_{r\in R}\Bigl(\#\{p:h_p>r\}+\#\{j\in R:j>r\}\Bigr).
+\]
+For $v_\mu\det X$, row $r$ meets $\mu_r+1$ minors and $n-1-r$ rows lie below it, so
+$Q(I)=\prod_r(\mu_r+n-r)$ (\lean{evalI\_detD\_hwv\_mul\_det}).
+\end{proof}
+
+\begin{remark}
+The constant $\prod_r(\mu_r+n-r)$ is a Cayley--Capelli eigenvalue, cf.\ \cite{CSS,FK}; the count
+above avoids the Capelli identity. The step requires the new column to be the tallest one: adding a
+column of height $h<\ell(\mu)$ does not give a multiple of $v_\mu$ (checked exactly).
+\end{remark}
+
+\section{Consequences for the GRH proof}\label{sec:consequences}
+
+\begin{enumerate}
+\item \emph{Exact constants.} $\mathrm{hk}=\prod_\tau H(\lambda_\tau)$ replaces the black box. For
+the diagrams $\mu^-_j$, whose beta-numbers form the progression $B,B+g,\dots,B+(q-1)g$ with
+$q=m-j$, $g=\mathrm{gap}$, $B=\mathrm{halfGap}-t/2-1$ and $f=|\Phi|$,
+\[
+\mathrm{hk}(\mu^-_j)\cdot\Bigl(g^{\binom{q}{2}}\prod_{v<q}v!\Bigr)^{f}=\Bigl(\prod_{u<q}(B+g u)!\Bigr)^{f},
+\]
+a ratio of Barnes-type products.
+\item \emph{A sharper bound.} $\mathrm{hk}=|\lambda|!/f^\lambda\le |\lambda|!\le L!$ per place,
+against $(L^L)^3$.
+\item \emph{Arithmetic.} Only primes up to the largest hook length divide $\mathrm{hk}$, hence only
+those primes occur in the denominators of the dual bases of \lean{Dual.lean}.
+\end{enumerate}
+None of these is needed for the conclusion of the GRH proof, which only uses positivity and an
+upper bound absorbed into $\exp(x^{999})$.
+
+\section{Formalization status}
+
+\begin{tabular}{p{0.52\textwidth}p{0.4\textwidth}}
+\hline
+Statement & Status\\\hline
+Adjunction, raising and weight lemmas & proved; standard axioms only\\
+$Q(I)=\prod_r(\mu_r+n-r)$ & proved; standard axioms only\\
+Uniqueness \lean{hwv\_unique} & stated; axiom \lean{HookRH.sorryAnalysisAx}\\
+Column step, Theorem~\ref{thm:main} for one matrix & proved, using the line above\\
+Colour multiplicativity & proved; standard axioms only\\
+Transfer to \lean{New.hookNumber} (colours, $\mathbb{Z}\to\mathbb{Q}$, conventions); \lean{fockHookStatement} & proved (\texttt{Hook-RH}), using the uniqueness line\\
+\hline
+\end{tabular}
+
+\medskip
+\noindent All file paths and declaration names of the GRH formalisation refer to commit
+\texttt{56213504fa5f5b758a85fd6d8aa19df1db58ce1b} of \texttt{leanprover-community/riemann-hypothesis}, the commit
+\texttt{Hook-RH} builds against. \lean{HookRH.sorryAnalysisAx} is the axiom behind the tactic \lean{sorry\_analysis}; it is
+used once, and \lean{\#print axioms} lists it for every dependent theorem. Code: \texttt{Hook-RH}, modules \lean{HookRH.Fock.Cayley},
+\lean{HookRH.Fock.CayleyConst}, \lean{HookRH.Fock.HookIdentity}, \lean{HookRH.ColourSplit} and
+\lean{HookRH.Bridge}; its only dependency is the GRH formalisation.
+
+\begin{thebibliography}{9}
+\bibitem{Ba} V.~Bargmann, \emph{On a Hilbert space of analytic functions and an associated integral
+transform}, Comm.\ Pure Appl.\ Math.\ 14 (1961).
+\bibitem{Fi} E.~Fischer, \emph{Über die Differentiationsprozesse der Algebra}, J.\ reine angew.\
+Math.\ 148 (1918).
+\bibitem{CSS} S.~Caracciolo, A.~D.~Sokal, A.~Sportiello, \emph{Algebraic/combinatorial proofs of
+Cayley-type identities for derivatives of determinants and pfaffians}, Adv.\ Appl.\ Math.\ 50 (2013).
+\bibitem{FK} J.~Faraut, A.~Korányi, \emph{Analysis on Symmetric Cones}, Oxford, 1994.
+\bibitem{FRT} J.~S.~Frame, G.~de~B.~Robinson, R.~M.~Thrall, \emph{The hook graphs of the symmetric
+group}, Canad.\ J.\ Math.\ 6 (1954).
+\bibitem{GW} R.~Goodman, N.~R.~Wallach, \emph{Symmetry, Representations, and Invariants}, Springer, 2009.
+\bibitem{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford, 1995.
+\end{thebibliography}
+
+\end{document}
