@@ -79,3 +79,6 @@ import HookRH.Radial
 #print axioms HookRH.GramPlaces.localGramLe_of_covolumeLe_of_indexLe
 #print axioms HookRH.GramPlaces.gram_product_formula
 #print axioms HookRH.GramPlaces.covolume_add_index_nonneg_basis
+#print axioms HookRH.GramPlaces.localClearedGramLe_completion
+#print axioms HookRH.GramPlaces.cleared_gram_product_formula
+#print axioms HookRH.GramPlaces.covolume_add_index_nonneg_places

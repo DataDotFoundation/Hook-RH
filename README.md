@@ -198,12 +198,15 @@ local twist (`1` at an archimedean place, `ξ_ι` at `ι`) and a local bound
 `|Gram(ξ_v)|_v ≤ e^{b_v}`; the covolume supplies the archimedean bounds and the index the finite ones,
 with total budget `c + 2δ` (`localGramLe_of_covolumeLe_of_indexLe`); and the conclusion of Theorem C
 is the product formula for the Gram determinant, `0 ≤ ∑_v b_v + b_vol`, with `b_vol` the height of
-the twist ratios `Z(1)/Z(ξ_ι)` (`gram_product_formula`). `covolume_add_index_nonneg_basis` is
-Theorem C, in this form, for a family that is already a basis.
+the twist ratios `Z(1)/Z(ξ_ι)` (`gram_product_formula`). A family is completed to a basis by vectors `z_i` with
+archimedean sizes `b_short` and finite denominators `γ_ι`; these enter as further local bounds and a
+local clearing factor `λ_v` (`1` at the archimedean places, `|γ_ι|^{2n'}` at `ι`,
+`localClearedGramLe_completion`), and `covolume_add_index_nonneg_places` proves the full Theorem C,
+`0 ≤ c + 2δ + n'(b_short + b_denom) + b_vol`, under the hypotheses of
+`TwistedLattice.covolume_add_index_nonneg`, as the product formula with clearing factors
+(`cleared_gram_product_formula`).
 
-Still to do in this direction: the completion of a family to a basis (the vectors `z_i` of
-`covolume_add_index_nonneg`, with their archimedean sizes and finite denominators as further local
-bounds); and the local factors themselves, at the archimedean places the Rallis products whose
+Still to do in this direction: the local factors themselves, at the archimedean places the Rallis products whose
 normalisation is the hook numbers (`New/Determinant/Chain/NormOfChain.lean`), at the finite places
 the valuations controlled by the prime sums.
 
