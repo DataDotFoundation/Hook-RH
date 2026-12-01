@@ -12,3 +12,4 @@ import HookRH.Radial
 import HookRH.CentredScaling
 import HookRH.CentredAdelicSum
 import HookRH.CentredFock
+import HookRH.CentredWeil

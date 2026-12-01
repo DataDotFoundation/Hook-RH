@@ -56,6 +56,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredScaling.lean` | a positive vector over the places as a common scale times a part of product one (`geomMean`, `rel`, `prod_rel`, `rel_smul`, `rel_eq_one_iff`) |
 | `HookRH/CentredAdelicSum.lean` | the scaling idele of the GRH formalisation's `New.adelicSum` in centred form: `κ_w = κ̄ · ρ_w` with `∏_w ρ_w = 1` (`adelicSum_equiv_fst`, `prod_relScale`, `relScale_eq`, `relScale_eq_one_iff`) |
 | `HookRH/CentredFock.lean` | the place-homogeneous identification: pull-back of a Heisenberg datum and its vacuum (`isVacuum_comap`); `centredSum`, an orthogonal sum for the adelic datum that is multiplication by `κ̄` at every infinite place (`centredSum_equiv_fst`), with the relative scales moved into the real datum (`relHeisenberg`, `relVac_apply`); and the isomorphism of the archimedean models (`modelEquiv`, `measurePreserving_relInv`) |
+| `HookRH/CentredWeil.lean` | the adelic Weil representation in the homogeneous coordinates: tensor products agree (`tmul_modelEquiv`), `modelEquiv` intertwines the Heisenberg operators (`modelEquiv_heisenbergOp`), the adelic unitary group acts by the same block-diagonal matrices (`adeleMatrix_mulVec_centredSum`), `ω(g)` splits as the transported real Weil operator `relWeil` tensored with the finite one (`omega_tmul`), and the theta functional takes the same values (`theta_tmul_modelEquiv`) |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
 
@@ -82,9 +83,15 @@ Done so far:
    place `w`), and transport along `D` is an isomorphism `modelEquiv` between the GRH
    formalisation's archimedean Fock model and the model of `relHeisenberg`.
 
-Still to do: show that the Weil action and the theta functional correspond under `centredSum`
-and `modelEquiv`, and treat the place weights `γ_w`. The GRH formalisation itself is not
-modified.
+3. `HookRH/CentredWeil.lean` shows that nothing of the adelic Weil representation changes in
+   these coordinates. Product vectors of `𝒮 V` agree (`tmul_modelEquiv`); `modelEquiv` intertwines
+   the Heisenberg operators; the adelic unitary group acts by the same block-diagonal matrices,
+   since `D` is a scalar on the block of each place; `ω(g)` acts on a product vector as
+   `relWeil(blockU g_∞) ⊗ ω_f(g_f)`, with `relWeil` the real Weil representation transported
+   along `D` (`omega_tmul`); and the theta functional takes the same values.
+
+Still to do: treat the place weights `γ_w`, and state the parts of the GRH proof that use these
+objects in the homogeneous coordinates. The GRH formalisation itself is not modified.
 
 Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
 their TauCeti dependencies, which have no prebuilt cache.

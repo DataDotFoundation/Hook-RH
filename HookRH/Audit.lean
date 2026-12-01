@@ -1,3 +1,4 @@
+import HookRH.CentredWeil
 import HookRH.CentredFock
 import HookRH.CentredAdelicSum
 import HookRH.Bridge
@@ -29,3 +30,8 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.relVac_apply
 #print axioms HookRH.CentredAdelicSum.modelEquiv
 #print axioms HookRH.CentredAdelicSum.measurePreserving_relInv
+#print axioms HookRH.CentredAdelicSum.tmul_modelEquiv
+#print axioms HookRH.CentredAdelicSum.modelEquiv_heisenbergOp
+#print axioms HookRH.CentredAdelicSum.adeleMatrix_mulVec_centredSum
+#print axioms HookRH.CentredAdelicSum.omega_tmul
+#print axioms HookRH.CentredAdelicSum.theta_tmul_modelEquiv
