@@ -5,7 +5,7 @@ structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`
 
 The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
 ([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
-commit [`5621350`](https://github.com/leanprover-community/riemann-hypothesis/commit/56213504fa5f5b758a85fd6d8aa19df1db58ce1b))
+commit [`1bdf7c8`](https://github.com/leanprover-community/riemann-hypothesis/commit/1bdf7c87d73f19f6bea0143f94fce7701e342d29))
 are products of hook lengths.
 
 `New.hookNumber κ N` is the Fock (Fischer) norm over ℤ of a product of leading principal minors,
@@ -116,7 +116,7 @@ measures or representation theory, and the consequences of §6.
 
 ## Building
 
-The GRH formalisation is pinned at commit `56213504fa5f5b758a85fd6d8aa19df1db58ce1b` (`lakefile.toml`). Lean `v4.37.0-rc1` and
+The GRH formalisation is pinned at commit `1bdf7c87d73f19f6bea0143f94fce7701e342d29` (`lakefile.toml`). Lean `v4.37.0-rc1` and
 Mathlib `31ce06ea` are its pins.
 
 ```bash
