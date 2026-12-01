@@ -55,6 +55,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/Radial.lean` | the radial/angular split `‖P‖² = ∏β_i! / ∏(β_i − β_j)` per place, and at integer centred shifts the radial ratio equals `RelativeFock.towerMellin` (`radial_ratio_eq_towerMellin`, `hookNumber_ratio_eq_towerMellin`) |
 | `HookRH/CentredScaling.lean` | a positive vector over the places as a common scale times a part of product one (`geomMean`, `rel`, `prod_rel`, `rel_smul`, `rel_eq_one_iff`) |
 | `HookRH/CentredAdelicSum.lean` | the scaling idele of the GRH formalisation's `New.adelicSum` in centred form: `κ_w = κ̄ · ρ_w` with `∏_w ρ_w = 1` (`adelicSum_equiv_fst`, `prod_relScale`, `relScale_eq`, `relScale_eq_one_iff`) |
+| `HookRH/CentredFock.lean` | the place-homogeneous identification: pull-back of a Heisenberg datum and its vacuum (`isVacuum_comap`); `centredSum`, an orthogonal sum for the adelic datum that is multiplication by `κ̄` at every infinite place (`centredSum_equiv_fst`), with the relative scales moved into the real datum (`relHeisenberg`, `relVac_apply`); and the isomorphism of the archimedean models (`modelEquiv`, `measurePreserving_relInv`) |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
 
@@ -69,12 +70,21 @@ multiplication by `New.WeilData.scaleIdele`, whose infinite components
 `κ_w = (2π Im Φ_w(ȷ))^{-1/2}` depend on the place. The place weights `γ_w` of the Weil
 representation are a second source of place dependence, not yet treated.
 
-`HookRH/CentredAdelicSum.lean` is the first step: it splits `κ_w = κ̄ · ρ_w`, a common scale times
-a relative scale of product one, and rewrites `New.adelicSum` that way. The relative scale depends
-only on the ratios of the `Im Φ_w(ȷ)` and is trivial exactly when they are all equal. The next
-step is a homogeneous model, scaled by `κ̄` alone, with the `ρ_w` carried separately, together with
-proofs that the Weil action and the theta functional correspond. The GRH formalisation itself is
-not modified.
+Done so far:
+
+1. `HookRH/CentredAdelicSum.lean` splits `κ_w = κ̄ · ρ_w`, a common scale times a relative scale
+   of product one, and rewrites `New.adelicSum` that way. The relative scale depends only on the
+   ratios of the `Im Φ_w(ȷ)` and is trivial exactly when they are all equal.
+2. `HookRH/CentredFock.lean` builds the homogeneous identification `centredSum = adelicSum ∘ (D × id)`,
+   `D` the relative scaling by `ρ_w⁻¹`. It is an orthogonal sum for the adelic datum and, at every
+   infinite place, multiplication by `κ̄` alone. The relative scales now sit in the real datum
+   `relHeisenberg` (the standard one pulled back along `D`; its Gaussian has width `ρ_w` at
+   place `w`), and transport along `D` is an isomorphism `modelEquiv` between the GRH
+   formalisation's archimedean Fock model and the model of `relHeisenberg`.
+
+Still to do: show that the Weil action and the theta functional correspond under `centredSum`
+and `modelEquiv`, and treat the place weights `γ_w`. The GRH formalisation itself is not
+modified.
 
 Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
 their TauCeti dependencies, which have no prebuilt cache.

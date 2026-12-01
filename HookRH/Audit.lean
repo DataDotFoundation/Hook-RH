@@ -1,3 +1,4 @@
+import HookRH.CentredFock
 import HookRH.CentredAdelicSum
 import HookRH.Bridge
 import HookRH.RelativeFockBridge
@@ -23,3 +24,8 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.prod_relScale
 #print axioms HookRH.CentredAdelicSum.relScale_eq
 #print axioms HookRH.CentredAdelicSum.relScale_eq_one_iff
+#print axioms HookRH.isVacuum_comap
+#print axioms HookRH.CentredAdelicSum.centredSum_equiv_fst
+#print axioms HookRH.CentredAdelicSum.relVac_apply
+#print axioms HookRH.CentredAdelicSum.modelEquiv
+#print axioms HookRH.CentredAdelicSum.measurePreserving_relInv

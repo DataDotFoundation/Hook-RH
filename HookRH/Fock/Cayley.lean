@@ -700,7 +700,7 @@ theorem aeval_eq_zero_of_minors {μ : Fin n → ℕ} (g : MvPolynomial (Fin n ×
       ext i j
       by_cases hij : i = j
       · subst hij; simp
-      · rw [Matrix.diagonal_apply_ne _ hij, hM i j hij (Or.inl (by simpa using i.isLt))]
+      · rw [Matrix.diagonal_apply_ne _ hij, hM i j hij (Or.inl (by simp))]
     rw [hdiag, aeval_diagonal g hw, h0, zero_mul]
   | succ r ih =>
     intro M hM hΔ
