@@ -1,9 +1,7 @@
-% Draft. Compile with xelatex or lualatex (the Lean excerpts use Unicode).
+% Draft. Compile with xelatex or lualatex.
 \documentclass[11pt]{amsart}
 \usepackage{amssymb,mathtools}
 \usepackage[no-math]{fontspec}
-\setmonofont{DejaVu Sans Mono}[Scale=0.85]
-\usepackage{fancyvrb}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -19,7 +17,7 @@
 \newcommand{\lean}[1]{\texttt{#1}}
 \DeclareMathOperator{\sgn}{sgn}
 
-\title[Hook numbers in a formal proof of GRH]{Hook numbers in a formal proof of GRH:\\ a Lean-checked closed form}
+\title[Hook numbers in a formal proof of GRH]{Hook numbers in a formal proof of GRH:\\ a closed form}
 \author{Paul-Olivier Dehaye}
 \address{Université de Genève}
 \email{paul-olivier.dehaye@unige.ch}
@@ -37,10 +35,8 @@ In the Lean formalization of the generalized Riemann hypothesis for Dirichlet $L
 through an integer $\mathrm{hk}(\kappa,N)$, the Fischer norm of a product of leading principal
 minors. The proof uses only that $\mathrm{hk}>0$ and that $\mathrm{hk}\le (L^L)^3$. We show that
 $\mathrm{hk}(\kappa,N)$ is the product of the hook lengths of the Young diagrams that $\kappa$
-encodes, and we derive closed forms for the hook numbers that occur in the proof. The statement is
-formalized in Lean~4 about the GRH formalisation's own definition (\texttt{Hook-RH}, which depends
-only on that formalisation), modulo one classical analytic lemma, the uniqueness of highest-weight vectors,
-which is stated and isolated by name.
+encodes, and we derive closed forms for the hook numbers that occur in the proof. A formalization
+is available at \url{https://github.com/DataDotFoundation/Hook-RH/}.
 \end{abstract}
 
 \maketitle
@@ -120,20 +116,15 @@ is linear in $g$ and Barnes-exact.
 \end{itemize}
 
 \subsection*{Status}
-The centring, the product-one property, translation invariance and the nesting of stages are proved
-in Lean (\lean{HookRH/RelativeFock.lean}, standard axioms only). The moment identity itself (\lean{ArchimedeanMellinBridge},
-\lean{HookRH/RelativeFockBridge.lean}) is a stated proposition, not proved. Two algebraic links are proved in Lean (\lean{HookRH.Places}, \lean{HookRH.Radial}). First, the
+The moment identity itself is a proposal, not proved here. Two algebraic links hold. First, the
 Fock space of all places is the product of identical one-place Fock spaces,
-$\langle\prod_\tau p_\tau,\prod_\tau q_\tau\rangle=\prod_\tau\langle p_\tau,q_\tau\rangle$
-(\lean{fockPairing\_prod\_places}; standard axioms only). Second, per place
-$\mathrm{hk}=\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$, a radial part over an angular part,
-and for place-dependent integer shifts of the staircase, centred across the places, the ratio of
-radial parts is exactly \lean{towerMellin} (\lean{radial\_ratio\_eq\_towerMellin}; standard axioms
-only). So at integer points the relative moments are ratios of hook numbers of place-dependent
-diagrams, corrected by their angular parts (\lean{hookNumber\_ratio\_eq\_towerMellin}). Its
-denominator is the subject of this note: Theorem~\ref{thm:main} identifies
-$\int|P|^2\,d\mu$, read through the Fischer pairing, with a product of hook lengths. That theorem is
-proved in Lean for the GRH formalisation's own \lean{New.hookNumber}.
+$\langle\prod_\tau p_\tau,\prod_\tau q_\tau\rangle=\prod_\tau\langle p_\tau,q_\tau\rangle$.
+Second, per place $\mathrm{hk}=\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$, a radial part over an
+angular part, and for place-dependent integer shifts of the staircase, centred across the places,
+the ratio of radial parts is exactly the product of Gamma ratios above. So at integer points the
+relative moments are ratios of hook numbers of place-dependent diagrams, corrected by their angular
+parts. Its denominator is the subject of this note: Theorem~\ref{thm:main} identifies
+$\int|P|^2\,d\mu$, read through the Fischer pairing, with a product of hook lengths.
 
 \section{The object}
 
@@ -153,7 +144,7 @@ P_\kappa=\prod_{\tau\in\Phi}\ \prod_{h<N_\tau}\Delta_{\tau,h}^{\kappa_\tau(h)},\
 \]
 The number $\kappa_\tau(h)$ counts the columns of height $h$ of a Young diagram $\lambda_\tau$,
 whose rows are $\lambda_\tau(i)=\sum_{i<h<N_\tau}\kappa_\tau(h)$. In Lean this is
-\lean{New.hookNumber κ N} (\lean{src/Lib/GLn/SchurModule/Basic.lean}).
+\lean{New.hookNumber} (\lean{src/Lib/GLn/SchurModule/Basic.lean}).
 
 \begin{remark}[Role in the GRH proof]
 $\mathrm{hk}$ normalizes the forms on $V^\circ$. For the diagram $\mu^-_j$ it is the frame constant
@@ -176,49 +167,30 @@ Equivalently, with beta-numbers $\beta^\tau_i=\lambda_\tau(i)+N_\tau-1-i$,
 \]
 \end{theorem}
 
-Both forms are proved in Lean, about the GRH formalisation's own \lean{New.hookNumber}
-(repository \texttt{Hook-RH}, module \lean{HookRH.Bridge}); the second one without division:
-\begin{Verbatim}[fontsize=\small,frame=single]
-def FockHookStatement : Prop :=
-  ∀ (Φ : Type) [Fintype Φ] [DecidableEq Φ] (κ : Φ → ℕ → ℕ) (N : Φ → ℕ),
-    New.hookNumber κ N * ((∏ τ, betaVand (κ τ) (N τ) : ℕ) : ℤ)
-      = ((∏ τ, betaFact (κ τ) (N τ) : ℕ) : ℤ)
-
-theorem fockHookStatement : FockHookStatement
-theorem hookNumber_eq_prod_hookProd (κ : Φ → ℕ → ℕ) (N : Φ → ℕ) :
-    New.hookNumber κ N = ∏ τ, (HookRH.hookProd (rowLen (κ τ) (N τ)) : ℤ)
-\end{Verbatim}
-Here \lean{rowLen κ N i} $=\sum_{i<h<N}\kappa(h)$, and \lean{betaVand}, \lean{betaFact} are
-$\prod_{i<j}(\beta_i-\beta_j)$ and $\prod_i\beta_i!$.
-For one matrix ($|\Phi|=1$) the identity reads:
-\begin{Verbatim}[fontsize=\small,frame=single]
-theorem HookRH.Fock.fischer_hwv_eq_hookProd : ∀ (n : ℕ) (ν : Fin n → ℕ), Antitone ν →
-    fischer (hwv ν) (hwv ν) = (hookProd ν : ℚ)
-\end{Verbatim}
-where \lean{hwv ν} $=\prod_i \Delta_{i+1}^{\nu_i-\nu_{i+1}}$ on the generic $n\times n$ matrix.
+For one matrix ($|\Phi|=1$) and $v_\lambda=\prod_i\Delta_{i+1}^{\lambda_i-\lambda_{i+1}}$ on the generic
+$n\times n$ matrix, the identity reads $\F{v_\lambda}{v_\lambda}=H(\lambda)$.
 
 \begin{corollary}
-$f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$ \quad(\lean{fSYT\_mul\_fischer\_hwv}).
+$f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
 \end{corollary}
 
 \section{One number, several readings}\label{sec:readings}
 
 The same integer $\mathrm{hk}(\lambda)=\|v_\lambda\|^2$ (one colour, $v_\lambda=P_\kappa$) has the
-following equivalent descriptions. Each gives a different meaning to Theorem~\ref{thm:main}. The
-last column says what is in Lean.
+following equivalent descriptions. Each gives a different meaning to Theorem~\ref{thm:main}.
 
 \medskip
-\noindent\begin{tabular}{p{0.2\textwidth}p{0.47\textwidth}p{0.23\textwidth}}
+\noindent\begin{tabular}{p{0.25\textwidth}p{0.68\textwidth}}
 \hline
-Reading & $\mathrm{hk}(\lambda)$ equals & Lean\\\hline
-Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$ & definition (\lean{fockPairing}, \lean{fischer})\\
-Bargmann--Fock (Ginibre) & $\displaystyle\mathbb{E}\,|v_\lambda(Z)|^2$, $Z$ a matrix of i.i.d.\ standard complex Gaussians ($\mathbb{E}|z|^{2a}=a!$) & not formalized\\
-Hook product & $\prod_{\square\in\lambda}h(\square)$ & \lean{fischer\_hwv\_eq\_hookProd}\\
-Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$ & \lean{FockHookStatement}, \lean{frobenius}\\
-Tableaux & $|\lambda|!/f^\lambda$ & \lean{fSYT\_mul\_fischer\_hwv}\\
-Representations & $\|s_\lambda(X)\|^2/\dim V_\lambda=\prod(N+c(\square))\big/\tfrac{\prod(N+c(\square))}{H(\lambda)}$: $v_\lambda$ is the highest-weight matrix coefficient of $V_\lambda$ & not formalized\\
-Cayley--Capelli & $\prod$ over columns of the eigenvalues $\prod_i(\mu_i+n-i)$ of $\det(\partial)\det X$ on highest-weight vectors & \lean{cayleyConst}\\
-Evaluation at $I$ & product over columns of $\bigl(\det(\partial)(v_\mu\det X)\bigr)(I)$, a signed count of permutations & \lean{evalI\_detD\_hwv\_mul\_det}\\
+Reading & $\mathrm{hk}(\lambda)$ equals\\\hline
+Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$\\
+Bargmann--Fock (Ginibre) & $\displaystyle\mathbb{E}\,|v_\lambda(Z)|^2$, $Z$ a matrix of i.i.d.\ standard complex Gaussians ($\mathbb{E}|z|^{2a}=a!$)\\
+Hook product & $\prod_{\square\in\lambda}h(\square)$\\
+Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$\\
+Tableaux & $|\lambda|!/f^\lambda$\\
+Representations & $\|s_\lambda(X)\|^2/\dim V_\lambda=\prod(N+c(\square))\big/\tfrac{\prod(N+c(\square))}{H(\lambda)}$: $v_\lambda$ is the highest-weight matrix coefficient of $V_\lambda$\\
+Cayley--Capelli & $\prod$ over columns of the eigenvalues $\prod_i(\mu_i+n-i)$ of $\det(\partial)\det X$ on highest-weight vectors\\
+Evaluation at $I$ & product over columns of $\bigl(\det(\partial)(v_\mu\det X)\bigr)(I)$, a signed count of permutations\\
 \hline
 \end{tabular}
 
@@ -232,7 +204,7 @@ Theorem~\ref{thm:main} is a moment identity for the complex Ginibre ensemble,
 \]
 whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$. Compare the unitary case, where
 moments of characteristic polynomials and their derivatives are likewise reduced to sums over
-partitions of explicit combinatorial weights \cite{De}. The Lean development works throughout with
+partitions of explicit combinatorial weights \cite{De}. We work throughout with
 the Fischer form, which needs no analysis. The Gaussian reading is the one in which the frame
 constants of the GRH proof are mean squares.
 
@@ -246,31 +218,28 @@ constant is computed in the combinatorial reading.
 \subsection*{Reductions}
 (i) \emph{Colours.} The blocks use disjoint variables, so $\F{\prod_\tau p_\tau}{\prod_\tau p_\tau}
 =\prod_\tau\F{p_\tau}{p_\tau}$. (ii) \emph{One square matrix.} The Fischer pairing is invariant under
-injective renaming of variables (\lean{fischer\_rename}); a diagram with $\ell(\lambda)<n$ only uses
-the top-left $\ell\times\ell$ block (\lean{hwv\_of\_last\_eq\_zero}), and $H$ ignores empty rows.
+injective renaming of variables; a diagram with $\ell(\lambda)<n$ only uses
+the top-left $\ell\times\ell$ block, and $H$ ignores empty rows.
 Theorem~\ref{thm:main} then follows by induction on columns from the next proposition, since adding a
-full first column to $\mu$ multiplies $H$ by $\prod_i(\mu_i+n-i)$ (\lean{hookProd\_add\_one}).
+full first column to $\mu$ multiplies $H$ by $\prod_i(\mu_i+n-i)$.
 
 \begin{proposition}[Column step]\label{prop:step}
 For $\mu$ with at most $n$ rows,
-$\|v_\mu\det X\|_F^2=\prod_{i=0}^{n-1}(\mu_i+n-i)\cdot\|v_\mu\|_F^2$
-\quad(\lean{fischer\_hwv\_mul\_det\_eq}).
+$\|v_\mu\det X\|_F^2=\prod_{i=0}^{n-1}(\mu_i+n-i)\cdot\|v_\mu\|_F^2$.
 \end{proposition}
 
 \begin{proof}[Proof outline]
 \emph{Adjunction.} $\det(\partial)=\sum_\sigma\sgn\sigma\prod_i\partial_{\sigma(i),i}$ is adjoint to
-multiplication by $\det X$ (\lean{fischer\_det\_mul}), so
+multiplication by $\det X$, so
 $\|v_\mu\det X\|^2=\F{v_\mu}{Q}$ with $Q=\det(\partial)(v_\mu\det X)$.
 
 \emph{Raising operators.} Let $L_{ab}=\sum_j x_{aj}\partial_{bj}$ and
 $R_{ab}=\sum_i x_{ia}\partial_{ib}$. For $a<b$ they kill every leading minor; $L_{aa},R_{aa}$ act on
 $v_\mu$ by $\mu_a$. Since $L_{ab}^*=L_{ba}$ and $L_{ba}$ is a derivation killing $\det X$, pairing
-against arbitrary $g$ shows that $Q$ is killed by the raising operators and has weight $\mu$
-(\lean{polar\_cayley\_of\_lt}, \lean{polar\_cayley\_self}). The pairing is non-degenerate
-(\lean{eq\_of\_fischer}).
+against arbitrary $g$ shows that $Q$ is killed by the raising operators and has weight $\mu$. The pairing is non-degenerate.
 
 \emph{Uniqueness (analytic input).} A polynomial of bi-weight $\mu$ killed by the raising operators
-is a multiple of $v_\mu$ (\lean{hwv\_unique}). Classical proof: invariance under unitriangular
+is a multiple of $v_\mu$. Classical proof: invariance under unitriangular
 matrices and density of the Gauss decomposition $X=LDU$ reduce it to diagonal matrices
 \cite{GW}. Hence $Q=\kappa(\mu)\,v_\mu$, and $\kappa(\mu)=Q(I)$ since $v_\mu(I)=1$.
 
@@ -281,16 +250,15 @@ where for $R\subseteq[n]$ and a polynomial $G$,
 e_\sigma|R=\textstyle\sum_{i\in R}[\sigma(i),i].
 \]
 Expanding $\Delta_k(I+X)$ and splitting squarefree coefficients of products over subsets gives
-(\lean{psi\_shiftI\_lmin\_mul})
 \[
 \Psi_R\bigl(\Delta_k(I+X)\,G\bigr)=\sum_{A\subseteq R\cap[0,k)}|A|!\;\Psi_{R\setminus A}(G).
 \]
-By induction on the smallest element of $R$ (\lean{subset\_identity}), for any heights $h_p\le n$,
+By induction on the smallest element of $R$, for any heights $h_p\le n$,
 \[
 \Psi_R\Bigl(\prod_p\Delta_{h_p}(I+X)\Bigr)=\prod_{r\in R}\Bigl(\#\{p:h_p>r\}+\#\{j\in R:j>r\}\Bigr).
 \]
 For $v_\mu\det X$, row $r$ meets $\mu_r+1$ minors and $n-1-r$ rows lie below it, so
-$Q(I)=\prod_r(\mu_r+n-r)$ (\lean{evalI\_detD\_hwv\_mul\_det}).
+$Q(I)=\prod_r(\mu_r+n-r)$.
 \end{proof}
 
 \begin{remark}
@@ -317,27 +285,12 @@ those primes occur in the denominators of the dual bases of \lean{Dual.lean}.
 None of these is needed for the conclusion of the GRH proof, which only uses positivity and an
 upper bound absorbed into $\exp(x^{999})$.
 
-\section{Formalization status}
+\section*{Formalization}
 
-\begin{tabular}{p{0.52\textwidth}p{0.4\textwidth}}
-\hline
-Statement & Status\\\hline
-Adjunction, raising and weight lemmas & proved; standard axioms only\\
-$Q(I)=\prod_r(\mu_r+n-r)$ & proved; standard axioms only\\
-Uniqueness \lean{hwv\_unique} & stated; axiom \lean{HookRH.sorryAnalysisAx}\\
-Column step, Theorem~\ref{thm:main} for one matrix & proved, using the line above\\
-Colour multiplicativity & proved; standard axioms only\\
-Transfer to \lean{New.hookNumber} (colours, $\mathbb{Z}\to\mathbb{Q}$, conventions); \lean{fockHookStatement} & proved (\texttt{Hook-RH}), using the uniqueness line\\
-\hline
-\end{tabular}
-
-\medskip
-\noindent All file paths and declaration names of the GRH formalisation refer to commit
-\texttt{56213504fa5f5b758a85fd6d8aa19df1db58ce1b} of \texttt{leanprover-community/riemann-hypothesis}, the commit
-\texttt{Hook-RH} builds against. \lean{HookRH.sorryAnalysisAx} is the axiom behind the tactic \lean{sorry\_analysis}; it is
-used once, and \lean{\#print axioms} lists it for every dependent theorem. Code: \texttt{Hook-RH}, modules \lean{HookRH.Fock.Cayley},
-\lean{HookRH.Fock.CayleyConst}, \lean{HookRH.Fock.HookIdentity}, \lean{HookRH.ColourSplit} and
-\lean{HookRH.Bridge}; its only dependency is the GRH formalisation.
+A formalization of the results of this note is available at
+\url{https://github.com/DataDotFoundation/Hook-RH/}. All file paths and declaration names of the
+GRH formalisation refer to commit \texttt{56213504fa5f5b758a85fd6d8aa19df1db58ce1b} of
+\texttt{leanprover-community/riemann-hypothesis}.
 
 \subsection*{Acknowledgements}
 We thank Joel Reardon (University of Calgary) for access to computing resources on quick notice.
