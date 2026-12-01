@@ -1,0 +1,32 @@
+name: LaTeX
+
+on:
+  push:
+    paths:
+      - "paper/**"
+      - ".github/workflows/latex.yml"
+  pull_request:
+    paths:
+      - "paper/**"
+      - ".github/workflows/latex.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile paper (XeLaTeX)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: fock_hook_identity.tex
+          working_directory: paper
+          latexmk_use_xelatex: true
+          extra_system_packages: font-dejavu
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: fock_hook_identity
+          path: paper/fock_hook_identity.pdf
