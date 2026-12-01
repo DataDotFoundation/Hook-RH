@@ -1,9 +1,7 @@
-import Mathlib
+import Mathlib.Tactic.FieldSimp
 import New.Reduction.Data.AdmissibleData
 
 /-!
-# DRAFT, not yet compiled. Not imported by `HookRH.lean`.
-
 # The lift weights along the tower: a common part and a centred part
 
 In the GRH formalisation the `j`-th lift of the chain `Y₀ → Y_m` has weight

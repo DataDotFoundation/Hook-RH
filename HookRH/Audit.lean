@@ -1,3 +1,4 @@
+import HookRH.CentredWeights
 import HookRH.CentredJets
 import HookRH.CentredWeil
 import HookRH.CentredFock
@@ -40,3 +41,5 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.beta_centredImage_mul_finite_eq_one
 #print axioms HookRH.CentredAdelicSum.pullForm_relInvCLM_apply
 #print axioms HookRH.CentredAdelicSum.centredTheta_translate_finiteImage
+#print axioms HookRH.TowerWeights.centre_liftWeight
+#print axioms HookRH.TowerWeights.liftWeight_eq_mean_add_centre
