@@ -43,6 +43,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | §5 Proof: reductions, adjunction, raising operators, the constant as a count | proved, standard axioms only |
 | §5 Proof: uniqueness (`hwv_unique`) | proved, by Gaussian elimination (no analysis needed) |
 | §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized; the shape of `μ⁻_j` they rely on is proved (`StaircaseColumns.lean`) |
+| §7 The Gram matrix of the lifts, place by place: local bounds, product formula (Proposition), the same pattern for one lift, the direction amount over the places of `ℚ`, hook numbers at `∞` | proved, standard axioms only (`GramPlaces.lean`, `LiftCostPlaces.lean`, `DirectionPlaces.lean`, `HeckeRatioPlaces.lean`, `OneRowHooks.lean`) |
 
 ## Layout
 

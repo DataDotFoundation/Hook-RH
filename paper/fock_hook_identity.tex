@@ -35,8 +35,11 @@ In the Lean formalization of the generalized Riemann hypothesis for Dirichlet $L
 through an integer $\mathrm{hk}(\kappa,N)$, the Fischer norm of a product of leading principal
 minors. The proof uses only that $\mathrm{hk}>0$ and that $\mathrm{hk}\le (L^L)^3$. We show that
 $\mathrm{hk}(\kappa,N)$ is the product of the hook lengths of the Young diagrams that $\kappa$
-encodes, and we derive closed forms for the hook numbers that occur in the proof. A (currently
-partial) formalization is available at \url{https://github.com/DataDotFoundation/Hook-RH/}.
+encodes, and we derive closed forms for the hook numbers that occur in the proof. We also present
+the Gram matrix of the lifts, whose determinant the lower bound of the proof controls,
+homogeneously over all places: local bounds at the archimedean and the $\ell$-adic places, joined by
+the product formula, down to the hook numbers at the archimedean place. A (currently partial)
+formalization is available at \url{https://github.com/DataDotFoundation/Hook-RH/}.
 \end{abstract}
 
 \maketitle
@@ -317,6 +320,86 @@ those primes occur in the denominators of the dual bases of \lean{Dual.lean}.
 \end{enumerate}
 None of these is needed for the conclusion of the GRH proof, which only uses positivity and an
 upper bound absorbed into $\exp(x^{999})$.
+
+\section{The Gram matrix of the lifts, place by place}\label{sec:gram}
+
+The lower bound of the GRH proof is a bound for one determinant: the Gram determinant of the lifts
+$\Theta_\xi y_1,\dots,\Theta_\xi y_n$ of a family of target forms, for twists $\xi$ (the main
+inequality, \lean{MainInequality.lean}, bounds it from both sides). The formalization measures it
+in two languages: by a \emph{covolume} at the archimedean places, for the untwisted lift
+$\Theta_1$, and by an \emph{index} at the finite places, for a twist $\xi_\iota$ chosen at each
+prime. We present the argument homogeneously over all places; the statements below are
+formalized in the repository.
+
+\subsection*{Places and local twists}
+The places of $\mathbb C$ seen by the proof are the automorphisms $\sigma$ of $\mathbb C$ and the
+pairs $\iota\mid\ell$ of a prime and an isomorphism $\mathbb C\simeq\overline{\mathbb Q}_\ell$, with
+absolute values $|x|_\sigma=|\sigma x|$ and $|x|_\iota=|\iota x|_\ell$. At each place $v$ the proof
+uses a \emph{local twist}: $\xi_\sigma=1$ and $\xi_\iota$ chosen at $\ell$. A local bound for the Gram
+determinant is
+\[
+\bigl|\lambda_v\,\mathrm{Gram}(\xi_v)\bigr|_v\le e^{b_v},
+\]
+with a clearing factor $\lambda_v$ that is $1$ at the archimedean places and $|\gamma_\iota|^{2n'}$ at
+$\iota$, for the denominators $\gamma_\iota$ of the $n'$ vectors that complete the family to a
+basis. The covolume supplies the bounds at the archimedean places (with Hadamard's inequality for
+the completing vectors), and the index those at the finite places.
+
+\begin{proposition}[Product formula for the Gram determinant]\label{prop:gram}
+Let the Gram determinant of a basis have local bounds $b_v$ at every place, with
+$b_\sigma\le c$ and $\sum_\ell \sup_{\iota\mid\ell} b_\iota\le d$. Let the family $\lambda_\iota^{-1}$
+have height at most $b_{\mathrm{clear}}$ and the twist ratios $Z(1)/Z(\xi_\iota)$ height at most
+$b_{\mathrm{vol}}$, where $Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$. Then
+$0\le c+d+b_{\mathrm{clear}}+b_{\mathrm{vol}}$.
+\end{proposition}
+
+This is the theorem ``a twist for each prime'' of the formalization
+(\lean{covolume\_add\_index\_nonneg}), whose conclusion
+$0\le c+2\delta+n'(b_{\mathrm{short}}+b_{\mathrm{denom}})+b_{\mathrm{vol}}$ follows from the
+proposition and the two suppliers of local bounds. The proof is the product formula: the
+archimedean bounds control $\mathrm{Gram}(1)^{-1}$, the finite ones $\lambda_\iota\,\mathrm{Gram}(\xi_\iota)$,
+and their product with $\lambda_\iota^{-1}$ and $Z(1)/Z(\xi_\iota)$ is $1$.
+
+\subsection*{The same pattern for one lift}
+The height of $Z(1)/Z(\xi_\iota)$ factors over the single lifts of the chain. For one lift the
+formalization compares the Gram determinant with the determinant $\Delta(\vartheta)=\det(\mathrm{pr}\,U_\vartheta)$
+of a comparison operator $U_\vartheta$, normalised by $\mathrm{hk}^2$, compressed to the lifts. It is
+bounded in the same way: at the archimedean places at the trivial twist, at $\iota$ at the twist
+$\xi_\iota^j$. Any number $\Delta(\xi)$ that depends on a twist and has local bounds $b_v$ at the
+local twists has a ratio $\Delta(\xi_\iota)/\Delta(1)$ of height at most $\sum_v b_v$; both
+determinants of the lower bound are instances.
+
+\subsection*{The direction amount as a sum over the places of $\mathbb Q$}
+What remains of the cost of one lift is a ratio of Hecke values, whose height is governed by the
+direction amount $\sum_\sigma\bigl(s_\infty(\kappa_\sigma)-s_{\mathrm{fin}}(\kappa_\sigma,\sigma)\bigr)$: the
+size of derivatives of order $\kappa_\sigma$ against their guaranteed divisibility. It is a sum of
+local terms over the places of $\mathbb Q$,
+\[
+\delta_\infty=\sum_\tau s_\infty(\kappa_\tau),\qquad
+\delta_p=-2\log p\;F(p),\qquad F(p)=\sum_\sigma s_p(\kappa_\sigma,\sigma),
+\]
+with $\delta_p=0$ for $p\ge x_1$. The archimedean term enters through the size of the squared norm
+of an untwisted lift; the term at $p$ through the valuations at $\iota\mid p$ of pairings with test
+forms, each of which loses at most $e^{\delta_p/2}=p^{-F(p)}$. The height of the inverse ratio of
+Hecke values is then at most $6B-\sum_v\delta_v$, with $B$ the denominator budget, as a ledger over
+the places of $\mathbb Q$.
+
+\subsection*{At the archimedean place: hook numbers}
+The size of a derivative of order $j$ is $s_\infty(j)=\log j!+j\log(M/\Omega)$, and $j!$ is the hook
+number of the one-row diagram $(j)$: the squared norm of a lift from $U(1)$ has hook number
+$\prod_\tau(\text{row length at }\tau)!$, the one-row case of Theorem~\ref{thm:main}. So
+\[
+\delta_\infty=\sum_\tau\bigl(\log H((\kappa_\tau))+\kappa_\tau\log(M/\Omega)\bigr),
+\]
+and at the archimedean place the chain of local terms ends in the hook numbers of this note.
+
+\subsection*{What remains asymmetric}
+The frame is now the same at every place: one Gram determinant, a local bound at each place at its
+local twist, and one product formula. The local computations are not yet parallel. At the
+archimedean places the bounds are exact formulas (Rallis' inner product formula, hook products); at
+the finite places they are inequalities (integrality, divisibility of derivatives, the prime
+sums). The archimedean scales themselves are already homogeneous for the fields of the proof
+(Section~\ref{sec:context}).
 
 \section*{Formalization}
 
