@@ -1,9 +1,13 @@
+import HookRH.CentredJets
+import HookRH.CentredWeil
+import HookRH.CentredFock
+import HookRH.CentredAdelicSum
 import HookRH.Bridge
 import HookRH.RelativeFockBridge
 import HookRH.Radial
 
-/-! Axiom audit. Expected: `propext`, `Classical.choice`, `Quot.sound`, and
-`HookRH.sorryAnalysisAx` (one postponed analysis step, `HookRH.Fock.hwv_unique`). -/
+/-! Axiom audit. Expected: `propext`, `Classical.choice`, `Quot.sound` only. -/
+#print axioms HookRH.Fock.hwv_unique
 #print axioms HookRH.fock_highestOne
 #print axioms HookRH.hookNumber_eq_prod_hookProd
 #print axioms HookRH.fockHookStatement
@@ -17,3 +21,22 @@ import HookRH.Radial
 #print axioms HookRH.hookNumber_eq_prod_radial_div_angular
 #print axioms HookRH.radial_ratio_eq_towerMellin
 #print axioms HookRH.hookNumber_ratio_eq_towerMellin
+#print axioms HookRH.Centred.prod_rel
+#print axioms HookRH.CentredAdelicSum.adelicSum_equiv_fst
+#print axioms HookRH.CentredAdelicSum.prod_relScale
+#print axioms HookRH.CentredAdelicSum.relScale_eq
+#print axioms HookRH.CentredAdelicSum.relScale_eq_one_iff
+#print axioms HookRH.isVacuum_comap
+#print axioms HookRH.CentredAdelicSum.centredSum_equiv_fst
+#print axioms HookRH.CentredAdelicSum.relVac_apply
+#print axioms HookRH.CentredAdelicSum.modelEquiv
+#print axioms HookRH.CentredAdelicSum.measurePreserving_relInv
+#print axioms HookRH.CentredAdelicSum.tmul_modelEquiv
+#print axioms HookRH.CentredAdelicSum.modelEquiv_heisenbergOp
+#print axioms HookRH.CentredAdelicSum.adeleMatrix_mulVec_centredSum
+#print axioms HookRH.CentredAdelicSum.omega_tmul
+#print axioms HookRH.CentredAdelicSum.theta_tmul_modelEquiv
+#print axioms HookRH.CentredAdelicSum.vecAtPoint_eq_centredSum
+#print axioms HookRH.CentredAdelicSum.beta_centredImage_mul_finite_eq_one
+#print axioms HookRH.CentredAdelicSum.pullForm_relInvCLM_apply
+#print axioms HookRH.CentredAdelicSum.centredTheta_translate_finiteImage

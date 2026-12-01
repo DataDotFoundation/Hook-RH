@@ -30,12 +30,12 @@ The paper does not describe the formalization; it links here. This table maps it
 | §1 Context: the relative moment identity for the weighted Gaussian Fock space | stated only (`ArchimedeanMellinBridge`), not proved |
 | §1 Context, Status: multiplicativity over places; radial ratio at integer shifts | proved (`Places.lean`, `Radial.lean`) |
 | §2 The object: `hk(κ, N)` | the GRH formalisation's `New.hookNumber` |
-| §3 Theorem 1 (hook product and beta-number forms) | proved, modulo the uniqueness of highest-weight vectors (see [Axioms](#axioms)) |
+| §3 Theorem 1 (hook product and beta-number forms) | proved, standard axioms only (`fockHookStatement`, `hookNumber_eq_prod_hookProd`) |
 | §3 Corollary `f^λ · ‖v_λ‖² = \|λ\|!` | not formalized (standard tableaux are not defined here) |
 | §4 Readings: Fischer, hook product, Frobenius, Cayley–Capelli, evaluation at `I` | proved (`fischer`, `fischer_hwv_eq_hookProd`, `frobenius`, `cayleyConst`, `evalI_detD_hwv_mul_det`) |
 | §4 Readings: Bargmann–Fock (Ginibre), tableaux, representation-theoretic | not formalized |
 | §5 Proof: reductions, adjunction, raising operators, the constant as a count | proved, standard axioms only |
-| §5 Proof: uniqueness (analytic input, `hwv_unique`) | stated with `sorry_analysis`, not proved |
+| §5 Proof: uniqueness (`hwv_unique`) | proved, by Gaussian elimination (no analysis needed) |
 | §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized |
 
 ## Layout
@@ -43,8 +43,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | file | content |
 |---|---|
 | `HookRH/Fock/Basic.lean` | the Fischer pairing, adjunctions, row operators, derivations of determinants |
-| `HookRH/SorryAnalysis.lean` | the tactic `sorry_analysis` and its axiom (see below) |
-| `HookRH/Fock/Cayley.lean` | the column step: `det(∂)` adjoint to `det X`, raising operators, uniqueness |
+| `HookRH/Fock/Cayley.lean` | the column step: `det(∂)` adjoint to `det X`, raising operators, uniqueness of highest-weight vectors (raising operators integrated to row and column operations, Gaussian elimination, a vanishing argument) |
 | `HookRH/Fock/CayleyConst.lean` | the Cayley constant `∏_i (μ_i + n − i)`, as a count |
 | `HookRH/Fock/HookIdentity.lean` | the Fock hook identity for one matrix (`HookRH.Fock.fischer_hwv_eq_hookProd`) |
 | `HookRH/Tableaux/Hooks.lean` | hook products and Frobenius's identity |
@@ -54,19 +53,74 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/RelativeFockBridge.lean` | the proposed moment identity for the polynomial-weighted Gaussian Fock space (`ArchimedeanMellinBridge`), stated as a proposition, not proved |
 | `HookRH/Places.lean` | one Fock space per place: `⟨∏_τ p_τ, ∏_τ q_τ⟩ = ∏_τ ⟨p_τ, q_τ⟩` for the GRH formalisation's `fockPairing` (`fockPairing_prod_places`) |
 | `HookRH/Radial.lean` | the radial/angular split `‖P‖² = ∏β_i! / ∏(β_i − β_j)` per place, and at integer centred shifts the radial ratio equals `RelativeFock.towerMellin` (`radial_ratio_eq_towerMellin`, `hookNumber_ratio_eq_towerMellin`) |
+| `HookRH/CentredScaling.lean` | a positive vector over the places as a common scale times a part of product one (`geomMean`, `rel`, `prod_rel`, `rel_smul`, `rel_eq_one_iff`) |
+| `HookRH/CentredAdelicSum.lean` | the scaling idele of the GRH formalisation's `New.adelicSum` in centred form: `κ_w = κ̄ · ρ_w` with `∏_w ρ_w = 1` (`adelicSum_equiv_fst`, `prod_relScale`, `relScale_eq`, `relScale_eq_one_iff`) |
+| `HookRH/CentredFock.lean` | the place-homogeneous identification: pull-back of a Heisenberg datum and its vacuum (`isVacuum_comap`); `centredSum`, an orthogonal sum for the adelic datum that is multiplication by `κ̄` at every infinite place (`centredSum_equiv_fst`), with the relative scales moved into the real datum (`relHeisenberg`, `relVac_apply`); and the isomorphism of the archimedean models (`modelEquiv`, `measurePreserving_relInv`) |
+| `HookRH/CentredWeil.lean` | the adelic Weil representation in the homogeneous coordinates: tensor products agree (`tmul_modelEquiv`), `modelEquiv` intertwines the Heisenberg operators (`modelEquiv_heisenbergOp`), the adelic unitary group acts by the same block-diagonal matrices (`adeleMatrix_mulVec_centredSum`), `ω(g)` splits as the transported real Weil operator `relWeil` tensored with the finite one (`omega_tmul`), and the theta functional takes the same values (`theta_tmul_modelEquiv`) |
+| `HookRH/CentredJets.lean` | two results of the GRH formalisation's `ThetaJets` restated in the homogeneous coordinates: rational vectors (`vecAtPoint_eq_centredSum`, with `centredImage γ = κ̄⁻¹ · τ(γ)`, the same scale at every place) and the translation law for theta functions (`centredTheta_translate_finiteImage`, with the relative scales moved into the form `B_D = ∑ ρ_τ⁻² l̄ z`), plus the product formula on rational vectors (`beta_centredImage_mul_finite_eq_one`) |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
 
 The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti).
 
+## Towards a place-homogeneous Fock space
+
+In the GRH formalisation the Fock space attached to a hermitian space is the adelic model
+`New.𝒮 V`. `New.adelicSum` identifies it with a product of real Fock models that are the same at
+every infinite place (`New.realSigns` ignores the place) and a finite one. The identification is
+multiplication by `New.WeilData.scaleIdele`, whose infinite components
+`κ_w = (2π Im Φ_w(ȷ))^{-1/2}` depend on the place. The place weights `γ_w` of the Weil
+representation are a second source of place dependence, not yet treated.
+
+Done so far:
+
+1. `HookRH/CentredAdelicSum.lean` splits `κ_w = κ̄ · ρ_w`, a common scale times a relative scale
+   of product one, and rewrites `New.adelicSum` that way. The relative scale depends only on the
+   ratios of the `Im Φ_w(ȷ)` and is trivial exactly when they are all equal.
+2. `HookRH/CentredFock.lean` builds the homogeneous identification `centredSum = adelicSum ∘ (D × id)`,
+   `D` the relative scaling by `ρ_w⁻¹`. It is an orthogonal sum for the adelic datum and, at every
+   infinite place, multiplication by `κ̄` alone. The relative scales now sit in the real datum
+   `relHeisenberg` (the standard one pulled back along `D`; its Gaussian has width `ρ_w` at
+   place `w`), and transport along `D` is an isomorphism `modelEquiv` between the GRH
+   formalisation's archimedean Fock model and the model of `relHeisenberg`.
+
+3. `HookRH/CentredWeil.lean` shows that nothing of the adelic Weil representation changes in
+   these coordinates. Product vectors of `𝒮 V` agree (`tmul_modelEquiv`); `modelEquiv` intertwines
+   the Heisenberg operators; the adelic unitary group acts by the same block-diagonal matrices,
+   since `D` is a scalar on the block of each place; `ω(g)` acts on a product vector as
+   `relWeil(blockU g_∞) ⊗ ω_f(g_f)`, with `relWeil` the real Weil representation transported
+   along `D` (`omega_tmul`); and the theta functional takes the same values.
+
+4. `HookRH/CentredJets.lean` restates two results of `Lib/Weil/Construction/ThetaJets` in these
+   coordinates. A rational vector `γ` now has real image `κ̄⁻¹ · τ(γ_i)`, the Minkowski embedding
+   with one scale for all places, instead of `κ_τ⁻¹ · τ(γ_i)` (`vecAtPoint_eq_centredSum`). The
+   translation law `New.entireTheta_translate_finiteImage` becomes the twisted translation by this
+   homogeneous vector for the pulled-back form `B_D(l, z) = ∑ ρ_τ⁻² l̄ z`
+   (`centredTheta_translate_finiteImage`): the relative scales leave the lattice and enter the
+   form.
+
+Still to do: treat the place weights `γ_w`, and restate the other files that use `New.adelicSum`. The GRH formalisation itself is not modified.
+
+Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
+their TauCeti dependencies, which have no prebuilt cache.
+
+## Drafts
+
+`drafts/` holds files that are not yet checked by Lean and are not imported by `HookRH.lean`:
+
+* `drafts/CentredWeights.lean`: the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ` split into a mean,
+  moved by the tower, and a centred part, the same at every stage `j`.
+* `drafts/StaircaseColumns.lean`: the diagram `μ⁻_j` whose hook number the GRH proof uses is the
+  staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height,
+  the same at every place.
+
 ## Axioms
 
-`fockHookStatement` depends on `propext`, `Classical.choice`, `Quot.sound` and
-`HookRH.sorryAnalysisAx`: one classical analysis step, the uniqueness of highest-weight vectors
-(`HookRH.Fock.hwv_unique`, by density of the Gauss decomposition), is stated with the tactic
-`sorry_analysis` and not yet formalised. Nothing else is assumed. The value of the Cayley constant
-at the identity (`HookRH.Fock.evalI_detD_hwv_mul_det`) and the multiplicativity over places use the
-standard axioms only.
+Every result in `HookRH/Audit.lean`, including `fockHookStatement` and `hwv_unique`, depends only on
+the standard axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no
+added axiom. What remains unformalized is listed in the table above: the relative moment identity
+(stated as a proposition), the tableaux corollary and the readings that need tableaux, Gaussian
+measures or representation theory, and the consequences of §6.
 
 ## Building
 
@@ -94,7 +148,7 @@ recreate it (Settings → Environments), use:
   done
   ```
 * network: limited, with package managers allowed, plus `github.com`, `raw.githubusercontent.com`,
-  `release-assets.githubusercontent.com`, `release.lean-lang.org` (elan and Lean toolchain downloads)
+  `release-assets.githubusercontent.com`, `release.lean-lang.org`, `releases.lean-lang.org` (elan and Lean toolchain downloads)
   and `cache.mathlib.org` (Mathlib's cache).
 
 Use `lake exe mathlib/cache get` here, not `lake exe cache get`: the latter runs the GRH

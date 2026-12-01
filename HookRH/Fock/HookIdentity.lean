@@ -24,9 +24,8 @@ On `n`, then on the length `ν_{n−1}` of the last row.
   product changes by the same factor: the new boxes `(i, 0)` have hooks `μ_i + n − i` and the old
   boxes keep theirs (`hookProd_add_one`).
 
-The column step uses the one `sorry_analysis` step, `HookRH.Fock.hwv_unique` (uniqueness of
-highest-weight vectors, by density of the Gauss decomposition), so the hook identity does too.
-Everything else is proved.
+The column step uses `HookRH.Fock.hwv_unique` (uniqueness of highest-weight vectors, by
+Gaussian elimination). Everything is proved, with the standard axioms only.
 
 ## Main results
 

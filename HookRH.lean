@@ -1,4 +1,3 @@
-import HookRH.SorryAnalysis
 import HookRH.Fock.Basic
 import HookRH.Fock.Cayley
 import HookRH.Fock.CayleyConst
@@ -10,3 +9,8 @@ import HookRH.RelativeFock
 import HookRH.RelativeFockBridge
 import HookRH.Places
 import HookRH.Radial
+import HookRH.CentredScaling
+import HookRH.CentredAdelicSum
+import HookRH.CentredFock
+import HookRH.CentredWeil
+import HookRH.CentredJets

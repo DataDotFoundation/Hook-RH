@@ -27,8 +27,8 @@ and so the column step `‖v_μ · det X‖² = ∏_i (μ_i + n − i) · ‖v_�
 * For `v_μ · det X`, row `r` meets `μ_r + 1` minors and `n − 1 − r` rows lie below it, so
   `Q(I) = ∏_r (μ_r + n − r)` (`evalI_detD_hwv_mul_det`).
 
-The value at `I` is computed with the standard axioms only. Identifying it with the coefficient
-`κ(μ)` goes through `HookRH.Fock.hwv_unique`, the one `sorry_analysis` step.
+The value at `I` is computed directly. Identifying it with the coefficient `κ(μ)` goes through
+`HookRH.Fock.hwv_unique`.
 
 ## Main results
 
@@ -600,7 +600,7 @@ theorem card_facH_gt {μ : Fin n → ℕ} (hμ : Antitone μ) (r : Fin n) :
 theorem above_univ (r : Fin n) : above univ r = n - 1 - r := by
   rw [above, show (univ.filter fun j : Fin n => r < j) = Ioi r by ext; simp, Fin.card_Ioi]
 
-/-- **`(det(∂)(v_μ · det X))(I) = ∏_i (μ_i + n − i)`**, with no use of `sorry_analysis`. -/
+/-- **`(det(∂)(v_μ · det X))(I) = ∏_i (μ_i + n − i)`**, without `hwv_unique`. -/
 theorem evalI_detD_hwv_mul_det {μ : Fin n → ℕ} (hμ : Antitone μ) :
     evalI (detD (hwv μ * (genMat n).det)) = ∏ i : Fin n, ((μ i + n - i : ℕ) : ℚ) := by
   rw [evalI_detD_eq_psi, hwv_mul_det_eq_prod, psi_prod_lmin (facH μ) (facH_le μ) univ univ,
@@ -612,8 +612,7 @@ theorem evalI_detD_hwv_mul_det {μ : Fin n → ℕ} (hμ : Antitone μ) :
   omega
 
 /-- **The Cayley constant**: `κ(μ) = ∏_i (μ_i + n − i)`. The coefficient is identified with the
-value at `I` through `hwv_unique`, so this uses `sorry_analysis`; the value at `I` does not
-(`evalI_detD_hwv_mul_det`). -/
+value at `I` through `hwv_unique`; the value at `I` is `evalI_detD_hwv_mul_det`. -/
 theorem cayleyConst : CayleyConst n := fun μ hμ => by
   rw [cayley_coeff_eq_evalI hμ, evalI_detD_hwv_mul_det hμ]
 

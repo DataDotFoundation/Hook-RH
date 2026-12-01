@@ -36,9 +36,8 @@ This file is the bookkeeping that moves it to the GRH formalisation's object:
 
 ## Axioms
 
-The one-matrix identity uses the one `sorry_analysis` step (`HookRH.Fock.hwv_unique`, uniqueness
-of highest-weight vectors), so `#print axioms fockHookStatement` lists `HookRH.sorryAnalysisAx`
-besides the standard axioms (`HookRH/Audit.lean`). The bookkeeping here uses no other axiom.
+`#print axioms fockHookStatement` lists only the standard axioms `propext`, `Classical.choice`
+and `Quot.sound` (`HookRH/Audit.lean`).
 -/
 
 open MvPolynomial Finset
