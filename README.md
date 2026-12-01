@@ -67,6 +67,8 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredWeights.lean` | the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ` of the GRH formalisation split into a mean, moved by the tower (`mean_liftWeight`), and a centred part, the same at every stage `j` (`centre_liftWeight`, `liftWeight_eq_mean_add_centre`) |
 | `HookRH/CentredIntegrated.lean` | the integrated action `v ⊗ f` (`New.Space.integrated`) in the homogeneous coordinates: `centredIntegrated` over `centredSum` agrees with it along `modelEquiv` (`centredIntegrated_modelEquiv`); the real coordinate `centredCoord y = y_∞ / κ̄`, one scale for all places, with `relInv (centredCoord y) = realCoord y`; the Heisenberg action (`rho_centredIntegrated`) and the Weil action (`omega_centredIntegrated`) on `v ⊗ f` in these coordinates |
 | `HookRH/CentredTwists.lean` | the determinant twists `∏_w (det y_w)^{γ_w}` of `New.realPairWeil`: a common integer shift of the weights is a power of the global character `∏_w det` (`realPairWeil_add_const`); the slice weight `targetWeight` and the lift weights along the tower differ from their base by such a shift (`realPairWeil_targetWeight`, `realPairWeil_neg_liftWeight`); the descent pair's exponent `detExp` is the same at every place (`detExp_descentPair_indep`), so its twist is a global character (`realPairWeil_detExp_descentPair`) |
+| `HookRH/CentredEstimates.lean` | the lattice estimates of `ThetaKernelEstimates` (`New.Rows.le_norm_realCoord`, `New.Rows.tsum_inv_norm_realCoord_pow_le`) in the homogeneous coordinate, under the place-uniform hypothesis `m ‖Φ_w c‖ ≤ κ̄⁻¹ λ` instead of `m ‖Φ_w c‖ ≤ κ_w⁻¹ λ` (`le_norm_centredCoord`, `tsum_inv_norm_centredCoord_pow_le`) |
+| `HookRH/CentredKernel.lean` | `modelEquiv` is unitary (`modelInner_modelEquiv`); the Fock coefficient `⟨v, ϱ(realCoord z) w⟩` is the relative coefficient at `centredCoord z` (`fockInner_realHeisenbergOp_eq`); the theta-kernel pairing of `New.Rows.dataInner_traceChar` in these terms (`dataInner_traceChar_centred`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -130,6 +132,17 @@ Done so far:
    (`realPairWeil_neg_liftWeight`), and the descent pair's exponent `detExp` is a function of the
    column counts, which `StaircaseColumns.lean` shows are the same at every place: its twist has no
    place-dependent part at all (`realPairWeil_detExp_descentPair`).
+
+9. `HookRH/CentredEstimates.lean` and `HookRH/CentredKernel.lean` move the sparse-theta-sum step
+   of `New/OneLift/ComparisonOperator/ThetaKernelEstimates.lean` to the homogeneous coordinate. The
+   theta-kernel pairing is a finite factor times the coefficient of the relative Fock model at
+   `centredCoord z = z_∞ / κ̄` (`dataInner_traceChar_centred`), and the lattice-packing bound holds
+   under one threshold `κ̄⁻¹ λ` for all places instead of `κ_w⁻¹ λ` at the place `w`
+   (`tsum_inv_norm_centredCoord_pow_le`). The two families of thresholds have the same geometric
+   mean (`prod_relScale`). The place dependence does not disappear: it moves from the coordinate
+   into the relative Fock model, whose Gaussian has width `ρ_w` at the place `w`, so the decay of
+   its coefficients (`New.Fock.norm_fockInner_realHeisenbergOp_le` in the old coordinates) is
+   anisotropic. Restating that decay estimate is the next step.
 
 The proof proper (`New`) uses `New.adelicSum` directly only in `New/Determinant/Exchange/RealVectors.lean`,
 inside a change of variables where `New.realCoord (adelicSum y) = y.1` cancels the scales; no

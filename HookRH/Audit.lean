@@ -1,3 +1,4 @@
+import HookRH.CentredKernel
 import HookRH.CentredTwists
 import HookRH.CentredIntegrated
 import HookRH.StaircaseColumns
@@ -58,3 +59,8 @@ import HookRH.Radial
 #print axioms HookRH.CentredTwists.realPairWeil_neg_liftWeight
 #print axioms HookRH.CentredTwists.detExp_descentPair_indep
 #print axioms HookRH.CentredTwists.realPairWeil_detExp_descentPair
+#print axioms HookRH.CentredAdelicSum.le_norm_centredCoord
+#print axioms HookRH.CentredAdelicSum.tsum_inv_norm_centredCoord_pow_le
+#print axioms HookRH.CentredAdelicSum.modelInner_modelEquiv
+#print axioms HookRH.CentredAdelicSum.fockInner_realHeisenbergOp_eq
+#print axioms HookRH.CentredAdelicSum.dataInner_traceChar_centred
