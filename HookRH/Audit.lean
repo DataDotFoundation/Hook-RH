@@ -1,3 +1,4 @@
+import HookRH.HeckeRatioPlaces
 import HookRH.LiftCostPlaces
 import HookRH.DirectionPlaces
 import HookRH.GramPlaces
@@ -89,3 +90,7 @@ import HookRH.Radial
 #print axioms HookRH.LiftCostPlaces.heightLe_comparisonDet_ratio
 #print axioms HookRH.DirectionPlaces.directionAmount_eq_sum_places
 #print axioms HookRH.DirectionPlaces.localDirection_eq_zero
+#print axioms HookRH.HeckeRatioPlaces.heightLe_norm_trivialLift_sq_places
+#print axioms HookRH.HeckeRatioPlaces.rpow_neg_localPrimeSumTotal
+#print axioms HookRH.HeckeRatioPlaces.exists_isTestForm_le_norm_inner_places
+#print axioms HookRH.HeckeRatioPlaces.heightLe_inv_ratio_places
