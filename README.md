@@ -1,5 +1,8 @@
 # Hook-RH
 
+A partial Lean formalization accompanying the paper *Formal proof of the Riemann Hypothesis: homogeneous
+structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
+
 The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
 ([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
 commit [`5621350`](https://github.com/leanprover-community/riemann-hypothesis/commit/56213504fa5f5b758a85fd6d8aa19df1db58ce1b))
@@ -7,7 +10,7 @@ are products of hook lengths.
 
 `New.hookNumber κ N` is the Fock (Fischer) norm over ℤ of a product of leading principal minors,
 `P_κ = ∏_τ ∏_{h < N_τ} Δ_{τ,h}^{κ_τ(h)}`. The GRH proof uses it only through `hookNumber_pos` and
-`hookNumber_le`. This repository proves its value:
+`hookNumber_le`. This repository proves its value (the paper's Theorem 1, the *Fock hook identity*):
 
 ```lean
 theorem HookRH.hookNumber_eq_prod_hookProd (κ : Φ → ℕ → ℕ) (N : Φ → ℕ) :
@@ -16,6 +19,24 @@ theorem HookRH.hookNumber_eq_prod_hookProd (κ : Φ → ℕ → ℕ) (N : Φ →
 theorem HookRH.fockHookStatement : FockHookStatement
 -- hookNumber κ N * ∏_τ ∏_{i<j} (β_i − β_j) = ∏_τ ∏_i β_i!,  β_i = λ_τ(i) + N_τ − 1 − i
 ```
+
+## The paper and what is formalized
+
+The paper does not describe the formalization; it links here. This table maps it to the code.
+
+| paper | status here |
+|---|---|
+| §1 Context: centring across the infinite places, product one, nesting of stages | proved (`RelativeFock.lean`) |
+| §1 Context: the relative moment identity for the weighted Gaussian Fock space | stated only (`ArchimedeanMellinBridge`), not proved |
+| §1 Context, Status: multiplicativity over places; radial ratio at integer shifts | proved (`Places.lean`, `Radial.lean`) |
+| §2 The object: `hk(κ, N)` | the GRH formalisation's `New.hookNumber` |
+| §3 Theorem 1 (hook product and beta-number forms) | proved, modulo the uniqueness of highest-weight vectors (see [Axioms](#axioms)) |
+| §3 Corollary `f^λ · ‖v_λ‖² = \|λ\|!` | not formalized (standard tableaux are not defined here) |
+| §4 Readings: Fischer, hook product, Frobenius, Cayley–Capelli, evaluation at `I` | proved (`fischer`, `fischer_hwv_eq_hookProd`, `frobenius`, `cayleyConst`, `evalI_detD_hwv_mul_det`) |
+| §4 Readings: Bargmann–Fock (Ginibre), tableaux, representation-theoretic | not formalized |
+| §5 Proof: reductions, adjunction, raising operators, the constant as a count | proved, standard axioms only |
+| §5 Proof: uniqueness (analytic input, `hwv_unique`) | stated with `sorry_analysis`, not proved |
+| §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized |
 
 ## Layout
 
@@ -34,7 +55,7 @@ theorem HookRH.fockHookStatement : FockHookStatement
 | `HookRH/Places.lean` | one Fock space per place: `⟨∏_τ p_τ, ∏_τ q_τ⟩ = ∏_τ ⟨p_τ, q_τ⟩` for the GRH formalisation's `fockPairing` (`fockPairing_prod_places`) |
 | `HookRH/Radial.lean` | the radial/angular split `‖P‖² = ∏β_i! / ∏(β_i − β_j)` per place, and at integer centred shifts the radial ratio equals `RelativeFock.towerMellin` (`radial_ratio_eq_towerMellin`, `hookNumber_ratio_eq_towerMellin`) |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
-| `paper/fock_hook_identity.tex` | a short paper (draft; compile with `xelatex` or `lualatex`) |
+| `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
 
 The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti).
 
@@ -73,8 +94,8 @@ recreate it (Settings → Environments), use:
   done
   ```
 * network: limited, with package managers allowed, plus `github.com`, `raw.githubusercontent.com`,
-  `release-assets.githubusercontent.com` (elan and Lean toolchain downloads) and `cache.mathlib.org`
-  (Mathlib's cache).
+  `release-assets.githubusercontent.com`, `release.lean-lang.org` (elan and Lean toolchain downloads)
+  and `cache.mathlib.org` (Mathlib's cache).
 
 Use `lake exe mathlib/cache get` here, not `lake exe cache get`: the latter runs the GRH
 formalisation's own cache script, which only works inside its repository.
