@@ -53,10 +53,31 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/RelativeFockBridge.lean` | the proposed moment identity for the polynomial-weighted Gaussian Fock space (`ArchimedeanMellinBridge`), stated as a proposition, not proved |
 | `HookRH/Places.lean` | one Fock space per place: `⟨∏_τ p_τ, ∏_τ q_τ⟩ = ∏_τ ⟨p_τ, q_τ⟩` for the GRH formalisation's `fockPairing` (`fockPairing_prod_places`) |
 | `HookRH/Radial.lean` | the radial/angular split `‖P‖² = ∏β_i! / ∏(β_i − β_j)` per place, and at integer centred shifts the radial ratio equals `RelativeFock.towerMellin` (`radial_ratio_eq_towerMellin`, `hookNumber_ratio_eq_towerMellin`) |
+| `HookRH/CentredScaling.lean` | a positive vector over the places as a common scale times a part of product one (`geomMean`, `rel`, `prod_rel`, `rel_smul`, `rel_eq_one_iff`) |
+| `HookRH/CentredAdelicSum.lean` | the scaling idele of the GRH formalisation's `New.adelicSum` in centred form: `κ_w = κ̄ · ρ_w` with `∏_w ρ_w = 1` (`adelicSum_equiv_fst`, `prod_relScale`, `relScale_eq`, `relScale_eq_one_iff`) |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
 
 The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti).
+
+## Towards a place-homogeneous Fock space
+
+In the GRH formalisation the Fock space attached to a hermitian space is the adelic model
+`New.𝒮 V`. `New.adelicSum` identifies it with a product of real Fock models that are the same at
+every infinite place (`New.realSigns` ignores the place) and a finite one. The identification is
+multiplication by `New.WeilData.scaleIdele`, whose infinite components
+`κ_w = (2π Im Φ_w(ȷ))^{-1/2}` depend on the place. The place weights `γ_w` of the Weil
+representation are a second source of place dependence, not yet treated.
+
+`HookRH/CentredAdelicSum.lean` is the first step: it splits `κ_w = κ̄ · ρ_w`, a common scale times
+a relative scale of product one, and rewrites `New.adelicSum` that way. The relative scale depends
+only on the ratios of the `Im Φ_w(ȷ)` and is trivial exactly when they are all equal. The next
+step is a homogeneous model, scaled by `κ̄` alone, with the `ρ_w` carried separately, together with
+proofs that the Weil action and the theta functional correspond. The GRH formalisation itself is
+not modified.
+
+Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
+their TauCeti dependencies, which have no prebuilt cache.
 
 ## Axioms
 

@@ -1,3 +1,4 @@
+import HookRH.CentredAdelicSum
 import HookRH.Bridge
 import HookRH.RelativeFockBridge
 import HookRH.Radial
@@ -17,3 +18,8 @@ import HookRH.Radial
 #print axioms HookRH.hookNumber_eq_prod_radial_div_angular
 #print axioms HookRH.radial_ratio_eq_towerMellin
 #print axioms HookRH.hookNumber_ratio_eq_towerMellin
+#print axioms HookRH.Centred.prod_rel
+#print axioms HookRH.CentredAdelicSum.adelicSum_equiv_fst
+#print axioms HookRH.CentredAdelicSum.prod_relScale
+#print axioms HookRH.CentredAdelicSum.relScale_eq
+#print axioms HookRH.CentredAdelicSum.relScale_eq_one_iff
