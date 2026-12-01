@@ -1,7 +1,7 @@
 # Hook-RH
 
-A partial Lean formalization accompanying the paper *Hook numbers in a formal proof of GRH: a closed
-form* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
+A partial Lean formalization accompanying the paper *Formal proof of the Riemann Hypothesis: homogeneous
+structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
 
 The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
 ([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
