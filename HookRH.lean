@@ -23,3 +23,5 @@ import HookRH.CentredKernel
 import HookRH.CentredThetaSum
 import HookRH.CentredGRHData
 import HookRH.GramPlaces
+import HookRH.LiftCostPlaces
+import HookRH.DirectionPlaces

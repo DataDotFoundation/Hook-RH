@@ -72,6 +72,8 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredThetaSum.lean` | the sparse-theta-sum step `New.Rows.exists_norm_modKernel_sub_fockInner_le` in the homogeneous coordinate: the same conclusion under the place-uniform hypothesis `m ‖Φ_w c‖ ≤ κ̄⁻¹ λ`, with the extra factor `R^{2q}` for a bound `R` on the relative scales (`exists_norm_modKernel_sub_fockInner_le_centred`) |
 | `HookRH/CentredGRHData.lean` | for the fields `P.E s` of the GRH proof, `Im Φ_w(ȷ) = 1/√d` at every place (`imJ_eq`), so every relative scale is `1` (`relScale_eq_one`), `centredSum = adelicSum`, `centredCoord = realCoord`, and the homogeneous threshold is the per-place one (`commonScale_inv_eq`) |
 | `HookRH/GramPlaces.lean` | the Gram determinant of the lifts place by place: one type `Place` of archimedean (`σ : ℂ ≃+* ℂ`) and finite (`ι ∣ ℓ`) places, the local twist (`1` at `σ`, `ξ_ι` at `ι`), local bounds `\|Gram(ξ_v)\|_v ≤ e^{b_v}` (`LocalGramLe`); the covolume and the index are the archimedean and finite suppliers of these bounds (`localGramLe_of_covolumeLe_of_indexLe`), and Theorem C is the product formula for the Gram determinant (`gram_product_formula`, `covolume_add_index_nonneg_basis`) |
+| `HookRH/LiftCostPlaces.lean` | the comparison determinant `Δ(ϑ) = det(pr U_ϑ)` of one lift (`New.Data.heightLe_liftDeterminant_ratio`) has local bounds at every place at the local twist (`1` at `σ`, `ξ_ι^j` at `ι`, `localTwistedLe_comparisonDet`), the same pattern as the Gram determinant of Theorem C; hence the height of `Δ(ξ_ι^j)/Δ(1)` (`heightLe_comparisonDet_ratio`, through `HookRH.GramPlaces.heightLe_twist_ratio`) |
+| `HookRH/DirectionPlaces.lean` | the direction amount `∑_σ (s_∞ − s_fin)` as a sum over the places of `ℚ`: `∑_τ jetSize(κ_τ)` at `∞` and `−2 log p · localPrimeSumTotal p` at `p` (`directionAmount_eq_sum_places`), zero at `p ≥ x₁` (`localDirection_eq_zero`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -205,6 +207,16 @@ local clearing factor `λ_v` (`1` at the archimedean places, `|γ_ι|^{2n'}` at 
 `0 ≤ c + 2δ + n'(b_short + b_denom) + b_vol`, under the hypotheses of
 `TwistedLattice.covolume_add_index_nonneg`, as the product formula with clearing factors
 (`cleared_gram_product_formula`).
+
+The same pattern bounds the second determinant of the lower bound, the comparison determinant
+`Δ(ϑ) = det(pr U_ϑ)` of one lift: local bounds at the local twist of every place
+(`HookRH/LiftCostPlaces.lean`), joined by one lemma for any number that depends on a twist
+(`HookRH.GramPlaces.heightLe_twist_ratio`). What is left of the cost of one lift is a ratio of
+Hecke values, whose height is governed by the direction amount. `HookRH/DirectionPlaces.lean`
+writes the direction amount as a sum of local terms over the places of `ℚ`: the sizes of
+derivatives `∑_τ jetSize(κ_τ)` at `∞` (they enter through the archimedean size of the squared norm
+of an untwisted lift) and `−2 log p · F(p)` at each prime `p` (they enter through the valuations at
+`ι ∣ p` of pairings with test forms), zero for `p ≥ x₁`.
 
 Still to do in this direction: the local factors themselves, at the archimedean places the Rallis products whose
 normalisation is the hook numbers (`New/Determinant/Chain/NormOfChain.lean`), at the finite places

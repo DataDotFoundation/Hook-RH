@@ -28,6 +28,8 @@ This file states that argument homogeneously over all places.
   a bound `b_vol` on the height of the twist ratios `Z(1) / Z(ξ_ι)`, give `0 ≤ c + d + b_vol`: the
   product formula for the Gram determinant.
 * `covolume_add_index_nonneg_basis`: Theorem C for a basis, as the composite of the two.
+* `LocalTwistedLe`, `heightLe_twist_ratio`: the pattern for any number `Δ(ξ)` that depends on a
+  twist: local bounds at the local twists of all places bound the height of `Δ(θ ι) / Δ(1)`.
 * Completing a family to a basis: `LocalClearedGramLe` allows a clearing factor `λ_v` at each place
   (`clearAt γ n'`: `1` at the archimedean places, `|γ_ι|^{2n'}` at `ι`, for the denominators `γ_ι` of
   the `n'` added vectors). `localClearedGramLe_completion` supplies the local bounds of the completed
@@ -160,6 +162,32 @@ theorem localClearedGramLe_completion {n n' : ℕ} {y : Fin n → V} {z : Fin n'
   · simpa [← mul_sum] using he_sum U hU
 
 end
+
+section TwistRatio
+
+/-- **Local bounds for a number that depends on the twist**: at every place `v`, the number `Δ` at
+the local twist of `v` (`1` at an archimedean place, `θ ι` at `ι`) is at most `e^{b v}` for the
+absolute value of `v`. -/
+def LocalTwistedLe {T : Type} [One T] (θ : PrimePadicIso → T) (Δ : T → ℂ) (b : Place → ℝ) : Prop :=
+  ∀ v : Place, absAt v (Δ (twistAt θ v)) ≤ exp (b v)
+
+/-- **The height of a twist ratio from local bounds.** If `Δ` has local bounds at every place, at
+the local twists, with budget `c + d`, and `Δ 1 ≠ 0`, then the family of ratios `Δ (θ ι) / Δ 1` has
+height at most `c + d`. This is the common pattern of the two determinants of the lower bound: the
+Gram determinant of the lifts (Theorem C) and the comparison determinant of one lift
+(`HookRH/LiftCostPlaces.lean`). -/
+theorem heightLe_twist_ratio {T : Type} [One T] {θ : PrimePadicIso → T} {Δ : T → ℂ}
+    {b : Place → ℝ} {c d : ℝ} (hΔ : LocalTwistedLe θ Δ b) (h_budget : BudgetLe b c d)
+    (h_one : Δ 1 ≠ 0) :
+    HeightLe (fun ι ↦ Δ (θ ι) / Δ 1) (c + d) := by
+  obtain ⟨h_arch, e, h_fin, he_sum⟩ := h_budget
+  refine .of_mul_le (H := Δ 1) h_one (α := c)
+    (fun σ => (hΔ (.inl σ)).trans (exp_le_exp.2 (h_arch σ))) e (fun ι => ?_)
+    (fun U hU => by linarith [he_sum U hU])
+  rw [mul_div_cancel₀ _ h_one]
+  exact (hΔ (.inr ι)).trans (exp_le_exp.2 (h_fin ι))
+
+end TwistRatio
 
 section ProductFormula
 

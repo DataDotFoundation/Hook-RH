@@ -1,3 +1,5 @@
+import HookRH.LiftCostPlaces
+import HookRH.DirectionPlaces
 import HookRH.GramPlaces
 import HookRH.CentredGRHData
 import HookRH.CentredThetaSum
@@ -82,3 +84,8 @@ import HookRH.Radial
 #print axioms HookRH.GramPlaces.localClearedGramLe_completion
 #print axioms HookRH.GramPlaces.cleared_gram_product_formula
 #print axioms HookRH.GramPlaces.covolume_add_index_nonneg_places
+#print axioms HookRH.GramPlaces.heightLe_twist_ratio
+#print axioms HookRH.LiftCostPlaces.localTwistedLe_comparisonDet
+#print axioms HookRH.LiftCostPlaces.heightLe_comparisonDet_ratio
+#print axioms HookRH.DirectionPlaces.directionAmount_eq_sum_places
+#print axioms HookRH.DirectionPlaces.localDirection_eq_zero
