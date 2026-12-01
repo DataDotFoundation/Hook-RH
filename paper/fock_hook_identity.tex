@@ -43,6 +43,24 @@ partial) formalization is available at \url{https://github.com/DataDotFoundation
 
 \section{Context}\label{sec:context}
 
+\subsection*{Motivation}
+For the Riemann zeta function, the moment conjectures take their simplest form once the phase is
+removed: Hardy's function $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$ is real on the critical line, and
+its random-matrix model is the characteristic polynomial of a unitary matrix rotated in the same way,
+so that it is real on the unit circle. The same normalisation simplifies the joint moment
+conjectures for $Z$ and its derivative $Z'$: in the unitary model these joint moments reduce to sums
+over partitions of explicit combinatorial weights, hook-type products, with Barnes $G$ values as the
+normalising factor \cite{De}. The lesson we draw is that a normalisation that treats all the pieces
+alike can bring hidden combinatorial structure to the surface.
+
+The analogous move for the GRH formalisation is to harmonise its data across the places. Doing so
+at the level of the number fields themselves runs against the inertia of the way number fields,
+their places and their absolute values are normalised in Lean, and against the size of the proof.
+As a first step it seemed more accessible, and more interesting, to ask what harmonisation across
+places brings at another stage of the proof: the Fock spaces at the infinite places, where the hook
+numbers of this note live. (The Hardy phase itself does not carry over; see \emph{What the
+normalisation does not do} below.)
+
 This note grew out of an attempt to reorganise the archimedean side of the GRH formalisation
 around a second, \emph{relative} Fock space, normalised across the infinite places. Its
 combinatorics should be clearer than that of the Gram determinants the proof actually manipulates.
@@ -92,9 +110,7 @@ $\Gamma_3(\cdot\mid 1,g,g)$.
 \end{itemize}
 In short: one Gamma per box, a $G$ (or $\Gamma_2$) per diagram, a $\Gamma_3$ per chain. For integer
 shifts $\delta$ the moments are ratios of hook products, $H(\lambda+\delta)/H(\lambda)$, which are
-purely combinatorial. The same pattern, with Barnes $G$ values as the normalising factor and
-sums over partitions weighted by hook-type products, governs the joint moments of characteristic
-polynomials of random unitary matrices and of their derivatives \cite{De}. The denominator of the relative moment is the hook number itself: by the
+purely combinatorial. This is the pattern of the joint moments recalled in the motivation above. The denominator of the relative moment is the hook number itself: by the
 Bargmann--Fock reading, $\int|P_q|^2d\mu=\mathrm{hk}(\mu^-_j)$. Theorem~\ref{thm:main} evaluates it
 as a hook product, in closed form (Section~\ref{sec:consequences}); this is the algebraic part of the proposal that is
 proved here.
@@ -202,9 +218,8 @@ Theorem~\ref{thm:main} is a moment identity for the complex Ginibre ensemble,
 \[
 \mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
 \]
-whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$. Compare the unitary case, where
-moments of characteristic polynomials and their derivatives are likewise reduced to sums over
-partitions of explicit combinatorial weights \cite{De}. We work throughout with
+whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$. Compare the unitary joint moments recalled
+in Section~\ref{sec:context}. We work throughout with
 the Fischer form, which needs no analysis. The Gaussian reading is the one in which the frame
 constants of the GRH proof are mean squares.
 
