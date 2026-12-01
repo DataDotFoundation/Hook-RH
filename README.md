@@ -75,6 +75,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/LiftCostPlaces.lean` | the comparison determinant `Δ(ϑ) = det(pr U_ϑ)` of one lift (`New.Data.heightLe_liftDeterminant_ratio`) has local bounds at every place at the local twist (`1` at `σ`, `ξ_ι^j` at `ι`, `localTwistedLe_comparisonDet`), the same pattern as the Gram determinant of Theorem C; hence the height of `Δ(ξ_ι^j)/Δ(1)` (`heightLe_comparisonDet_ratio`, through `HookRH.GramPlaces.heightLe_twist_ratio`) |
 | `HookRH/DirectionPlaces.lean` | the direction amount `∑_σ (s_∞ − s_fin)` as a sum over the places of `ℚ`: `∑_τ jetSize(κ_τ)` at `∞` and `−2 log p · localPrimeSumTotal p` at `p` (`directionAmount_eq_sum_places`), zero at `p ≥ x₁` (`localDirection_eq_zero`) |
 | `HookRH/HeckeRatioPlaces.lean` | the ratio of Hecke values in the cost of one lift, with its ingredients read through `localDirection`: at `∞` the squared norm of the untwisted lift (`heightLe_norm_trivialLift_sq_places`), at each prime `l` the test-form pairings, which lose at most `e^{localDirection l / 2}` (`exists_isTestForm_le_norm_inner_places`), and the height of the inverse ratio as `6B − ∑_v localDirection v`, reproved as a ledger over the places of `ℚ` (`heightLe_inv_ratio_places`) |
+| `HookRH/OneRowHooks.lean` | one-row diagrams: `H((L)) = L!` (`hookProd_oneRow`); the one-row case of the Fock hook identity (`hookNumber_oneRow`), which gives the GRH formalisation's `LValueData.hookNumber_eq_prod_factorial` (`hookNumber_descentPair_eq_prod_factorial`); and `jetSize j = log H((j)) + j log (M/Ω)` (`jetSize_eq_log_hookProd`), so the archimedean local term of the direction amount is a sum of logarithms of hook products plus a linear term (`localDirection_none_eq`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -223,6 +224,13 @@ most `B − localDirection ∞`; at `l` a test-form pairing loses at most `e^{lo
 the height of the inverse ratio of Hecke values as `6B − ∑_v localDirection v`, reproved with the
 factor of the pairings bounded place by place: the final tally is a ledger over the places of `ℚ`,
 and the direction amount is never formed.
+
+At `∞` the chain ends in the hook numbers. The size of a derivative of order `j` is
+`jetSize j = log j! + j log (M/Ω)`, and `j!` is the hook number of the one-row diagram `(j)`: the
+squared norm of a lift from `U(1)` has hook number `∏_τ (rowLength τ)!`, the one-row case of the Fock
+hook identity (`HookRH/OneRowHooks.lean`). So the archimedean local term of the direction amount is
+`∑_τ (log H((κ_τ)) + κ_τ log (M/Ω))`, a sum over the infinite places of logarithms of hook
+products.
 
 Still to do in this direction: the local factors themselves, at the archimedean places the Rallis products whose
 normalisation is the hook numbers (`New/Determinant/Chain/NormOfChain.lean`), at the finite places
