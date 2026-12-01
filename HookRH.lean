@@ -15,3 +15,4 @@ import HookRH.CentredFock
 import HookRH.CentredWeil
 import HookRH.CentredJets
 import HookRH.CentredWeights
+import HookRH.StaircaseColumns

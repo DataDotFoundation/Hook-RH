@@ -1,3 +1,4 @@
+import HookRH.StaircaseColumns
 import HookRH.CentredWeights
 import HookRH.CentredJets
 import HookRH.CentredWeil
@@ -43,3 +44,5 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.centredTheta_translate_finiteImage
 #print axioms HookRH.TowerWeights.centre_liftWeight
 #print axioms HookRH.TowerWeights.liftWeight_eq_mean_add_centre
+#print axioms HookRH.Staircase.colsMinus_eq
+#print axioms HookRH.Staircase.colsMinus_indep
