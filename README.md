@@ -104,6 +104,16 @@ Still to do: treat the place weights `γ_w`, and restate the other files that us
 Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
 their TauCeti dependencies, which have no prebuilt cache.
 
+## Drafts
+
+`drafts/` holds files that are not yet checked by Lean and are not imported by `HookRH.lean`:
+
+* `drafts/CentredWeights.lean`: the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ` split into a mean,
+  moved by the tower, and a centred part, the same at every stage `j`.
+* `drafts/StaircaseColumns.lean`: the diagram `μ⁻_j` whose hook number the GRH proof uses is the
+  staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height,
+  the same at every place.
+
 ## Axioms
 
 Every result in `HookRH/Audit.lean`, including `fockHookStatement` and `hwv_unique`, depends only on
