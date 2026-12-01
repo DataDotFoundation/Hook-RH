@@ -1,3 +1,4 @@
+import HookRH.RelativeLift
 import HookRH.RelativeDirection
 import HookRH.UpperBoundPlaces
 import HookRH.OneRowHooks
@@ -109,3 +110,7 @@ import HookRH.Radial
 #print axioms HookRH.RelativeDirection.jetSize_eq_log_Gamma
 #print axioms HookRH.RelativeDirection.localDirection_none_eq_mean_add_relative
 #print axioms HookRH.RelativeDirection.localDirection_none_eq_towerMellin
+#print axioms HookRH.RelativeLift.relPart_comp_equiv
+#print axioms HookRH.RelativeLift.meanR_comp_equiv
+#print axioms HookRH.RelativeLift.sum_jetSize_eq_mean_add_relative
+#print axioms HookRH.RelativeLift.exists_log_norm_map_norm_sq_trivialLift_relative

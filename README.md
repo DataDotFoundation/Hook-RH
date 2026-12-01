@@ -79,6 +79,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/OneRowHooks.lean` | one-row diagrams: `H((L)) = L!` (`hookProd_oneRow`); the one-row case of the Fock hook identity (`hookNumber_oneRow`), which gives the GRH formalisation's `LValueData.hookNumber_eq_prod_factorial` (`hookNumber_descentPair_eq_prod_factorial`); and `jetSize j = log H((j)) + j log (M/Ω)` (`jetSize_eq_log_hookProd`), so the archimedean local term of the direction amount is a sum of logarithms of hook products plus a linear term (`localDirection_none_eq`) |
 | `HookRH/UpperBoundPlaces.lean` | the upper bound place by place: the normalising factor `c_B = ∏ l^{-g_l}` of Theorem A satisfies the product formula `log c_B + ∑_l g_l log l = 0` (`log_invGainFactor_add_sum_eq_zero`), so trading divisibility for size moves budget between places without changing the total; and the family of Theorems A and B has local Gram bounds at every place, with the archimedean and finite budgets also bounded below by Theorem C (`exists_family_localGramLe`) |
 | `HookRH/RelativeDirection.lean` | the archimedean local term in the relative Fock language: with the weights split as `κ_τ = κ̄ + κ̃_τ`, `δ_∞ = f (log Γ(κ̄+1) + κ̄ log(M/Ω)) + ∑_τ log(Γ(κ̄+1+κ̃_τ)/Γ(κ̄+1))` (`localDirection_none_eq_mean_add_relative`), and the relative part is the one-row tower moment `RelativeFock.towerMellin κ̄ Δ 1 κ` (`localDirection_none_eq_towerMellin`) |
+| `HookRH/RelativeLift.lean` | the relative moment does not depend on the numbering of the places (`relPart_comp_equiv`), as a conjugate `σ` permutes them; for any weights, `∑_τ jetSize(w_τ)` is a mean term plus the relative moment (`sum_jetSize_eq_mean_add_relative`); and every conjugate `log \|σ ‖φ₁‖²\|` of the squared norm of an untwisted lift is, up to `c + r`, the mean term plus the relative moment of the row lengths (`exists_log_norm_map_norm_sq_trivialLift_relative`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -237,7 +238,11 @@ products. Split the weights into their mean and centred parts, `κ_τ = κ̄ + �
 `δ_∞ = f (log Γ(κ̄+1) + κ̄ log(M/Ω)) + log towerMellin κ̄ Δ 1 κ`, a term for the mean weight, the
 same at every place, plus the logarithm of the one-row moment of the relative Fock space, which
 carries all the dependence on the place (`HookRH/RelativeDirection.lean`). This is the first
-quantity used by the GRH proof that is written in the relative Fock language.
+quantity used by the GRH proof that is written in the relative Fock language. The same holds for
+every conjugate of the squared norm `‖φ₁‖²` of an untwisted lift, the archimedean input of the
+Hecke ratio: `log |σ ‖φ₁‖²| = c + r + f (log Γ(ℓ̄+1) + ℓ̄ log(M/Ω)) + relPart ℓ` for the row lengths
+`ℓ`, and the relative moment is unchanged when `σ` permutes the places
+(`HookRH/RelativeLift.lean`).
 
 The upper bound has the same form (`HookRH/UpperBoundPlaces.lean`). Theorem A normalises its target
 forms by the rational number `c_B = ∏_l l^{-g_l}`, which adds `2 log c_B` to the size at the
