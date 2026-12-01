@@ -64,3 +64,5 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.modelInner_modelEquiv
 #print axioms HookRH.CentredAdelicSum.fockInner_realHeisenbergOp_eq
 #print axioms HookRH.CentredAdelicSum.dataInner_traceChar_centred
+#print axioms HookRH.CentredAdelicSum.norm_le_mul_norm_relInv
+#print axioms HookRH.CentredAdelicSum.norm_modelInner_heisenbergOp_le
