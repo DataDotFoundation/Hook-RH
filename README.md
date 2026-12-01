@@ -70,6 +70,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredEstimates.lean` | the lattice estimates of `ThetaKernelEstimates` (`New.Rows.le_norm_realCoord`, `New.Rows.tsum_inv_norm_realCoord_pow_le`) in the homogeneous coordinate, under the place-uniform hypothesis `m ‖Φ_w c‖ ≤ κ̄⁻¹ λ` instead of `m ‖Φ_w c‖ ≤ κ_w⁻¹ λ` (`le_norm_centredCoord`, `tsum_inv_norm_centredCoord_pow_le`) |
 | `HookRH/CentredKernel.lean` | `modelEquiv` is unitary (`modelInner_modelEquiv`); the Fock coefficient `⟨v, ϱ(realCoord z) w⟩` is the relative coefficient at `centredCoord z` (`fockInner_realHeisenbergOp_eq`); the theta-kernel pairing of `New.Rows.dataInner_traceChar` in these terms (`dataInner_traceChar_centred`); the decay of the relative coefficients, `\|⟨D^*v, ϱ_rel(z) D^*ω(σ)v⟩\| ≤ C_k R^{2k} \|z\|^{-2k}` when every `ρ_w ≤ R` (`norm_le_mul_norm_relInv`, `norm_modelInner_heisenbergOp_le`) |
 | `HookRH/CentredThetaSum.lean` | the sparse-theta-sum step `New.Rows.exists_norm_modKernel_sub_fockInner_le` in the homogeneous coordinate: the same conclusion under the place-uniform hypothesis `m ‖Φ_w c‖ ≤ κ̄⁻¹ λ`, with the extra factor `R^{2q}` for a bound `R` on the relative scales (`exists_norm_modKernel_sub_fockInner_le_centred`) |
+| `HookRH/CentredGRHData.lean` | for the fields `P.E s` of the GRH proof, `Im Φ_w(ȷ) = 1/√d` at every place (`imJ_eq`), so every relative scale is `1` (`relScale_eq_one`), `centredSum = adelicSum`, `centredCoord = realCoord`, and the homogeneous threshold is the per-place one (`commonScale_inv_eq`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -77,6 +78,15 @@ The paper does not describe the formalization; it links here. This table maps it
 The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti).
 
 ## Towards a place-homogeneous Fock space
+
+**For the GRH proof itself the scales are already homogeneous.** Its Weil data take
+`ȷ = -1/√(-d)` in the imaginary quadratic subfield, so every embedding sends `ȷ` to `i/√d` and
+`Im Φ_w(ȷ)` is the same at every place. `HookRH/CentredGRHData.lean` proves that all relative
+scales `ρ_w` are then `1`: the homogeneous identification is `New.adelicSum` itself and the
+centred coordinate is `New.realCoord`. Items 1–4, 7, 9 and 10 below hold for any CM field with
+Weil data, and specialise to the GRH formalisation's own statements (with `R = 1`). The place
+dependence that is genuinely present in the proof is that of the weights `γ_w` of the characters
+(items 5, 6 and 8).
 
 In the GRH formalisation the Fock space attached to a hermitian space is the adelic model
 `New.𝒮 V`. `New.adelicSum` identifies it with a product of real Fock models that are the same at
