@@ -69,6 +69,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredTwists.lean` | the determinant twists `∏_w (det y_w)^{γ_w}` of `New.realPairWeil`: a common integer shift of the weights is a power of the global character `∏_w det` (`realPairWeil_add_const`); the slice weight `targetWeight` and the lift weights along the tower differ from their base by such a shift (`realPairWeil_targetWeight`, `realPairWeil_neg_liftWeight`); the descent pair's exponent `detExp` is the same at every place (`detExp_descentPair_indep`), so its twist is a global character (`realPairWeil_detExp_descentPair`) |
 | `HookRH/CentredEstimates.lean` | the lattice estimates of `ThetaKernelEstimates` (`New.Rows.le_norm_realCoord`, `New.Rows.tsum_inv_norm_realCoord_pow_le`) in the homogeneous coordinate, under the place-uniform hypothesis `m ‖Φ_w c‖ ≤ κ̄⁻¹ λ` instead of `m ‖Φ_w c‖ ≤ κ_w⁻¹ λ` (`le_norm_centredCoord`, `tsum_inv_norm_centredCoord_pow_le`) |
 | `HookRH/CentredKernel.lean` | `modelEquiv` is unitary (`modelInner_modelEquiv`); the Fock coefficient `⟨v, ϱ(realCoord z) w⟩` is the relative coefficient at `centredCoord z` (`fockInner_realHeisenbergOp_eq`); the theta-kernel pairing of `New.Rows.dataInner_traceChar` in these terms (`dataInner_traceChar_centred`); the decay of the relative coefficients, `\|⟨D^*v, ϱ_rel(z) D^*ω(σ)v⟩\| ≤ C_k R^{2k} \|z\|^{-2k}` when every `ρ_w ≤ R` (`norm_le_mul_norm_relInv`, `norm_modelInner_heisenbergOp_le`) |
+| `HookRH/CentredThetaSum.lean` | the sparse-theta-sum step `New.Rows.exists_norm_modKernel_sub_fockInner_le` in the homogeneous coordinate: the same conclusion under the place-uniform hypothesis `m ‖Φ_w c‖ ≤ κ̄⁻¹ λ`, with the extra factor `R^{2q}` for a bound `R` on the relative scales (`exists_norm_modKernel_sub_fockInner_le_centred`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -143,11 +144,14 @@ Done so far:
    into the relative Fock model, whose Gaussian has width `ρ_w` at the place `w`, so the decay of
    its coefficients is anisotropic. `norm_modelInner_heisenbergOp_le` restates the decay estimate
    `New.Fock.norm_fockInner_realHeisenbergOp_le` there, at the explicit cost `R^{2k}` for a bound
-   `R` on the relative scales; it is free exactly when all `ρ_w = 1`. Combining it with
-   `tsum_inv_norm_centredCoord_pow_le` should give the sparse-theta-sum bound `C_k R^{2k} (5/m)^{2k}`
-   under the threshold `κ̄⁻¹ λ` at every place, trading the place dependence of the hypothesis for
-   one global constant; that combination (the analogue of
-   `New.Rows.exists_norm_modKernel_sub_fockInner_le`) is not yet written in Lean.
+   `R` on the relative scales; it is free exactly when all `ρ_w = 1`.
+10. `HookRH/CentredThetaSum.lean` combines them into the sparse-theta-sum step itself,
+   `exists_norm_modKernel_sub_fockInner_le_centred`: some `Ψ` modulo `𝔪` has its theta kernel at
+   `(g u, h u')` within `R^{2q} (100 (d + 2q) / m²)^q (‖u‖ ‖u'‖)^{3q} |⟨v, v⟩|` of `⟨v, Ω(u, u') v⟩`,
+   under `m |Φ_w c| ≤ κ̄⁻¹ λ` at every place. This is the conclusion of
+   `New.Rows.exists_norm_modKernel_sub_fockInner_le` with the per-place thresholds `κ_w⁻¹ λ`
+   replaced by their common geometric mean, and the place dependence collected in the single
+   factor `R^{2q}`. With `R = max_w ρ_w` the factor is `1` exactly when all `κ_w` are equal.
 
 The proof proper (`New`) uses `New.adelicSum` directly only in `New/Determinant/Exchange/RealVectors.lean`,
 inside a change of variables where `New.realCoord (adelicSum y) = y.1` cancels the scales; no

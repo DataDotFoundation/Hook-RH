@@ -1,3 +1,4 @@
+import HookRH.CentredThetaSum
 import HookRH.CentredKernel
 import HookRH.CentredTwists
 import HookRH.CentredIntegrated
@@ -66,3 +67,5 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.dataInner_traceChar_centred
 #print axioms HookRH.CentredAdelicSum.norm_le_mul_norm_relInv
 #print axioms HookRH.CentredAdelicSum.norm_modelInner_heisenbergOp_le
+#print axioms HookRH.CentredAdelicSum.norm_mean_theta_sub_fockInner_le_centred
+#print axioms HookRH.CentredAdelicSum.exists_norm_modKernel_sub_fockInner_le_centred
