@@ -79,6 +79,11 @@ The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti)
 
 ## Towards a place-homogeneous Fock space
 
+The aim is not to improve the estimates of the GRH proof but a more Tate-aligned view of this part
+of it: the same local recipe at every place, global objects as products of local ones, and the
+genuinely global content isolated in constraints of product one (paper, §1, *What the
+normalisation is for, and what it does not do*).
+
 **For the GRH proof itself the scales are already homogeneous.** Its Weil data take
 `ȷ = -1/√(-d)` in the imaginary quadratic subfield, so every embedding sends `ȷ` to `i/√d` and
 `Im Φ_w(ȷ)` is the same at every place. `HookRH/CentredGRHData.lean` proves that all relative

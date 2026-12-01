@@ -59,7 +59,7 @@ their places and their absolute values are normalised in Lean, and against the s
 As a first step it seemed more accessible, and more interesting, to ask what harmonisation across
 places brings at another stage of the proof: the Fock spaces at the infinite places, where the hook
 numbers of this note live. (The Hardy phase itself does not carry over; see \emph{What the
-normalisation does not do} below.)
+normalisation is for, and what it does not do} below.)
 
 This note grew out of an attempt to reorganise the archimedean side of the GRH formalisation
 around a second, \emph{relative} Fock space, normalised across the infinite places. Its
@@ -115,8 +115,26 @@ Bargmann--Fock reading, $\int|P_q|^2d\mu=\mathrm{hk}(\mu^-_j)$. Theorem~\ref{thm
 as a hook product, in closed form (Section~\ref{sec:consequences}); this is the algebraic part of the proposal that is
 proved here.
 
-\subsection*{What the normalisation does not do}
-It is a reorganisation of the archimedean data, not an improvement of the arithmetic estimates.
+\subsection*{What the normalisation is for, and what it does not do}
+The aim is not to improve the estimates of the GRH proof but to give a more Tate-aligned view of
+the results in this part of it. In the spirit of Tate's thesis \cite{Ta}, every place is treated by
+the same local recipe, global objects are products of local ones, and what is genuinely global is
+isolated in constraints of product one. In this part of the proof:
+\begin{itemize}
+\item the Fock space of all the infinite places is a product of identical one-place Fock spaces,
+and $\mathrm{hk}$ is a product of local hook products (Theorem~\ref{thm:main});
+\item the archimedean scales of the adelic Fock model split as a common scale times relative
+scales of product one, and for the fields of the GRH formalisation the relative scales are all $1$,
+since every embedding sends the purely imaginary element $\jmath=-1/\sqrt{-d}$ of the Weil data to
+$i/\sqrt d$;
+\item the lift weights split into a mean, moved by the tower, and a centred part that is the same
+at every stage, and the diagrams $\mu^-_j$ are the same staircase at every place, so the
+determinant twist of the descent is a power of the one global character $\prod_w\det(\cdot_w)$.
+\end{itemize}
+What remains place-dependent is then visible as such: the weights of the characters at the
+infinite places.
+
+The reorganisation does not improve the arithmetic estimates:
 \begin{itemize}
 \item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
 over all places is already $1$. The proof's height budget (\lean{HeightLe}) is a sum of
@@ -324,6 +342,8 @@ Algebra Number Theory 2 (2008), no.~1, 31--68. \href{https://doi.org/10.2140/ant
 \bibitem{FRT} J.~S.~Frame, G.~de~B.~Robinson, R.~M.~Thrall, \emph{The hook graphs of the symmetric
 group}, Canad.\ J.\ Math.\ 6 (1954).
 \bibitem{GW} R.~Goodman, N.~R.~Wallach, \emph{Symmetry, Representations, and Invariants}, Springer, 2009.
+\bibitem{Ta} J.~T.~Tate, \emph{Fourier analysis in number fields, and Hecke's zeta-functions}, in
+J.~W.~S.~Cassels, A.~Fröhlich (eds.), \emph{Algebraic Number Theory}, Academic Press, 1967, 305--347.
 \bibitem{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford, 1995.
 \end{thebibliography}
 
