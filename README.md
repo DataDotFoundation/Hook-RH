@@ -58,6 +58,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredFock.lean` | the place-homogeneous identification: pull-back of a Heisenberg datum and its vacuum (`isVacuum_comap`); `centredSum`, an orthogonal sum for the adelic datum that is multiplication by `κ̄` at every infinite place (`centredSum_equiv_fst`), with the relative scales moved into the real datum (`relHeisenberg`, `relVac_apply`); and the isomorphism of the archimedean models (`modelEquiv`, `measurePreserving_relInv`) |
 | `HookRH/CentredWeil.lean` | the adelic Weil representation in the homogeneous coordinates: tensor products agree (`tmul_modelEquiv`), `modelEquiv` intertwines the Heisenberg operators (`modelEquiv_heisenbergOp`), the adelic unitary group acts by the same block-diagonal matrices (`adeleMatrix_mulVec_centredSum`), `ω(g)` splits as the transported real Weil operator `relWeil` tensored with the finite one (`omega_tmul`), and the theta functional takes the same values (`theta_tmul_modelEquiv`) |
 | `HookRH/CentredJets.lean` | two results of the GRH formalisation's `ThetaJets` restated in the homogeneous coordinates: rational vectors (`vecAtPoint_eq_centredSum`, with `centredImage γ = κ̄⁻¹ · τ(γ)`, the same scale at every place) and the translation law for theta functions (`centredTheta_translate_finiteImage`, with the relative scales moved into the form `B_D = ∑ ρ_τ⁻² l̄ z`), plus the product formula on rational vectors (`beta_centredImage_mul_finite_eq_one`) |
+| `HookRH/CentredWeights.lean` | the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ` of the GRH formalisation split into a mean, moved by the tower (`mean_liftWeight`), and a centred part, the same at every stage `j` (`centre_liftWeight`, `liftWeight_eq_mean_add_centre`) |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
 
@@ -108,8 +109,6 @@ their TauCeti dependencies, which have no prebuilt cache.
 
 `drafts/` holds files that are not yet checked by Lean and are not imported by `HookRH.lean`:
 
-* `drafts/CentredWeights.lean`: the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ` split into a mean,
-  moved by the tower, and a centred part, the same at every stage `j`.
 * `drafts/StaircaseColumns.lean`: the diagram `μ⁻_j` whose hook number the GRH proof uses is the
   staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height,
   the same at every place.

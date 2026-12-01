@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Relative coordinates across the infinite places
