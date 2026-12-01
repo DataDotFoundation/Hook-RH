@@ -78,6 +78,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/HeckeRatioPlaces.lean` | the ratio of Hecke values in the cost of one lift, with its ingredients read through `localDirection`: at `∞` the squared norm of the untwisted lift (`heightLe_norm_trivialLift_sq_places`), at each prime `l` the test-form pairings, which lose at most `e^{localDirection l / 2}` (`exists_isTestForm_le_norm_inner_places`), and the height of the inverse ratio as `6B − ∑_v localDirection v`, reproved as a ledger over the places of `ℚ` (`heightLe_inv_ratio_places`) |
 | `HookRH/OneRowHooks.lean` | one-row diagrams: `H((L)) = L!` (`hookProd_oneRow`); the one-row case of the Fock hook identity (`hookNumber_oneRow`), which gives the GRH formalisation's `LValueData.hookNumber_eq_prod_factorial` (`hookNumber_descentPair_eq_prod_factorial`); and `jetSize j = log H((j)) + j log (M/Ω)` (`jetSize_eq_log_hookProd`), so the archimedean local term of the direction amount is a sum of logarithms of hook products plus a linear term (`localDirection_none_eq`) |
 | `HookRH/UpperBoundPlaces.lean` | the upper bound place by place: the normalising factor `c_B = ∏ l^{-g_l}` of Theorem A satisfies the product formula `log c_B + ∑_l g_l log l = 0` (`log_invGainFactor_add_sum_eq_zero`), so trading divisibility for size moves budget between places without changing the total; and the family of Theorems A and B has local Gram bounds at every place, with the archimedean and finite budgets also bounded below by Theorem C (`exists_family_localGramLe`) |
+| `HookRH/RelativeDirection.lean` | the archimedean local term in the relative Fock language: with the weights split as `κ_τ = κ̄ + κ̃_τ`, `δ_∞ = f (log Γ(κ̄+1) + κ̄ log(M/Ω)) + ∑_τ log(Γ(κ̄+1+κ̃_τ)/Γ(κ̄+1))` (`localDirection_none_eq_mean_add_relative`), and the relative part is the one-row tower moment `RelativeFock.towerMellin κ̄ Δ 1 κ` (`localDirection_none_eq_towerMellin`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -232,7 +233,11 @@ At `∞` the chain ends in the hook numbers. The size of a derivative of order `
 squared norm of a lift from `U(1)` has hook number `∏_τ (rowLength τ)!`, the one-row case of the Fock
 hook identity (`HookRH/OneRowHooks.lean`). So the archimedean local term of the direction amount is
 `∑_τ (log H((κ_τ)) + κ_τ log (M/Ω))`, a sum over the infinite places of logarithms of hook
-products.
+products. Split the weights into their mean and centred parts, `κ_τ = κ̄ + κ̃_τ`: then
+`δ_∞ = f (log Γ(κ̄+1) + κ̄ log(M/Ω)) + log towerMellin κ̄ Δ 1 κ`, a term for the mean weight, the
+same at every place, plus the logarithm of the one-row moment of the relative Fock space, which
+carries all the dependence on the place (`HookRH/RelativeDirection.lean`). This is the first
+quantity used by the GRH proof that is written in the relative Fock language.
 
 The upper bound has the same form (`HookRH/UpperBoundPlaces.lean`). Theorem A normalises its target
 forms by the rational number `c_B = ∏_l l^{-g_l}`, which adds `2 log c_B` to the size at the

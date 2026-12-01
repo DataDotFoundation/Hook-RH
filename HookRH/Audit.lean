@@ -1,3 +1,4 @@
+import HookRH.RelativeDirection
 import HookRH.UpperBoundPlaces
 import HookRH.OneRowHooks
 import HookRH.HeckeRatioPlaces
@@ -105,3 +106,6 @@ import HookRH.Radial
 #print axioms HookRH.UpperBoundPlaces.log_norm_invGainFactor
 #print axioms HookRH.UpperBoundPlaces.log_invGainFactor_add_sum_eq_zero
 #print axioms HookRH.UpperBoundPlaces.exists_family_localGramLe
+#print axioms HookRH.RelativeDirection.jetSize_eq_log_Gamma
+#print axioms HookRH.RelativeDirection.localDirection_none_eq_mean_add_relative
+#print axioms HookRH.RelativeDirection.localDirection_none_eq_towerMellin

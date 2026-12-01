@@ -28,3 +28,4 @@ import HookRH.DirectionPlaces
 import HookRH.HeckeRatioPlaces
 import HookRH.OneRowHooks
 import HookRH.UpperBoundPlaces
+import HookRH.RelativeDirection
