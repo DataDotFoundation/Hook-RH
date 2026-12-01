@@ -1,3 +1,4 @@
+import HookRH.CentredJets
 import HookRH.CentredWeil
 import HookRH.CentredFock
 import HookRH.CentredAdelicSum
@@ -35,3 +36,7 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.adeleMatrix_mulVec_centredSum
 #print axioms HookRH.CentredAdelicSum.omega_tmul
 #print axioms HookRH.CentredAdelicSum.theta_tmul_modelEquiv
+#print axioms HookRH.CentredAdelicSum.vecAtPoint_eq_centredSum
+#print axioms HookRH.CentredAdelicSum.beta_centredImage_mul_finite_eq_one
+#print axioms HookRH.CentredAdelicSum.pullForm_relInvCLM_apply
+#print axioms HookRH.CentredAdelicSum.centredTheta_translate_finiteImage

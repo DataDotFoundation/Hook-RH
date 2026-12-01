@@ -57,6 +57,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredAdelicSum.lean` | the scaling idele of the GRH formalisation's `New.adelicSum` in centred form: `κ_w = κ̄ · ρ_w` with `∏_w ρ_w = 1` (`adelicSum_equiv_fst`, `prod_relScale`, `relScale_eq`, `relScale_eq_one_iff`) |
 | `HookRH/CentredFock.lean` | the place-homogeneous identification: pull-back of a Heisenberg datum and its vacuum (`isVacuum_comap`); `centredSum`, an orthogonal sum for the adelic datum that is multiplication by `κ̄` at every infinite place (`centredSum_equiv_fst`), with the relative scales moved into the real datum (`relHeisenberg`, `relVac_apply`); and the isomorphism of the archimedean models (`modelEquiv`, `measurePreserving_relInv`) |
 | `HookRH/CentredWeil.lean` | the adelic Weil representation in the homogeneous coordinates: tensor products agree (`tmul_modelEquiv`), `modelEquiv` intertwines the Heisenberg operators (`modelEquiv_heisenbergOp`), the adelic unitary group acts by the same block-diagonal matrices (`adeleMatrix_mulVec_centredSum`), `ω(g)` splits as the transported real Weil operator `relWeil` tensored with the finite one (`omega_tmul`), and the theta functional takes the same values (`theta_tmul_modelEquiv`) |
+| `HookRH/CentredJets.lean` | two results of the GRH formalisation's `ThetaJets` restated in the homogeneous coordinates: rational vectors (`vecAtPoint_eq_centredSum`, with `centredImage γ = κ̄⁻¹ · τ(γ)`, the same scale at every place) and the translation law for theta functions (`centredTheta_translate_finiteImage`, with the relative scales moved into the form `B_D = ∑ ρ_τ⁻² l̄ z`), plus the product formula on rational vectors (`beta_centredImage_mul_finite_eq_one`) |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
 
@@ -90,8 +91,15 @@ Done so far:
    `relWeil(blockU g_∞) ⊗ ω_f(g_f)`, with `relWeil` the real Weil representation transported
    along `D` (`omega_tmul`); and the theta functional takes the same values.
 
-Still to do: treat the place weights `γ_w`, and state the parts of the GRH proof that use these
-objects in the homogeneous coordinates. The GRH formalisation itself is not modified.
+4. `HookRH/CentredJets.lean` restates two results of `Lib/Weil/Construction/ThetaJets` in these
+   coordinates. A rational vector `γ` now has real image `κ̄⁻¹ · τ(γ_i)`, the Minkowski embedding
+   with one scale for all places, instead of `κ_τ⁻¹ · τ(γ_i)` (`vecAtPoint_eq_centredSum`). The
+   translation law `New.entireTheta_translate_finiteImage` becomes the twisted translation by this
+   homogeneous vector for the pulled-back form `B_D(l, z) = ∑ ρ_τ⁻² l̄ z`
+   (`centredTheta_translate_finiteImage`): the relative scales leave the lattice and enter the
+   form.
+
+Still to do: treat the place weights `γ_w`, and restate the other files that use `New.adelicSum`. The GRH formalisation itself is not modified.
 
 Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
 their TauCeti dependencies, which have no prebuilt cache.
