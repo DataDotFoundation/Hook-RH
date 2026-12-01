@@ -1,7 +1,11 @@
 # Hook-RH
 
-A partial Lean formalization accompanying the paper *Formal proof of the Riemann Hypothesis: homogeneous
-structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
+A partial Lean formalization accompanying the paper *Hook numbers in the Lean formalization of GRH:
+homogeneous structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
+
+This is not a new proof of the Riemann hypothesis. It works inside an existing Lean formalization of
+GRH for Dirichlet L-functions, which it does not modify: it computes exactly a constant that proof
+only bounds, and reorganises its archimedean data so that every infinite place looks the same.
 
 The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
 ([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
@@ -27,6 +31,8 @@ The paper does not describe the formalization; it links here. This table maps it
 | paper | status here |
 |---|---|
 | §1 Context: centring across the infinite places, product one, nesting of stages | proved (`RelativeFock.lean`) |
+| §1 Context: the stage-`q` staircase `P_q = Δ_q^B ∏_{h<q} Δ_h^{g−1}`, the same at every place | proved from the GRH data (`StaircaseColumns.lean`) |
+| §1 Context: the lift weights centred across the places, the centred part constant along the tower | proved (`CentredWeights.lean`) |
 | §1 Context: the relative moment identity for the weighted Gaussian Fock space | stated only (`ArchimedeanMellinBridge`), not proved |
 | §1 Context, Status: multiplicativity over places; radial ratio at integer shifts | proved (`Places.lean`, `Radial.lean`) |
 | §2 The object: `hk(κ, N)` | the GRH formalisation's `New.hookNumber` |
@@ -36,7 +42,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | §4 Readings: Bargmann–Fock (Ginibre), tableaux, representation-theoretic | not formalized |
 | §5 Proof: reductions, adjunction, raising operators, the constant as a count | proved, standard axioms only |
 | §5 Proof: uniqueness (`hwv_unique`) | proved, by Gaussian elimination (no analysis needed) |
-| §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized |
+| §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized; the shape of `μ⁻_j` they rely on is proved (`StaircaseColumns.lean`) |
 
 ## Layout
 
@@ -101,10 +107,19 @@ Done so far:
    (`centredTheta_translate_finiteImage`): the relative scales leave the lattice and enter the
    form.
 
-Still to do: treat the place weights `γ_w`, and restate the other files that use `New.adelicSum`. The GRH formalisation itself is not modified.
+5. `HookRH/CentredWeights.lean` does the same for the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ`:
+   their mean is moved by the tower and their centred part is the same at every stage `j`, the
+   additive counterpart of the relative scales `ρ_w`, which do not depend on `j` either.
+6. `HookRH/StaircaseColumns.lean` reads the diagram `μ⁻_j` off the GRH formalisation's own
+   `descentPair`: it is the staircase assumed in `RelativeFockBridge.lean` and `Radial.lean`, and it
+   does not depend on the place.
 
-Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
-their TauCeti dependencies, which have no prebuilt cache.
+Still to do: treat the place weights `γ_w`, restate the other files that use `New.adelicSum`, and
+prove the relative moment identity (`ArchimedeanMellinBridge`). The GRH formalisation itself is not
+modified.
+
+The files above import modules of the GRH formalisation, including some from `New`, and their
+TauCeti dependencies; these have no prebuilt cache, so the first `lake build` compiles them.
 
 ## Axioms
 
