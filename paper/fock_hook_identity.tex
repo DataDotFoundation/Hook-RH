@@ -20,7 +20,12 @@
 \DeclareMathOperator{\sgn}{sgn}
 
 \title[Hook numbers in a formal proof of GRH]{Hook numbers in a formal proof of GRH:\\ a Lean-checked closed form}
-\author{DRAFT}
+\author{Paul-Olivier Dehaye}
+\address{Université de Genève}
+\email{paul-olivier.dehaye@unige.ch}
+\address{hestia.ai}
+\address{personaldata.io}
+\address{Data Foundation (\url{http://data.foundation})}
 \date{\today}
 
 \begin{document}
@@ -90,7 +95,9 @@ $\Gamma_3(\cdot\mid 1,g,g)$.
 \end{itemize}
 In short: one Gamma per box, a $G$ (or $\Gamma_2$) per diagram, a $\Gamma_3$ per chain. For integer
 shifts $\delta$ the moments are ratios of hook products, $H(\lambda+\delta)/H(\lambda)$, which are
-purely combinatorial. The denominator of the relative moment is the hook number itself: by the
+purely combinatorial. The same pattern, with Barnes $G$ values as the normalising factor and
+sums over partitions weighted by hook-type products, governs the joint moments of characteristic
+polynomials of random unitary matrices and of their derivatives \cite{De}. The denominator of the relative moment is the hook number itself: by the
 Bargmann--Fock reading, $\int|P_q|^2d\mu=\mathrm{hk}(\mu^-_j)$. Theorem~\ref{thm:main} evaluates it
 as a hook product, in closed form (Section~\ref{sec:consequences}); this is the algebraic part of the proposal that is
 proved here.
@@ -213,7 +220,9 @@ Theorem~\ref{thm:main} is a moment identity for the complex Ginibre ensemble,
 \[
 \mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
 \]
-whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$. The Lean development works throughout with
+whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$. Compare the unitary case, where
+moments of characteristic polynomials and their derivatives are likewise reduced to sums over
+partitions of explicit combinatorial weights \cite{De}. The Lean development works throughout with
 the Fischer form, which needs no analysis. The Gaussian reading is the one in which the frame
 constants of the GRH proof are mean squares.
 
@@ -327,6 +336,9 @@ transform}, Comm.\ Pure Appl.\ Math.\ 14 (1961).
 Math.\ 148 (1918).
 \bibitem{CSS} S.~Caracciolo, A.~D.~Sokal, A.~Sportiello, \emph{Algebraic/combinatorial proofs of
 Cayley-type identities for derivatives of determinants and pfaffians}, Adv.\ Appl.\ Math.\ 50 (2013).
+\bibitem{De} P.-O.~Dehaye, \emph{Joint moments of derivatives of characteristic polynomials},
+Algebra Number Theory 2 (2008), no.~1, 31--68. \href{https://doi.org/10.2140/ant.2008.2.31}{doi:10.2140/ant.2008.2.31},
+\href{https://arxiv.org/abs/math/0703440}{arXiv:math/0703440}.
 \bibitem{FK} J.~Faraut, A.~Korányi, \emph{Analysis on Symmetric Cones}, Oxford, 1994.
 \bibitem{FRT} J.~S.~Frame, G.~de~B.~Robinson, R.~M.~Thrall, \emph{The hook graphs of the symmetric
 group}, Canad.\ J.\ Math.\ 6 (1954).
