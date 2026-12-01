@@ -2,8 +2,8 @@ import HookRH.Bridge
 import HookRH.RelativeFockBridge
 import HookRH.Radial
 
-/-! Axiom audit. Expected: `propext`, `Classical.choice`, `Quot.sound`, and
-`HookRH.sorryAnalysisAx` (one postponed analysis step, `HookRH.Fock.hwv_unique`). -/
+/-! Axiom audit. Expected: `propext`, `Classical.choice`, `Quot.sound` only. -/
+#print axioms HookRH.Fock.hwv_unique
 #print axioms HookRH.fock_highestOne
 #print axioms HookRH.hookNumber_eq_prod_hookProd
 #print axioms HookRH.fockHookStatement

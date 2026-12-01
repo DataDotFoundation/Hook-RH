@@ -30,12 +30,12 @@ The paper does not describe the formalization; it links here. This table maps it
 | §1 Context: the relative moment identity for the weighted Gaussian Fock space | stated only (`ArchimedeanMellinBridge`), not proved |
 | §1 Context, Status: multiplicativity over places; radial ratio at integer shifts | proved (`Places.lean`, `Radial.lean`) |
 | §2 The object: `hk(κ, N)` | the GRH formalisation's `New.hookNumber` |
-| §3 Theorem 1 (hook product and beta-number forms) | proved, modulo the uniqueness of highest-weight vectors (see [Axioms](#axioms)) |
+| §3 Theorem 1 (hook product and beta-number forms) | proved, standard axioms only (`fockHookStatement`, `hookNumber_eq_prod_hookProd`) |
 | §3 Corollary `f^λ · ‖v_λ‖² = \|λ\|!` | not formalized (standard tableaux are not defined here) |
 | §4 Readings: Fischer, hook product, Frobenius, Cayley–Capelli, evaluation at `I` | proved (`fischer`, `fischer_hwv_eq_hookProd`, `frobenius`, `cayleyConst`, `evalI_detD_hwv_mul_det`) |
 | §4 Readings: Bargmann–Fock (Ginibre), tableaux, representation-theoretic | not formalized |
 | §5 Proof: reductions, adjunction, raising operators, the constant as a count | proved, standard axioms only |
-| §5 Proof: uniqueness (analytic input, `hwv_unique`) | stated with `sorry_analysis`, not proved |
+| §5 Proof: uniqueness (`hwv_unique`) | proved, by Gaussian elimination (no analysis needed) |
 | §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized |
 
 ## Layout
@@ -43,8 +43,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | file | content |
 |---|---|
 | `HookRH/Fock/Basic.lean` | the Fischer pairing, adjunctions, row operators, derivations of determinants |
-| `HookRH/SorryAnalysis.lean` | the tactic `sorry_analysis` and its axiom (see below) |
-| `HookRH/Fock/Cayley.lean` | the column step: `det(∂)` adjoint to `det X`, raising operators, uniqueness |
+| `HookRH/Fock/Cayley.lean` | the column step: `det(∂)` adjoint to `det X`, raising operators, uniqueness of highest-weight vectors (raising operators integrated to row and column operations, Gaussian elimination, a vanishing argument) |
 | `HookRH/Fock/CayleyConst.lean` | the Cayley constant `∏_i (μ_i + n − i)`, as a count |
 | `HookRH/Fock/HookIdentity.lean` | the Fock hook identity for one matrix (`HookRH.Fock.fischer_hwv_eq_hookProd`) |
 | `HookRH/Tableaux/Hooks.lean` | hook products and Frobenius's identity |
@@ -61,12 +60,11 @@ The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti)
 
 ## Axioms
 
-`fockHookStatement` depends on `propext`, `Classical.choice`, `Quot.sound` and
-`HookRH.sorryAnalysisAx`: one classical analysis step, the uniqueness of highest-weight vectors
-(`HookRH.Fock.hwv_unique`, by density of the Gauss decomposition), is stated with the tactic
-`sorry_analysis` and not yet formalised. Nothing else is assumed. The value of the Cayley constant
-at the identity (`HookRH.Fock.evalI_detD_hwv_mul_det`) and the multiplicativity over places use the
-standard axioms only.
+Every result in `HookRH/Audit.lean`, including `fockHookStatement` and `hwv_unique`, depends only on
+the standard axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no
+added axiom. What remains unformalized is listed in the table above: the relative moment identity
+(stated as a proposition), the tableaux corollary and the readings that need tableaux, Gaussian
+measures or representation theory, and the consequences of §6.
 
 ## Building
 
@@ -94,7 +92,7 @@ recreate it (Settings → Environments), use:
   done
   ```
 * network: limited, with package managers allowed, plus `github.com`, `raw.githubusercontent.com`,
-  `release-assets.githubusercontent.com`, `release.lean-lang.org` (elan and Lean toolchain downloads)
+  `release-assets.githubusercontent.com`, `release.lean-lang.org`, `releases.lean-lang.org` (elan and Lean toolchain downloads)
   and `cache.mathlib.org` (Mathlib's cache).
 
 Use `lake exe mathlib/cache get` here, not `lake exe cache get`: the latter runs the GRH

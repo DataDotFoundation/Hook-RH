@@ -1,4 +1,3 @@
-import HookRH.SorryAnalysis
 import HookRH.Fock.Basic
 import HookRH.Fock.Cayley
 import HookRH.Fock.CayleyConst
