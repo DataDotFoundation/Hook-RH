@@ -71,6 +71,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/CentredKernel.lean` | `modelEquiv` is unitary (`modelInner_modelEquiv`); the Fock coefficient `⟨v, ϱ(realCoord z) w⟩` is the relative coefficient at `centredCoord z` (`fockInner_realHeisenbergOp_eq`); the theta-kernel pairing of `New.Rows.dataInner_traceChar` in these terms (`dataInner_traceChar_centred`); the decay of the relative coefficients, `\|⟨D^*v, ϱ_rel(z) D^*ω(σ)v⟩\| ≤ C_k R^{2k} \|z\|^{-2k}` when every `ρ_w ≤ R` (`norm_le_mul_norm_relInv`, `norm_modelInner_heisenbergOp_le`) |
 | `HookRH/CentredThetaSum.lean` | the sparse-theta-sum step `New.Rows.exists_norm_modKernel_sub_fockInner_le` in the homogeneous coordinate: the same conclusion under the place-uniform hypothesis `m ‖Φ_w c‖ ≤ κ̄⁻¹ λ`, with the extra factor `R^{2q}` for a bound `R` on the relative scales (`exists_norm_modKernel_sub_fockInner_le_centred`) |
 | `HookRH/CentredGRHData.lean` | for the fields `P.E s` of the GRH proof, `Im Φ_w(ȷ) = 1/√d` at every place (`imJ_eq`), so every relative scale is `1` (`relScale_eq_one`), `centredSum = adelicSum`, `centredCoord = realCoord`, and the homogeneous threshold is the per-place one (`commonScale_inv_eq`) |
+| `HookRH/GramPlaces.lean` | the Gram determinant of the lifts place by place: one type `Place` of archimedean (`σ : ℂ ≃+* ℂ`) and finite (`ι ∣ ℓ`) places, the local twist (`1` at `σ`, `ξ_ι` at `ι`), local bounds `\|Gram(ξ_v)\|_v ≤ e^{b_v}` (`LocalGramLe`); the covolume and the index are the archimedean and finite suppliers of these bounds (`localGramLe_of_covolumeLe_of_indexLe`), and Theorem C is the product formula for the Gram determinant (`gram_product_formula`, `covolume_add_index_nonneg_basis`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -181,6 +182,30 @@ modified.
 
 The files above import modules of the GRH formalisation, including some from `New`, and their
 TauCeti dependencies; these have no prebuilt cache, so the first `lake build` compiles them.
+
+## The Gram determinant of the lifts, place by place
+
+The goal of the place-homogeneous rewrite is a homogeneous presentation of the Gram matrix of the
+lifts, whose determinant the main inequality bounds from both sides
+(`New/Reduction/MainInequality.lean`). The GRH formalisation measures that determinant in two
+languages: by the covolume (`TwistedLattice.CovolumeLe`) at the archimedean places, for the
+untwisted lift, and by the index (`TwistedLattice.IndexLe`) at the finite places, for a twist chosen
+at each prime; Theorem C (`TwistedLattice.covolume_add_index_nonneg`) joins them through the product
+formula (`HeightLe.nonneg_of_one`).
+
+`HookRH/GramPlaces.lean` states this over one type of places. At every place `v` the proof uses a
+local twist (`1` at an archimedean place, `ξ_ι` at `ι`) and a local bound
+`|Gram(ξ_v)|_v ≤ e^{b_v}`; the covolume supplies the archimedean bounds and the index the finite ones,
+with total budget `c + 2δ` (`localGramLe_of_covolumeLe_of_indexLe`); and the conclusion of Theorem C
+is the product formula for the Gram determinant, `0 ≤ ∑_v b_v + b_vol`, with `b_vol` the height of
+the twist ratios `Z(1)/Z(ξ_ι)` (`gram_product_formula`). `covolume_add_index_nonneg_basis` is
+Theorem C, in this form, for a family that is already a basis.
+
+Still to do in this direction: the completion of a family to a basis (the vectors `z_i` of
+`covolume_add_index_nonneg`, with their archimedean sizes and finite denominators as further local
+bounds); and the local factors themselves, at the archimedean places the Rallis products whose
+normalisation is the hook numbers (`New/Determinant/Chain/NormOfChain.lean`), at the finite places
+the valuations controlled by the prime sums.
 
 ## Axioms
 

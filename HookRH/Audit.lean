@@ -1,3 +1,4 @@
+import HookRH.GramPlaces
 import HookRH.CentredGRHData
 import HookRH.CentredThetaSum
 import HookRH.CentredKernel
@@ -75,3 +76,6 @@ import HookRH.Radial
 #print axioms HookRH.CentredAdelicSum.centredCoord_eq_realCoord
 #print axioms HookRH.CentredAdelicSum.centredSum_eq_adelicSum
 #print axioms HookRH.CentredAdelicSum.commonScale_inv_eq
+#print axioms HookRH.GramPlaces.localGramLe_of_covolumeLe_of_indexLe
+#print axioms HookRH.GramPlaces.gram_product_formula
+#print axioms HookRH.GramPlaces.covolume_add_index_nonneg_basis
