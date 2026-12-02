@@ -25,8 +25,9 @@
 \DeclareMathOperator{\sgn}{sgn}
 \setlength{\emergencystretch}{3em}
 
-\title[Symmetries across places in the Lean proof of GRH]{Symmetries across places in the Lean proof
-of GRH:\\ normalisation, Giambelli identities and explicit bounds}
+\title[Symmetries across places and recursions in the Lean proof of GRH]{Symmetries across places and
+recursions in the Lean proof of GRH:\\ normalisation, types of recursion, Giambelli identities and
+explicit bounds}
 \author{Paul-Olivier Dehaye}
 \address{Université de Genève}
 \email{paul-olivier.dehaye@unige.ch}
@@ -44,12 +45,14 @@ In previous studies on the moment conjectures of the Riemann zeta function, the 
 observed: these conjectures take a simpler form when the Hardy phase is used, which corresponds to a
 normalisation at the infinite places respectful of a global norm equal to $1$; and lower order terms of
 the moments can be obtained through Giambelli identities, which provide more elegant computational
-interfaces for interleaving factors at infinite and finite places.
+interfaces for interleaving factors at infinite and finite places. The Giambelli identities rest on a
+type of recursion on partitions, by Durfee rank and by arms and legs rather than by rows and columns, which
+keeps the symmetry with respect to the diagonal.
 
 Aided by Lean, we propose to rewrite a condensed version of the proof of the generalized Riemann
 hypothesis for Dirichlet $L$-functions formalized in \texttt{leanprover-community/riemann-hypothesis},
-or rather of its most mysterious parts, respecting those symmetries and with a more precise accounting
-of the bounds involved.
+or rather of its most mysterious parts, respecting those symmetries, both in the normalisation across
+places and in the type of recursion, and with a more precise accounting of the bounds involved.
 
 We hope this will shed more light on the structure of the proof. A (currently partial) formalization
 of the results is available at \url{https://github.com/DataDotFoundation/Hook-RH/}.
@@ -80,7 +83,8 @@ the infinite places (hook numbers) and at the finite places (Schur classes in th
 with Giambelli expressions; the places where the proof removes the lower order terms; and a more precise
 accounting of its bounds, in which the exponent $999$ of its size conditions can be replaced by $54$.
 
-Every statement marked ``Lean'' is formalized, with the standard axioms only; ``exact arithmetic'' means
+A statement followed by an anchor \hrh{$\langle$name$\rangle$} is formalized as that declaration, with
+the standard axioms only; ``exact arithmetic'' means
 checked by computer on small cases. The appendices contain the conventions of the formalization
 (Appendix~\ref{app:places}), the proofs of the Fock hook identity and of the Giambelli identity in the
 Hall algebra (Appendices~\ref{app:fock} and~\ref{app:finite}), further pieces of the skeleton
@@ -162,7 +166,7 @@ of product one, centred across the places, are the same in both; the second also
 $h_n$ and $e_n$, so that at the finite places Tate's normalisation transposes the diagrams. The archimedean
 constants of Tate's normalisation (the mass, the moments $\zeta_{\mathbb C}(a+1)$, the local zeta
 integral $(2\pi)^{1-s}\Gamma(s)$ and the monomial moments $\alpha!/(2\pi)^{|\alpha|}$) are formalized with
-Mathlib's Lebesgue measure on $\mathbb C$ (Lean).
+Mathlib's Lebesgue measure on $\mathbb C$ (\hrh{HookRH\.TateGaussian\.tateGaussian\_moment\_eq\_zetaC}).
 
 
 The formalization of the GRH proof fixes neither the measures nor this normalisation of the places:
@@ -218,7 +222,7 @@ the normalising constant $\mathrm{hk}$ of the auxiliary forms is a product of lo
 product one, and for the fields of the GRH formalization the relative scales are all $1$, since every
 embedding sends the purely imaginary element $\jmath=-1/\sqrt{-d}$ of the Weil data to $i/\sqrt d$;
 \item the lift weights split into a mean, moved by the tower, and a centred part that is the same at
-every stage, and the diagrams $\mu^-_j$ are the same staircase at every place (Lean), so the
+every stage, and the diagrams $\mu^-_j$ are the same staircase at every place (\hrh{HookRH\.Staircase\.colsMinus\_indep}), so the
 determinant twist of the descent is a power of the one global character $\prod_w\det(\cdot_w)$.
 \end{itemize}
 What remains place-dependent is then visible as such: the weights of the characters at the infinite
@@ -274,7 +278,7 @@ In Lean the two recursions are of different kinds. Stripping the first row of a 
 structural recursion, which the kernel evaluates. Peeling the outer hook produces the list of the
 remaining rows shortened by one, which is not a sublist, so the definition needs a measure that
 decreases, given by \lean{termination\_by}, and is compiled to well-founded recursion
-(\hrh{HookRH\slash{}Layers\slash{}Recursion.lean}; Lean):
+(\hrh{HookRH\.Recursion\.frobenius}, in \hrh{HookRH\slash{}Layers\slash{}Recursion.lean}):
 \begin{verbatim}
 def frobenius : List Nat -> List (Nat x Nat)
   | [] => []
@@ -350,6 +354,25 @@ computes best, or that a model finds first, is an open question, and the example
 the answer depends as much on the mathematics as on the Lean libraries, which follow historical
 preferences of mathematicians operating under Math 1.0, i.e.\ under incentive structures towards
 extreme specialization, that are very fast evolving.
+
+\subsubsection*{A request for tools}
+These observations suggest tools that the Lean ecosystem could provide to explore the symmetries that a
+proof is missing. Mathlib already transports statements along one symmetry automatically: the attributes
+\lean{@[to\_additive]} and \lean{@[to\_dual]} generate, from a lemma, its additive or order-dual
+counterpart. The same mechanism could transport statements along transposition of partitions, along
+the exchange of places, or along a change of normalisation by a character of the degree, so that a
+statement proved by rows comes with its version by columns and a statement at one place with its version
+at all of them. A linter could flag definitions that break a symmetry the mathematics has, such as a
+distinguished place chosen by \lean{Nonempty.some} or a Haar measure normalised by an arbitrary compact
+set, and point to the symmetric variant when the library has one. For recursion, a tool could propose the
+alternative measures for \lean{termination\_by} that a definition admits, report which of them the kernel
+can evaluate, and generate the theorem relating two recursions that compute the same function. For bounds,
+the search we did by hand for the exponents of \crh{New\.Data\.le\_of\_hasLogBound}, the least exponent
+that each size condition needs, could be automated across a whole proof, so that the hierarchy of scales of a
+formalized argument is computed rather than chosen. And search tools, increasingly used by language models,
+could index statements up to these symmetries, so that a lemma stated by columns is found by a query stated
+by rows. Such tools would make the missing symmetries of a proof visible, and would reduce the bias towards
+the conventions that happen to be in the libraries.
 
 \section{Insights from the random matrix conjectures}\label{sec:rmt}
 
@@ -461,7 +484,7 @@ $Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$. Then $0\le c+d+b_{\mathrm{clear}}+b_{\mat
 This is the theorem ``a twist for each prime'' of the formalization
 (\crh{New\.TwistedLattice\.covolume\_add\_index\_nonneg}), whose conclusion
 $0\le c+2\delta+n'(b_{\mathrm{short}}+b_{\mathrm{denom}})+b_{\mathrm{vol}}$ follows from the proposition
-and the two suppliers of local bounds (Lean). The proof is the product formula: the archimedean bounds
+and the two suppliers of local bounds (\hrh{HookRH\.GramPlaces\.covolume\_add\_index\_nonneg\_places}). The proof is the product formula: the archimedean bounds
 control $\mathrm{Gram}(1)^{-1}$, the finite ones $\lambda_\iota\,\mathrm{Gram}(\xi_\iota)$, and their product
 with $\lambda_\iota^{-1}$ and $Z(1)/Z(\xi_\iota)$ is $1$.
 
@@ -491,7 +514,7 @@ local Euler factors at the places of the twist, and equals $1$ at the trivial tw
 of Rallis' formula for the $j$-th lift, a spherical Hecke operator on the target forms; and $e$ is an
 integer independent of $\vartheta$, which the formalization only shows to exist. Following the exponents
 through its proofs, $e=-2rtm$, with $r$ the rank of $Y_0$, $t$ the rank step of the tower and $m$ the
-number of lifts (Lean): the order of the block triangular groups gives the index of the last level the
+number of lifts (\hrh{HookRH\.ExactE\.div\_chainDeterminant\_one\_eq}): the order of the block triangular groups gives the index of the last level the
 exponent $-(rtm+t^2m(m-1)/2)$, and each of the $m(m-1)/2$ squares of the triangle of lifts has a
 commutation constant and an adjoint constant of exponent $t^2$ each (for the adjoint constant,
 $-g_ng_{n+1}-t(t+2g_n)+g_{n+1}g_{n+2}=t^2$ with $g_n=r+nt$, from two kernel reversals and a Gauss sum).
@@ -501,7 +524,7 @@ $c_Q$, and
 \frac{Z(\vartheta)}{Z(1)}=\Bigl(\prod_{1\le i<j\le m}\rho_{ij}(\vartheta)\Bigr)^{d}
 \prod_{j=1}^{m}\Bigl(\prod_{w\in Q}\prod_{i=t+1}^{t+r}\zeta_w(i)^{-1}\Bigr)^{d}\frac{\det R_j(\vartheta^j)}{\det R_j(1)}
 \]
-(Lean): $L$-value ratios, local Euler factors in Tate's normalisation, and Rallis determinants, with no
+(\hrh{HookRH\.ExactFinal\.chainDeterminant\_div\_one\_eq\_euler}): $L$-value ratios, local Euler factors in Tate's normalisation, and Rallis determinants, with no
 power of the norm of the modulus. The global norm-one normalisation is exactly what makes the norm
 powers disappear. The unknown positive constants of the formalization (normalisations of Haar measures,
 the constant of the inner product formula) cancel in the ratio. This is the leading-term shape of the
@@ -541,7 +564,7 @@ diagrams with at most $L$ boxes in total.
 For a partition $\lambda$, write $H(\lambda)=\prod_{\square\in\lambda}h(\square)$ for the product of its hook
 lengths, and $f^\lambda$ for the number of standard tableaux of shape $\lambda$.
 
-\begin{theorem}[Fock hook identity; Lean]\label{thm:main}
+\begin{theorem}[Fock hook identity; \hrh{HookRH\.hookNumber\_eq\_prod\_hookProd}]\label{thm:main}
 $\displaystyle \mathrm{hk}(\kappa,N)=\prod_{\tau\in\Phi}H(\lambda_\tau)$.
 Equivalently, with beta-numbers $\beta^\tau_i=\lambda_\tau(i)+N_\tau-1-i$,
 \[
@@ -554,7 +577,7 @@ and $v_\lambda=\prod_i\Delta_{i+1}^{\lambda_i-\lambda_{i+1}}$ on the generic $n\
 reads $\F{v_\lambda}{v_\lambda}=H(\lambda)$; with Tate's Gaussian,
 $\int|v_\lambda|^2d\mu_T=\prod_{\square\in\lambda}h(\square)/2\pi$, one factor $h/2\pi$ per box.
 
-\begin{corollary}[Giambelli form; Lean]\label{cor:giambelli}
+\begin{corollary}[Giambelli form; \hrh{HookRH\.hookProd\_mul\_det\_giambelli}]\label{cor:giambelli}
 Let $\lambda=(s\mid t)$ in Frobenius coordinates, of rank $d$. Then
 \[
 \F{v_\lambda}{v_\lambda}\cdot\det\Bigl[\frac{1}{s_i!\,t_j!\,(1+s_i+t_j)}\Bigr]_{i,j<d}=1 .
@@ -584,7 +607,7 @@ counterpart of the hook number is at the chosen places, where the good forms are
 idempotents $e_c=\sum_g\bigl(\Xi_c(1)/|G|\bigr)\,\overline{\Xi_c(g)}\,g$ of Green's characters $\Xi_c$ of
 $G=GL_r(\mathbb F_q)$ attached to labels $c$. The constant $\Xi_c(1)/|G|$ plays the part of
 $f^\lambda/|\lambda|!=1/H(\lambda)$, and its exact value is the degree formula of Green and
-Deligne--Lusztig (Lean),
+Deligne--Lusztig (\hrh{HookRH\.GreenDegree\.labelChar\_one\_mul\_eq\_card}),
 \[
 \Xi_c(1)\cdot q^{r(r-1)/2}\cdot|T_c|=|GL_r(\mathbb F_q)|,\qquad |T_c|=\prod_{P\mid c}(q^{\deg P}-1),
 \]
@@ -598,7 +621,7 @@ $\mathrm{vol}\,GL_n(\mathcal O_w)=(q^{-1};q^{-1})_n$, this makes
 \[
 \psi^T_n(f)=q^{-n(n-1)/2}\,\frac{f(1_n)}{\mathrm{vol}\,GL_n(\mathcal O_w)}
 \]
-exactly multiplicative on homogeneous class functions (Lean): a $q$-analogue of the specialisation
+exactly multiplicative on homogeneous class functions (\hrh{HookRH\.specializeT\_mul}): a $q$-analogue of the specialisation
 $s_\lambda\mapsto f^\lambda/n!=1/H(\lambda)$ that turns the Jacobi--Trudi and Giambelli identities into
 determinantal expressions. It sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to
 $q^{-n(n-1)/2}/(q^{-1};q^{-1})_n$, which is the value of $e_n$, not of $h_n$, at $(1,q^{-1},q^{-2},\dots)$:
@@ -610,7 +633,7 @@ H_x(\nu)\cdot\det\Bigl[\frac{1}{(x;x)_{s_i}\,(x;x)_{t_j}\,(1-x^{1+s_i+t_j})}\Big
 =x^{\sum_{i<j}(s_j+t_j+1)},
 \]
 with the multiplicative Cauchy kernel $1/(1-x_iy_j)$, $x_i=x^{1+s_i}$, $y_j=x^{t_j}$, in place of
-$1/(1+s_i+t_j)$ (Lean).
+$1/(1+s_i+t_j)$ (\hrh{HookRH\.qHookProd\_mul\_det\_qGiambelli}).
 
 \subsubsection*{Schur classes and Giambelli's identity in the Hall algebra}
 These numeric identities are the images of identities among class functions. The Jacobi--Trudi
@@ -620,12 +643,12 @@ $n(\nu)=\sum_i i\,\nu_i$,
 \[
 s_\nu(1_n)\cdot\prod_\square\bigl(q^{h(\square)}-1\bigr)=q^{n(\nu)}\prod_{m\le n}(q^m-1),
 \]
-Green's degree formula for the unipotent character of $GL_n(\mathbb F_q)$ attached to $\nu$ (Lean). That
+Green's degree formula for the unipotent character of $GL_n(\mathbb F_q)$ attached to $\nu$ (\hrh{HookRH\.HallIdentity\.schur\_apply\_one\_mul\_hookProd}). That
 $s_\nu$ is that character (up to sign) is Green's theorem, which is not formalized here; its degree is.
 In Tate's normalisation, $\psi^T_{|\nu|}(s_\nu)\cdot H_{q^{-1}}(\nu)=q^{-n(\nu')}$, the principal
 specialisation $s_{\nu'}(1,q^{-1},q^{-2},\dots)$ of the transposed diagram.
 
-The Giambelli identity holds in the Hall algebra, as class functions and in any normalisation (Lean):
+The Giambelli identity holds in the Hall algebra, as class functions and in any normalisation (\hrh{HookRH\.schur\_eq\_det\_giambelliMatrix}):
 for $\nu$ of Durfee rank $d$ with Frobenius coordinates $(s\mid t)$ and the hook classes
 $s_{(a\mid b)}=s_{(a+1,1^b)}$,
 \[
@@ -649,7 +672,7 @@ algebra, and their exact degree gives their specialisation: for a label $c$ of d
 \[
 \psi^T_r(\Xi_c)=\prod_{P\mid c}\frac{1}{1-q^{-\deg P}},
 \]
-a product of local Euler factors (Lean). This is the specialisation of a product of power sums, not of a
+a product of local Euler factors (\hrh{HookRH\.specializeT\_labelChar}). This is the specialisation of a product of power sums, not of a
 Schur class. Define the power-sum classes through the hooks, by the Murnaghan--Nakayama rule for a single
 border strip, $p_n=\sum_{a+b+1=n}(-1)^b s_{(a\mid b)}$. Cauchy's $q$-binomial theorem gives
 $\psi^T(p_n)=(-1)^{n-1}/(1-q^{-n})$, the local factor $(1-q^{-s})^{-1}$ at $s=n$ up to sign. Hence
@@ -731,9 +754,9 @@ pair (the lift from $U(W_j)$, $W_j$ definite of rank $r$, to $U(V_j)$, $V_j=I_{r
 $\mu^\pm$, one for each sign of the basis of $W_j$, and \crh{New\.DescentPair\.colsMinus} gives the number of columns of
 $\mu^-$ of each height, read off from the target parameters and the weight of the lift. For the data of
 the proof $\mu^-_j$ is the same staircase at every place, with $q=m-j$ rows: $g-1$ columns of each height
-$h<q$ and $B$ of height $q$, for every $1\le j\le m$ (\hrh{HookRH\.Staircase\.colsMinus\_eq}; Lean). Hence
+$h<q$ and $B$ of height $q$, for every $1\le j\le m$ (\hrh{HookRH\.Staircase\.colsMinus\_eq}). Hence
 $\mathrm{hk}(\mu^-_j)=H(\lambda)^f$ is a pure power of one local hook product
-(\hrh{HookRH\.FrameConstant\.hookNumberMinus\_eq\_pow}; Lean), with
+(\hrh{HookRH\.FrameConstant\.hookNumberMinus\_eq\_pow}), with
 \[
 \mathrm{hk}(\mu^-_j)\cdot\Bigl(g^{\binom{q}{2}}\prod_{v<q}v!\Bigr)^{f}=\Bigl(\prod_{u<q}(B+g u)!\Bigr)^{f},
 \]
@@ -749,7 +772,7 @@ L=f\,t^2\Delta=50\,f\,r^{10}
 boxes, with $t=5r$ and $\Delta=\mathrm{gap}=2r^8$ (\crh{New\.Rows\.sum\_mul\_colsMinus\_le}). Second, for a product of
 minors with $d$ boxes in all, expanding gives at most $d!$ monomials whose pairwise Fock pairings are at
 most $d!$, so $\mathrm{hk}\le(d!)^3\le(L^L)^3$ (\crh{New\.hookNumber\_le}). Both steps are loose; we
-replace them by three bounds of increasing precision (Lean).
+replace them by three bounds of increasing precision.
 \begin{itemize}
 \item \emph{By the size.} The staircase has $q$ rows, not $t$, and its columns stop at height $q$: at
 each place $|\mu^-_j|=qB+(\Delta-1)\binom q2\le\frac\Delta2\,q^2$ (\hrh{HookRH\.ExactBoxes\.boxes\_colsMinus\_eq},
@@ -777,7 +800,7 @@ rank, carry the size.
 The last step of the proof bounds every fixed polynomial in the parameters by $x^{999}$ at once
 (\crh{New\.Data\.le\_of\_hasLogBound}), so these gains show only once that exponent is made explicit, estimate by
 estimate. The exponent is used three times, with the sizes $f\approx x^{11}$, $r,t\approx x^5$,
-$\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data (\hrh{HookRH\slash{}Rewrite\slash{}Bounds\slash{}ExplicitExponents.lean}; Lean).
+$\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data (\hrh{HookRH\slash{}Rewrite\slash{}Bounds\slash{}ExplicitExponents.lean}).
 
 \medskip
 \noindent{\small\begin{tabular}{@{}P{0.3\textwidth}P{0.28\textwidth}P{0.36\textwidth}@{}}
@@ -940,7 +963,7 @@ at most $6B-\sum_v\delta_v$, with $B$ the denominator budget, as a ledger over t
 
 At the archimedean place the size of a derivative of order $j$ is $s_\infty(j)=\log j!+j\log(M/\Omega)$,
 and $j!$ is the hook number of the one-row diagram $(j)$: the squared norm of a lift from $U(1)$ has hook
-number $\prod_\tau(\text{row length at }\tau)!$, the one-row case of Theorem~\ref{thm:main} (Lean). In
+number $\prod_\tau(\text{row length at }\tau)!$, the one-row case of Theorem~\ref{thm:main} (\hrh{HookRH\.hookNumber\_oneRow}). In
 Tate's normalisation $j!=(2\pi)^j\zeta_{\mathbb C}(j+1)$, the factor $(2\pi)^j$ moves into the scale, and,
 splitting the weights into their mean and a centred part, $\kappa_\tau=\bar\kappa+\tilde\kappa_\tau$ with
 $\sum_\tau\tilde\kappa_\tau=0$,
@@ -957,15 +980,15 @@ The table lists the quantities of this part of the proof, how the proof uses the
 exactly.
 
 \medskip
-\noindent{\small\begin{tabular}{@{}P{0.22\textwidth}P{0.18\textwidth}P{0.36\textwidth}P{0.16\textwidth}@{}}
+\noindent{\small\begin{tabular}{@{}P{0.18\textwidth}P{0.15\textwidth}P{0.3\textwidth}P{0.29\textwidth}@{}}
 \hline
 quantity & use in the proof & exact form here & status\\\hline
-hook number $\mathrm{hk}(\kappa,N)$ & $\mathrm{hk}>0$, $\mathrm{hk}\le e^{x^{999}}$ & $\prod_\tau H(\lambda_\tau)$; for $\mu^-_j$ a pure power, a Barnes-type ratio, and a Giambelli form of the type of \cite{DeL}; $\mathrm{hk}\le e^{x^{54}}$ & Lean; the Giambelli form in exact arithmetic\\
-degree of the label characters $\Xi_c$ & lower bound & $\Xi_c(1)q^{r(r-1)/2}|T_c|=|G|$; $\psi^T(\Xi_c)=\prod_{P\mid c}(1-q^{-\deg P})^{-1}$ & Lean\\
-ratio $Z(\vartheta)/Z(1)$ of chain determinants & bound for its height & $L$-value ratios, local Euler factors, Rallis determinants; $e=-2rtm$, no norm power left & Lean; $\det R_j$ not yet factored\\
-the exponent $999$ & three size conditions & $54$ (hook numbers, column fillings), $49$ (twist errors) & Lean\\
+hook number $\mathrm{hk}(\kappa,N)$ & $\mathrm{hk}>0$, $\mathrm{hk}\le e^{x^{999}}$ & $\prod_\tau H(\lambda_\tau)$; for $\mu^-_j$ a pure power, a Barnes-type ratio, and a Giambelli form of the type of \cite{DeL}; $\mathrm{hk}\le e^{x^{54}}$ & \hrh{HookRH\.hookNumber\_eq\_prod\_hookProd}; the Giambelli form of $\mu^-_j$ in exact arithmetic\\
+degree of the label characters $\Xi_c$ & lower bound & $\Xi_c(1)q^{r(r-1)/2}|T_c|=|G|$; $\psi^T(\Xi_c)=\prod_{P\mid c}(1-q^{-\deg P})^{-1}$ & \hrh{HookRH\.specializeT\_labelChar}\\
+ratio $Z(\vartheta)/Z(1)$ of chain determinants & bound for its height & $L$-value ratios, local Euler factors, Rallis determinants; $e=-2rtm$, no norm power left & \hrh{HookRH\.ExactFinal\.chainDeterminant\_div\_one\_eq\_euler}; $\det R_j$ not yet factored\\
+the exponent $999$ & three size conditions & $54$ (hook numbers, column fillings), $49$ (twist errors) & \hrh{HookRH\.ExplicitExponents\.hookNumberMinus\_le\_exp\_x54}\\
 comparison determinant $\det(\mathrm{pr}\,U_1)$ & bound $e^{3dA}$ & --- & open\\
-constant term of a theta integral & a constant $C>0$ & archimedean part $\zeta_{\mathbb C}$ in Tate's normalisation & archimedean part Lean; rest open\\
+constant term of a theta integral & a constant $C>0$ & archimedean part $\zeta_{\mathbb C}$ in Tate's normalisation & archimedean part \hrh{HookRH\.TateGaussian\.tateGaussian\_mellin}; rest open\\
 lower order terms & removed by the choice of data & located & open\\
 Fock moments at a finite place & not used & conjectural formula & exact arithmetic, Monte Carlo\\
 \hline
