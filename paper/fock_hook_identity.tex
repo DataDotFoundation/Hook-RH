@@ -148,8 +148,9 @@ asymmetric between the places. Material that is not needed for the argument is i
 conventions of the formalization (Appendix~\ref{app:places}), a conjectural relative Fock space
 (Appendix~\ref{app:relative}), the proof and the readings of the Fock hook identity
 (Appendix~\ref{app:fock}), complements at the finite places including a conjectural local moment formula
-(Appendix~\ref{app:finite}), and the statements in the normalisation of the formalization
-(Appendix~\ref{app:formal}).
+(Appendix~\ref{app:finite}), the statements in the normalisation of the formalization
+(Appendix~\ref{app:formal}), and a discussion of recursion on partitions by rows or by hooks, of
+\lean{termination\_by}, and of the conventions chosen by the libraries (Appendix~\ref{app:recursion}).
 
 \subsection*{What the proof bounds, and what is computed here}
 The table lists the quantities of this part of the proof, how the proof uses them, and what is known
@@ -1011,6 +1012,106 @@ $\psi_n(p_n)=1/(1-q^n)$,
 =\pm\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^b\,\psi\bigl(s_{(a\mid b)}\bigr).
 \]
 
+\section{Recursion and the conventions of the libraries}\label{app:recursion}
+
+\subsection*{Two recursions on partitions}
+Most arguments about a partition $\lambda$ are recursions, and two kinds are natural. The first strips
+a row (or a column): Jacobi--Trudi determinants, the row-length encoding of Young diagrams, the
+branching $U(N-1)\subset U(N)$, and the proof of Theorem~\ref{thm:main} in the formalization
+(\lean{fischer\_hwv\_eq\_hookProd}), by structural recursion on the number of rows and then on the
+number of full columns. The second strips the outer hook $(a_1\mid b_1)$ and recurses on the diagram
+inside it, decreasing the Durfee rank by one: Frobenius coordinates, the Giambelli formula, the Durfee
+decomposition $H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\lean{hookProd\_eq\_durfee}), and the
+bounds of Section~\ref{sec:bounds} by the Durfee rank and the first arm and leg
+(\lean{hookProd\_le\_durfee}). The two differ in what they preserve. Transposition $\lambda\mapsto\lambda'$
+exchanges a recursion on rows with a recursion on columns, so a statement proved by rows must be
+proved again, or transported, for columns; it fixes the Durfee rank and only exchanges arms and legs, so
+a statement proved by peeling hooks is symmetric by construction. The hard wall of the introduction is
+the trace of a recursion on rows (at most $N$ of them); the $k\times k$ Giambelli determinant of the
+$2k$-th moment, and the determinants of the size of the Frobenius rank for the lower order terms
+\cite{DeL}, are the trace of a recursion on hooks. Durfee recursion also changes the cost: a Giambelli
+determinant has size $d\le\sqrt{|\lambda|}$, against $\ell(\lambda)$ for Jacobi--Trudi.
+
+\subsection*{\texttt{termination\_by}}
+In Lean the two recursions are of different kinds. Stripping the first row of a list of rows is
+structural recursion, which the kernel evaluates. Peeling the outer hook produces the list of the
+remaining rows shortened by one, which is not a sublist, so the definition needs a measure that
+decreases, given by \lean{termination\_by}, and is compiled to well-founded recursion
+(\lean{HookRH/Recursion.lean}; Lean):
+\begin{verbatim}
+def frobenius : List Nat -> List (Nat x Nat)
+  | [] => []
+  | a :: rest =>
+    if a = 0 then [] else
+      let leg := (rest.filter (. > 0)).length
+      let inner := (rest.map (. - 1)).filter (. > 0)
+      (a - 1, leg) :: frobenius inner
+termination_by l => l.length
+\end{verbatim}
+For $\lambda=(4,3,3,1)$ it returns the coordinates $(3,1,0\mid3,1,0)$. The measure could equally be the
+number of boxes or the Durfee rank itself; the length of the list is the one for which the proof of
+decrease is shortest. The choice has consequences. Definitions by well-founded recursion are
+irreducible for the kernel: the number of boxes computed by rows, $11$, is checked by \lean{decide}, the
+same number computed from the Frobenius coordinates is not, and has to be obtained from the equation
+lemmas (\lean{simp}) or by the compiler (\lean{native\_decide}, which trusts the compiled code). Proofs
+about it go through functional induction on the measure rather than through the inductive type.
+
+The same separation appears in the core library. \lean{Nat.gcd} is defined by Euclid's algorithm with
+\lean{termination\_by m}, as ``the logical model'', and is overridden by an arbitrary-precision
+implementation both in the kernel and in the compiler (\lean{@[extern "lean\_nat\_gcd"]}). Other
+algorithms (binary gcd, subtractive Euclid) are equally valid mathematically; one was chosen as the
+definition, the others become theorems, and the efficient one is not a definition at all.
+
+\subsection*{Conventions chosen by the libraries}
+The same partition can be encoded by its rows or by its columns, and a library has to choose. Mathlib
+chooses the rows. Its Young diagrams are drawn in English notation, their canonical encoding is the
+list of row lengths (\lean{YoungDiagram.equivListRowLens}), and its semistandard tableaux are weakly
+increasing along the rows and strictly increasing down the columns
+(\lean{SemistandardYoungTableau}); transposition is a separate order isomorphism
+(\lean{YoungDiagram.transposeOrderIso}). The GRH formalization chooses the opposite. Its diagrams are
+encoded by the number of columns of each height (\lean{colsMinus}, $\kappa_\tau(h)$), its highest-weight
+vectors are products of leading minors, one per column, and the basis tensors it counts are column
+fillings, strictly increasing along the columns with no condition along the rows
+(\lean{ColumnFilling}); Hook-RH translates between the two by $\lambda_i=\sum_{i<h<N}\kappa(h)$
+(\lean{rowLen}). This is natural for the representation theory (a column of height $h$ is
+$\Lambda^h$ of the standard representation, a minor), and it is why the proof's bound on column
+fillings is $(t+1)^L$ rather than a dimension of a representation. At the finite places Tate's
+normalisation exchanges $h_n$ and $e_n$ and so transposes the diagrams (Section~\ref{sec:finite}):
+a convention of normalisation becomes a convention of encoding.
+
+The Robinson--Schensted--Knuth correspondence is the standard example of an algorithm with several
+equally valid forms. Its insertion can bump along rows or along columns, its tableaux can be drawn in
+English or French notation, and its dual form (for $0$--$1$ matrices) exchanges the roles of rows and
+columns \cite{Fu}. Symmetries such as the exchange of the two tableaux under inversion, or the effect of
+transposition, are then theorems about the chosen form rather than features of the definition. RSK is
+not formalized in Mathlib, in the GRH formalization or in TauCeti at the versions used here; whichever
+form is chosen first will fix which of these symmetries come for free.
+
+\subsection*{Trade-offs, and discovery}
+From a computational standpoint the trade-offs are concrete. Structural recursion on rows evaluates in
+the kernel, has the simplest induction principle, and matches the list encoding; recursion on hooks
+needs a measure, does not reduce by \lean{decide}, and its induction principle is generated rather
+than primitive, but it gives statements that are symmetric under transposition and determinants of size
+the Durfee rank. The same pattern holds beyond partitions: Mathlib's unit lattice drops a place
+(Section~\ref{sec:norm}), its Haar measures are normalised by an arbitrary compact set, its heights are
+suprema over conjugates; in each case a simple definition breaks a symmetry that is then recovered
+through theorems.
+
+It is uncertain how these choices bias discovery, now that much of the search for proofs is done with
+language models trained on the libraries. A model that has learned Mathlib will tend to recurse on rows,
+to drop a place, and to carry unnormalised constants, because that is where the lemmas are; proofs that
+need the other recursion or the symmetric normalisation are longer to find, and may not be looked for.
+Our own formalization followed the library: the Fock hook identity was proved by rows, and the Durfee
+decomposition, the Giambelli form and the Durfee bounds came afterwards, when the question of symmetry
+was asked. One valid goal is therefore to re-engineer the algorithms that combine analytic and
+arithmetic arguments in the light of normalisations that treat all places alike: Tate's self-dual local
+measures and product one; Arakelov's view of the archimedean places as fibres of an arithmetic
+surface, in which a height such as the budget of \lean{HeightLe} is an arithmetic degree \cite{Ar}; and
+the condensed framework of Clausen and Scholze, which treats archimedean and non-archimedean analysis
+in one language \cite{CS}. Whether a recursion that respects these symmetries is also the one that
+computes best, or that a model finds first, is an open question, and the examples above suggest that
+the answer depends as much on the libraries as on the mathematics.
+
 \section*{Formalization}
 
 A (currently partial) formalization of the results of this note is available at
@@ -1032,6 +1133,9 @@ Math.\ 148 (1918).
 groups}, Comm.\ Math.\ Phys.\ 265 (2006), 227--274.
 \bibitem{CSS} S.~Caracciolo, A.~D.~Sokal, A.~Sportiello, \emph{Algebraic/combinatorial proofs of
 Cayley-type identities for derivatives of determinants and pfaffians}, Adv.\ Appl.\ Math.\ 50 (2013).
+\bibitem{Ar} S.~J.~Arakelov, \emph{Intersection theory of divisors on an arithmetic surface}, Izv.\
+Akad.\ Nauk SSSR Ser.\ Mat.\ 38 (1974), 1179--1192.
+\bibitem{CS} D.~Clausen, P.~Scholze, \emph{Lectures on condensed mathematics}, 2019.
 \bibitem{De} P.-O.~Dehaye, \emph{Joint moments of derivatives of characteristic polynomials},
 Algebra Number Theory 2 (2008), no.~1, 31--68. \href{https://doi.org/10.2140/ant.2008.2.31}{doi:10.2140/ant.2008.2.31},
 \href{https://arxiv.org/abs/math/0703440}{arXiv:math/0703440}.
@@ -1040,6 +1144,7 @@ the Riemann zeta function}, preprint, 2012, \href{https://arxiv.org/abs/1201.447
 \bibitem{FK} J.~Faraut, A.~Korányi, \emph{Analysis on Symmetric Cones}, Oxford, 1994.
 \bibitem{FRT} J.~S.~Frame, G.~de~B.~Robinson, R.~M.~Thrall, \emph{The hook graphs of the symmetric
 group}, Canad.\ J.\ Math.\ 6 (1954).
+\bibitem{Fu} W.~Fulton, \emph{Young Tableaux}, London Math.\ Soc.\ Student Texts 35, Cambridge, 1997.
 \bibitem{GW} R.~Goodman, N.~R.~Wallach, \emph{Symmetry, Representations, and Invariants}, Springer, 2009.
 \bibitem{Ta} J.~T.~Tate, \emph{Fourier analysis in number fields, and Hecke's zeta-functions}, in
 J.~W.~S.~Cassels, A.~Fröhlich (eds.), \emph{Algebraic Number Theory}, Academic Press, 1967, 305--347.
