@@ -112,10 +112,25 @@ height $q$: at each place
 (\lean{boxes\_colsMinus\_eq}, \lean{boxes\_colsMinus\_le}), so the true size $f|\mu^-_j|$ is smaller
 than $L$ by a factor of at least $2t^2/q^2=50r^2/q^2$ (\lean{two\_mul\_sq\_t\_mul\_boxes\_le}), where
 $q<m<r/100$. Accordingly $\mathrm{hk}(\mu^-_j)\le(q\Delta+t)^{f\Delta q^2/2}$
-(\lean{hookNumberMinus\_le\_staircase}), against $(L^L)^3$. This alone does not relax the proof: the
-last step bounds every fixed polynomial in the parameters by $x^{999}$ at once
-(\lean{le\_of\_hasLogBound}), so a gain here shows only once that exponent is made explicit
-estimate by estimate. The bound is chosen to be absorbed without effort, while its exact value is a pure power $H(\lambda)^f$ of one local hook product, at most $L^L$,
+(\lean{hookNumberMinus\_le\_staircase}), against $(L^L)^3$. The last step of the proof bounds every fixed
+polynomial in the parameters by $x^{999}$ at once (\lean{le\_of\_hasLogBound}), so the gain shows
+only once that exponent is made explicit estimate by estimate. We do this for the three uses of
+$x^{999}$ (\lean{ExplicitExponents.lean}), with the sizes $f\approx x^{11}$, $r,t\approx x^5$,
+$\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data. With the crude bounds of the proof the
+exponents needed are $123$ for the hook number ($3L^2\le x^{123}$) and $67$ for the column fillings
+($L(t+1)\le x^{67}$). With the staircase both are at most $e^{x^{54}}$ for every lift $1\le j\le m$
+(\lean{hookNumberMinus\_le\_exp\_x54}, \lean{card\_columnFilling\_le\_exp\_x54}), and the twist errors
+are negligible with the exponent $49$, from $\log n_{\mathrm{Aut}}\le x^{32}$
+(\lean{isNegligible\_twistError\_49}). The archimedean bound of one lift then closes with
+$6x^{54}\le A/2$ (\lean{card\_prod\_mul\_card\_tightFrameIndex\_mul\_sq\_le\_54}), and the height
+budget of the twist ratios with $x^{49}\le x_1$ (\lean{sum\_twistError\_mul\_log\_le\_x_1}). So
+$999$ can be replaced by $54$ throughout, and these are the least exponents the size estimates of
+the proof give. The budget $A=fmb\log^2b$ is so much larger, with $b\ge x_1^{100}\ge x^{10^5}$,
+that the first two uses never constrained the parameters; the third is the one place where the
+exponent meets the hierarchy of scales, through $x^{999}\le x_1$, and it needs only $x^{49}\le x_1$.
+Whether $x^{1000}\le x_1$ can be weakened accordingly depends on the other uses of that inequality,
+among them the denominator errors, negligible with the exponent $4000$, which are compared with the
+denominator budget and not with $x_1$. The bound is chosen to be absorbed without effort, while its exact value is a pure power $H(\lambda)^f$ of one local hook product, at most $L^L$,
 with $\log\mathrm{hk}(\mu^-_j)=f\bigl(\sum_{u<q}\log(B+gu)!-\binom q2\log g-\sum_{v<q}\log v!\bigr)$
 (Section~\ref{sec:consequences}). The bound is used once, in the archimedean bound for the comparison
 operator of one lift (\lean{LiftVolumeHeight.lean}), where it is absorbed into $e^{2A}$ by the size

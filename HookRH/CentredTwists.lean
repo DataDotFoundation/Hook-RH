@@ -132,7 +132,7 @@ theorem detExp_descentPair_indep (j : ℕ) (hj : j < D.m) (τ τ' : D.Φ) :
   rw [mixedDetExp.eq_1, mixedDetExp.eq_1]
   congr 3
   funext h
-  exact Staircase.colsMinus_indep D ϑ j hj τ τ' h
+  exact Staircase.colsMinus_indep D ϑ j hj.le τ τ' h
 
 /-- **The descent twist is a global character**: twisting by the descent pair's determinant
 exponent is multiplying by a power of `∏_w det y_w`, with no place-dependent part. -/

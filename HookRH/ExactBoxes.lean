@@ -36,7 +36,7 @@ variable {P : Parameters} {D : Data P}
 def stairCols (D : Data P) (j h : ℕ) : ℕ :=
   if h = D.m - j then D.halfGap - D.t / 2 - 1 else if h < D.m - j then D.gap - 1 else 0
 
-theorem colsMinus_eq_stairCols (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ : D.Φ) :
+theorem colsMinus_eq_stairCols (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) (τ : D.Φ) :
     (untwistedDescentPair j).colsMinus τ = stairCols D j := by
   funext h
   exact HookRH.Staircase.colsMinus_eq D TameChar.one j hj τ h
@@ -62,7 +62,7 @@ theorem stairCols_le_gap (j h : ℕ) : stairCols D j h ≤ D.gap := by
 
 /-- **The size of `μ⁻_j` at one place.** `∑_h h κ_h = q B + (Δ − 1) · q(q−1)/2` with `q = m − j`,
 `B = Δ/2 − t/2 − 1`. -/
-theorem boxes_colsMinus_eq (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ : D.Φ) :
+theorem boxes_colsMinus_eq (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) (τ : D.Φ) :
     ∑ h ∈ range (Fintype.card D.SecondFactorIndex), h * (untwistedDescentPair j).colsMinus τ h =
       (D.m - j) * (D.halfGap - D.t / 2 - 1) + (D.gap - 1) * (D.m - j).choose 2 := by
   rw [colsMinus_eq_stairCols j hj τ]
@@ -81,7 +81,7 @@ theorem boxes_colsMinus_eq (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ : D.Φ) 
   ring
 
 /-- `|μ⁻_j| ≤ (Δ/2) q²` at each place. -/
-theorem boxes_colsMinus_le (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ : D.Φ) :
+theorem boxes_colsMinus_le (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) (τ : D.Φ) :
     ∑ h ∈ range (Fintype.card D.SecondFactorIndex), h * (untwistedDescentPair j).colsMinus τ h ≤
       D.halfGap * (D.m - j) ^ 2 := by
   rw [boxes_colsMinus_eq j hj τ]
@@ -102,7 +102,7 @@ theorem boxes_colsMinus_le (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ : D.Φ) 
 
 /-- **The true size against `L`.** `2 t² · f |μ⁻_j| ≤ q² · L` with `L = f t (t Δ)` the size used
 by the GRH proof: the size of `μ⁻_j` over all places is at most `q² / (2 t²)` times `L`. -/
-theorem two_mul_sq_t_mul_boxes_le (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ : D.Φ) :
+theorem two_mul_sq_t_mul_boxes_le (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) (τ : D.Φ) :
     2 * D.t ^ 2 * (Fintype.card D.Φ *
         ∑ h ∈ range (Fintype.card D.SecondFactorIndex), h * (untwistedDescentPair j).colsMinus τ h) ≤
       (D.m - j) ^ 2 * (Fintype.card D.Φ * (D.t * (D.t * D.gap))) := by
@@ -130,7 +130,7 @@ theorem rowLen_zero_le (j : D.LiftIndex) (N : ℕ) (hN : D.m - j < N + 1) :
 /-- **The hook number from the size of the staircase.**
 `hk(μ⁻_j) ≤ (q Δ + t)^{f (Δ/2) q²}`, with `q = m − j`; the GRH proof uses `(L^L)³` with
 `L = 50 f r¹⁰`. -/
-theorem hookNumberMinus_le_staircase (j : D.LiftIndex) (hj : (j : ℕ) < D.m) :
+theorem hookNumberMinus_le_staircase (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) :
     hookNumberMinus j ≤
       (((D.m - j) * D.gap + D.t : ℕ) : ℤ) ^ (Fintype.card D.Φ * (D.halfGap * (D.m - j) ^ 2)) := by
   obtain ⟨τ₀⟩ : Nonempty D.Φ := inferInstance

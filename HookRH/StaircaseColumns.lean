@@ -29,7 +29,7 @@ variable {P : Parameters} (D : Data P) (ϑ : D.TameChar)
 
 /-- **The diagram `μ⁻_j`**: `B = Δ/2 − t/2 − 1` columns of height `m − j`, `Δ − 1` columns of each
 smaller height, none above, at every place `τ`. -/
-theorem colsMinus_eq (j : ℕ) (hj : j < D.m) (τ : D.Φ) (h : ℕ) :
+theorem colsMinus_eq (j : ℕ) (hj : j ≤ D.m) (τ : D.Φ) (h : ℕ) :
     (D.descentPair ϑ j).colsMinus τ h =
       if h = D.m - j then D.halfGap - D.t / 2 - 1
       else if h < D.m - j then D.gap - 1 else 0 := by
@@ -90,7 +90,7 @@ theorem colsMinus_eq (j : ℕ) (hj : j < D.m) (τ : D.Φ) (h : ℕ) :
       omega
 
 /-- **The diagram does not depend on the place.** -/
-theorem colsMinus_indep (j : ℕ) (hj : j < D.m) (τ τ' : D.Φ) (h : ℕ) :
+theorem colsMinus_indep (j : ℕ) (hj : j ≤ D.m) (τ τ' : D.Φ) (h : ℕ) :
     (D.descentPair ϑ j).colsMinus τ h = (D.descentPair ϑ j).colsMinus τ' h := by
   rw [colsMinus_eq D ϑ j hj τ h, colsMinus_eq D ϑ j hj τ' h]
 

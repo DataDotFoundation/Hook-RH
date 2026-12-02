@@ -7,6 +7,7 @@ import HookRH.TateGaussian
 import HookRH.ExactChain
 import HookRH.ExactFinal
 import HookRH.ExactBoxes
+import HookRH.ExplicitExponents
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -217,3 +218,8 @@ import HookRH.Radial
 #print axioms HookRH.ExactBoxes.boxes_colsMinus_le
 #print axioms HookRH.ExactBoxes.two_mul_sq_t_mul_boxes_le
 #print axioms HookRH.ExactBoxes.hookNumberMinus_le_staircase
+#print axioms HookRH.ExplicitExponents.hookNumberMinus_le_exp_x54
+#print axioms HookRH.ExplicitExponents.card_columnFilling_le_exp_x54
+#print axioms HookRH.ExplicitExponents.card_prod_mul_card_tightFrameIndex_mul_sq_le_54
+#print axioms HookRH.ExplicitExponents.isNegligible_twistError_49
+#print axioms HookRH.ExplicitExponents.sum_twistError_mul_log_le_x₁

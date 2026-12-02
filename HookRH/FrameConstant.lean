@@ -38,7 +38,7 @@ variable {P : Parameters} {D : Data P}
 /-- **The frame constant is a pure power.** For `j < m`, the hook number of the diagram `μ⁻_j` of
 the forms on `V°` is the `f`-th power of the hook product of its rows at any one infinite place
 `τ₀`. -/
-theorem hookNumberMinus_eq_pow (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ₀ : D.Φ) :
+theorem hookNumberMinus_eq_pow (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) (τ₀ : D.Φ) :
     hookNumberMinus j =
       (HookRH.hookProd (HookRH.rowLen ((untwistedDescentPair j).colsMinus τ₀)
         (Fintype.card D.SecondFactorIndex)) : ℤ) ^ Fintype.card D.Φ := by
@@ -50,7 +50,7 @@ theorem hookNumberMinus_eq_pow (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ₀ :
   simp only [h_same, rankAt, prod_const, card_univ]
 
 /-- The frame constant is positive and every local factor divides it: `H(λ) ∣ hk`. -/
-theorem hookProd_dvd_hookNumberMinus (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (τ₀ : D.Φ) :
+theorem hookProd_dvd_hookNumberMinus (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) (τ₀ : D.Φ) :
     (HookRH.hookProd (HookRH.rowLen ((untwistedDescentPair j).colsMinus τ₀)
         (Fintype.card D.SecondFactorIndex)) : ℤ) ∣ hookNumberMinus j := by
   rw [hookNumberMinus_eq_pow j hj τ₀]
@@ -60,7 +60,7 @@ theorem hookProd_dvd_hookNumberMinus (j : D.LiftIndex) (hj : (j : ℕ) < D.m) (�
 `hk(μ⁻_j) = H(λ)^f ≤ L^L` with `L = f t (t Δ)`, by `H(λ) ≤ (M Δ + M)^{M (M Δ)}` for the rank `M ≤ t`
 of `V°` (`HookRH.hookProd_rowLen_le`), and so `hk ≤ e^{x^999}`, the bound
 `New.Rows.hookNumberMinus_le` that the GRH proof uses (there from the general `hk ≤ (L^L)^3`). -/
-theorem hookNumberMinus_le_exp_of_exact (j : D.LiftIndex) (hj : (j : ℕ) < D.m) :
+theorem hookNumberMinus_le_exp_of_exact (j : D.LiftIndex) (hj : (j : ℕ) ≤ D.m) :
     (hookNumberMinus j : ℝ) ≤ Real.exp (D.x ^ 999) := by
   obtain ⟨τ₀⟩ : Nonempty D.Φ := inferInstance
   set M := Fintype.card D.SecondFactorIndex
