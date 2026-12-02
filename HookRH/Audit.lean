@@ -3,6 +3,7 @@ import HookRH.HallGiambelli
 import HookRH.HallGiambelliIdentity
 import HookRH.HallPowerSums
 import HookRH.TateNormalization
+import HookRH.TateGaussian
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -190,3 +191,8 @@ import HookRH.Radial
 #print axioms HookRH.specializeT_det_giambelli_mul
 #print axioms HookRH.specializeT_powerSum
 #print axioms HookRH.specializeT_labelChar
+#print axioms HookRH.TateGaussian.tateGaussian_mass
+#print axioms HookRH.TateGaussian.tateGaussian_moment
+#print axioms HookRH.TateGaussian.tateGaussian_mellin
+#print axioms HookRH.TateGaussian.tateGaussian_moment_eq_zetaC
+#print axioms HookRH.TateGaussian.tateGaussian_monomial

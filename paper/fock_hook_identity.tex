@@ -131,7 +131,18 @@ grid of spacing $1/g$.
 \item Over the chain of lifts the stages nest, so the product over $j$ is a triple gamma
 $\Gamma_3(\cdot\mid 1,g,g)$.
 \end{itemize}
-In short: one Gamma per box, a $G$ (or $\Gamma_2$) per diagram, a $\Gamma_3$ per chain. For integer
+In short: one Gamma per box, a $G$ (or $\Gamma_2$) per diagram, a $\Gamma_3$ per chain. Tate's
+normalisation (see \emph{Two normalisations} below) does not simplify these functions themselves:
+replacing $\Gamma$ by $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ multiplies a product along a progression
+by a power of $2\pi$ with polynomial exponent, $\prod_{u<q}\zeta_{\mathbb C}(z+gu)=(2\pi)^{q(1-z)-gq(q-1)/2}
+\prod_{u<q}\Gamma(z+gu)$, and Gauss's formula becomes
+$\prod_{k<g}\zeta_{\mathbb C}(z+k/g)=(2\pi)^{g-1}g^{1/2-gz}\zeta_{\mathbb C}(gz)$. These powers cancel in the
+relative moments, whose exponents are centred. What the normalisation gives is a finite-place
+counterpart of the same shape: along a progression $\prod_{u<q}\zeta_p(z+gu)=1/(p^{-z};p^{-g})_q$, a
+$q$-Pochhammer symbol in base $p^{-g}$, so that $\Gamma_2$ and $\Gamma_3$ correspond to finite and
+nested $q$-Pochhammer products; and Gauss's formula corresponds to
+$\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$ over the unramified characters of order dividing $g$, the
+Euler factor of the unramified extension of degree $g$. For integer
 shifts $\delta$ the moments are ratios of hook products, $H(\lambda+\delta)/H(\lambda)$, which are
 purely combinatorial. This is the pattern of the joint moments recalled in the motivation above. The denominator of the relative moment is the hook number itself: by the
 Gaussian reading, $(2\pi)^{|\mu^-_j|}\int|P_q|^2d\mu_T=\mathrm{hk}(\mu^-_j)$, with $|\mu^-_j|$ the
@@ -188,7 +199,15 @@ characters of the degree, $\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P}$ for homogen
 $\psi^T_n=(-q)^n\psi_n$, so quantities of product one, centred across the places, are the same in
 both; the second also exchanges the roles of $h_n$ and $e_n$, so that at the finite places Tate's
 normalisation transposes the diagrams. The statements in the formalized normalisation are collected
-in Appendix~\ref{app:formal}.
+in Appendix~\ref{app:formal}; the archimedean constants of Tate's normalisation (the mass, the moments
+$\zeta_{\mathbb C}(a+1)$, the local zeta integral $(2\pi)^{1-s}\Gamma(s)$ and the monomial moments
+$\alpha!/(2\pi)^{|\alpha|}$) are formalized with Mathlib's Lebesgue measure on $\mathbb C$. The
+formalization of the GRH proof does not fix measures: its Haar measures are Mathlib's \lean{haar},
+normalised by an arbitrary compact set, so the constant in its formula for the constant term of a
+theta integral (\lean{exists\_zetaIntegral}), a product of an unfolding constant, a line constant and
+the volume of the unit ideles, is only known to be positive and independent of the character. In
+Tate's normalisation its archimedean part would be the value of $\zeta_{\mathbb C}$ above and the
+volume of the unit ideles would be $1$.
 
 Neither is the normalisation of the number fields in the formalization of the proof. Mathlib's
 \lean{NumberField} normalises the absolute values of a number field $K$ almost as Tate does: at a
