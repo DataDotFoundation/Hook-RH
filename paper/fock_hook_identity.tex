@@ -452,7 +452,13 @@ binomial $\binom{a+b}{a}_q$ times the product of their values at the identity. S
 f(1_n)/|GL_n(\mathbb F_q)|$ is multiplicative up to $q^{ab}$: a $q$-analogue of the specialisation
 $s_\lambda\mapsto f^\lambda/n!=1/H(\lambda)$ that turns the Jacobi--Trudi and Giambelli identities into
 determinantal expressions for the hook numbers. This is where a determinantal expression at the
-chosen places would come from.
+chosen places would come from. At the level of numbers it holds: with $H_q(\nu)=\prod_\square(q^{h(\square)}-1)$,
+\[
+H_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(q^m-1)}\Bigr]_{i,k<N}=q^{E},\qquad
+E=\sum_{i<j}\ell'_i,
+\]
+the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, by the same proof from the
+$q$-analogue of Frobenius's identity.
 
 \subsection*{What remains asymmetric}
 The frame is now the same at every place: one Gram determinant, a local bound at each place at its
