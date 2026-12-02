@@ -432,7 +432,15 @@ Deligne--Lusztig,
 \]
 so that $|G|/\Xi_c(1)=q^{r(r-1)/2}|T_c|$, a product over the irreducible factors of the label. The
 formalization of the GRH proof uses only a lower bound for this constant, as it uses only an upper
-bound for the hook number.
+bound for the hook number. Its lower bound follows from the exact degree and $|T_c|\le q^r$.
+
+In the Hall algebra of class functions on all $GL_n(\mathbb F_q)$, with parabolic induction as
+product, the value at the identity of a product of functions of degrees $a$ and $b$ is the Gaussian
+binomial $\binom{a+b}{a}_q$ times the product of their values at the identity. So $f\mapsto
+f(1_n)/|GL_n(\mathbb F_q)|$ is multiplicative up to $q^{ab}$: a $q$-analogue of the specialisation
+$s_\lambda\mapsto f^\lambda/n!=1/H(\lambda)$ that turns the Jacobi--Trudi and Giambelli identities into
+determinantal expressions for the hook numbers. This is where a determinantal expression at the
+chosen places would come from.
 
 \subsection*{What remains asymmetric}
 The frame is now the same at every place: one Gram determinant, a local bound at each place at its

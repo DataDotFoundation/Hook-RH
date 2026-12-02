@@ -34,3 +34,4 @@ import HookRH.FrameConstant
 import HookRH.Tableaux.JacobiTrudi
 import HookRH.Tableaux.QHooks
 import HookRH.GreenDegree
+import HookRH.HallIdentity

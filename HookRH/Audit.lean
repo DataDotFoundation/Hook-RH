@@ -1,3 +1,4 @@
+import HookRH.HallIdentity
 import HookRH.GreenDegree
 import HookRH.Tableaux.QHooks
 import HookRH.Tableaux.JacobiTrudi
@@ -126,3 +127,6 @@ import HookRH.Radial
 #print axioms HookRH.qHookProd_neg_mul_prod
 #print axioms HookRH.GreenDegree.torusOrder_mul
 #print axioms HookRH.GreenDegree.labelChar_one_mul_eq_card
+#print axioms HookRH.GreenDegree.torusOrder_le_pow
+#print axioms HookRH.GreenDegree.labelChar_degree_bounds_of_exact
+#print axioms HookRH.HallIdentity.mul_apply_idClass

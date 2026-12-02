@@ -135,6 +135,52 @@ theorem labelChar_one_mul_eq_card [DecidableEq n]
       finsum_eq_sum_of_fintype, simClassOf_out_eq_one_iff, NeZero.ne] using h_pair
   simpa [evalGL, End.one_eq_id] using h_value
 
+/-- The torus order of a label of degree `r` is at most `q^r`, and the label is nonzero. -/
+theorem torusOrder_le_pow [IsAlgClosed K] (hc : IsLabel r c) :
+    c ≠ 0 ∧ torusOrder k c ≤ Nat.card k ^ r := by
+  refine hc.induction_irreducible_mul K (p := fun r c => c ≠ 0 ∧ torusOrder k c ≤ Nat.card k ^ r)
+    ⟨one_ne_zero, by simp [torusOrder_one]⟩ fun P m c' _ξ hm hP _hP_coeff _hξ ⟨hc', ih⟩ ↦ ?_
+  refine ⟨mul_ne_zero hP.ne_zero hc', ?_⟩
+  rw [torusOrder_mul hP hm hc', pow_add]
+  exact Nat.mul_le_mul (Nat.sub_le _ _) ih
+
+/-- **GRH's degree bound from the exact degree.** The bound `New.labelChar_degree_bounds` used in
+the GRH proof follows from the exact degree `labelChar_one_mul_eq_card` and `|T_c| ≤ q^r`:
+`Ξ_c(1) ≥ 0`, and `Ξ_c(1) conj Ξ_c(1) / |G| ≥ (1 - r/q) / q^r`. -/
+theorem labelChar_degree_bounds_of_exact [DecidableEq n] (hc : IsLabel (Fintype.card n) c) :
+    let d := (labelChar T c).evalGL (n := n) 1
+    0 ≤ d.re ∧
+    ((1 - Fintype.card n / Nat.card k) / Nat.card k ^ Fintype.card n : ℝ) ≤
+      d / Nat.card (GL n k) * star d := by
+  classical
+  have hq : 1 < Nat.card k := Finite.one_lt_card
+  have h_exact := labelChar_one_mul_eq_card K (T := T) hc
+  obtain ⟨-, hB⟩ := torusOrder_le_pow K hc
+  set B : ℕ := torusOrder k c
+  have hB₀ : B ≠ 0 := by
+    intro h0
+    have h := h_exact
+    rw [h0, Nat.cast_zero, mul_zero] at h
+    exact (Nat.cast_ne_zero.2 Nat.card_pos.ne') h.symm
+  let v : ℝ := Nat.card (GL n k) / B / ∏ i ∈ range (card n), (Nat.card k : ℝ) ^ i
+  have value : (labelChar T c).evalGL (n := n) 1 = v := by
+    have h_prod : (∏ i ∈ range (card n), (Nat.card k : ℂ) ^ i) ≠ 0 :=
+      prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (Nat.cast_ne_zero.2 Nat.card_pos.ne')
+    have hB' : (B : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hB₀
+    simp only [v]
+    push_cast
+    rw [eq_div_iff h_prod, eq_div_iff hB', ← h_exact]
+  suffices h : 0 ≤ v ∧
+      (1 - card n / Nat.card k : ℝ) / Nat.card k ^ card n ≤ v / Nat.card (GL n k) * v by
+    simp only [value, star_def, conj_ofReal]
+    exact_mod_cast h
+  rify at hq hB hB₀
+  refine ⟨by positivity, ?_⟩
+  have h_prod := sub_mul_pow_mul_prod_le_mul_prod hq (card n)
+  unfold v
+  grw [hB, hB]
+  simpa [card_GL_eq_prod, field, prod_mul_distrib] using h_prod
+
 end HookRH.GreenDegree
 
 end
