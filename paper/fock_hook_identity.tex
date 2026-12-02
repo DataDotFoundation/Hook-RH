@@ -87,6 +87,20 @@ remains. We want to compute these quantities, the lower order terms included, ra
 them, in order to understand better this part of the proof: which quantities it actually controls,
 what their exact values are, and what is lost in each estimate.
 
+The hook number is the first test case. The proof bounds it by $e^{x^{999}}$
+(\lean{hookNumberMinus\_le}, from $\mathrm{hk}\le(L^L)^3$), a bound chosen to be absorbed without
+effort, while its exact value is a pure power $H(\lambda)^f$ of one local hook product, at most $L^L$,
+with $\log\mathrm{hk}(\mu^-_j)=f\bigl(\sum_{u<q}\log(B+gu)!-\binom q2\log g-\sum_{v<q}\log v!\bigr)$
+(Section~\ref{sec:consequences}). The bound is used once, in the archimedean bound for the comparison
+operator of one lift (\lean{LiftVolumeHeight.lean}), where it is absorbed into $e^{2A}$ by the size
+condition $6x^{999}\le A/2$ on the parameters. The motivation for replacing it by the exact value is to
+see what happens: which conditions on the parameters this estimate forces, and which come from the
+other estimates (the same $e^{x^{999}}$ also bounds the number of column fillings in that step, and
+$x^{999}$ enters the choice of the twists in \lean{FitTwistsExist.lean}); how far the archimedean
+budget of the lower bound could then be lowered; and whether the hierarchy of scales of the proof
+could be relaxed. The conclusion of the proof would not change. What would change is the range of
+parameters in which it runs, and our understanding of which of its estimates are tight.
+
 The analogous move for the GRH formalisation is to harmonise its data across the places. Doing so
 at the level of the number fields themselves runs against the inertia of the way number fields,
 their places and their absolute values are normalised in Lean, and against the size of the proof.
