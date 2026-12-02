@@ -49,3 +49,4 @@ import HookRH.LabelSpecialize
 import HookRH.HallPowerSums
 import HookRH.TateNormalization
 import HookRH.TateGaussian
+import HookRH.ExactChain

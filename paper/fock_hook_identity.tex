@@ -506,6 +506,25 @@ $\mu^-_j$ is the same staircase at every place, Theorem~\ref{thm:main} makes it 
 $\mathrm{hk}(\mu^-_j)=H(\lambda)^f$. In the archimedean bound for $\Delta(1)$ it is negligible,
 however: the bound $e^{3dA}$, $A=fmb\log^2 b$, is made of counts of classes and of denominators.
 
+\subsection*{The whole ratio, exactly}
+The formalization proves an exact identity for the ratio $Z(\vartheta)/Z(1)$ before bounding its
+height, and its pieces assemble into one formula with no bound: with $d$ the number of target forms,
+\[
+\frac{Z(\vartheta)}{Z(1)}=\Bigl(\mathrm{Nm}\,Q^{e/2}\prod_{1\le i<j\le m}\rho_{ij}(\vartheta)\Bigr)^{d}
+\prod_{j=1}^{m}c_Q(\vartheta^j,j)^{d}\,\frac{\det R_j(\vartheta^j)}{\det R_j(1)} .
+\]
+Here $\rho_{ij}(\vartheta)=\prod_{z=1}^{t}\bigl|L^{MQ}(z,(\nu\vartheta^{j-i})^{-1})/L^{M}(z,\nu^{-1})\bigr|$ is a
+product of ratios of Hecke $L$-values, $\nu$ the quotient of the $j$-th and $i$-th lift characters
+(the arithmetic factor); $c_Q=(\mathrm{Nm}\,Q)^{rt}\prod_{w\in Q}\prod_{i=t+1}^{t+r}(1-q_w^{-i})$ is a product of
+local Euler factors at the places of the twist, $\prod_w\prod_i\zeta_w(i)^{-1}$ in Tate's normalisation up
+to the power of $\mathrm{Nm}\,Q$, and equals $1$ at the trivial twist; $R_j$ is the series of Rallis'
+formula for the $j$-th lift, a spherical Hecke operator on the target forms; and $e$ is an integer
+independent of $\vartheta$. The unknown positive constants of the formalization (normalisations of Haar
+measures, the constant of the inner product formula) cancel in the ratio. This is the leading-term
+shape of the moment conjectures, an arithmetic factor times local factors, without lower-order terms,
+which the data of the proof remove. The proof uses only a bound for the height of this ratio; the
+hook number enters that bound through the comparison operator, not the identity.
+
 \subsection*{The direction amount as a sum over the places of $\mathbb Q$}
 What remains of the cost of one lift is a ratio of Hecke values, whose height is governed by the
 direction amount $\sum_\sigma\bigl(s_\infty(\kappa_\sigma)-s_{\mathrm{fin}}(\kappa_\sigma,\sigma)\bigr)$: the

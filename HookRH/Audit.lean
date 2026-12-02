@@ -4,6 +4,7 @@ import HookRH.HallGiambelliIdentity
 import HookRH.HallPowerSums
 import HookRH.TateNormalization
 import HookRH.TateGaussian
+import HookRH.ExactChain
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -196,3 +197,6 @@ import HookRH.Radial
 #print axioms HookRH.TateGaussian.tateGaussian_mellin
 #print axioms HookRH.TateGaussian.tateGaussian_moment_eq_zetaC
 #print axioms HookRH.TateGaussian.tateGaussian_monomial
+#print axioms HookRH.ExactChain.liftDeterminant_div_one
+#print axioms HookRH.ExactChain.twistFactor_one
+#print axioms HookRH.ExactChain.chainDeterminant_div_one_eq
