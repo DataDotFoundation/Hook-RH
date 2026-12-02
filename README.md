@@ -28,9 +28,9 @@ its files to the paper. Sections 3 and 4.4 have no Lean of their own.
 
 **Referring to declarations.** The paper writes `condensed-rh:<name>` for a fully qualified declaration
 (or `condensed-rh:src/...` for a file) in the pinned condensed proof, `leanprover-community/riemann-hypothesis`
-at commit `1bdf7c8`, and `hook-rh:<name>` for declarations that appear only in this repository; dependencies
+at commit `c5a6c91`, and `hook-rh:<name>` for declarations that appear only in this repository; dependencies
 are `mathlib:`, `tauceti:` and `lean:` (core), at the versions in `lake-manifest.json`. An explicit commit
-can be added after the prefix, as in `condensed-rh@1bdf7c8:New.Rows.hookNumberMinus_le`.
+can be added after the prefix, as in `condensed-rh@c5a6c91:New.Rows.hookNumberMinus_le`.
 
 The motivation for the Giambelli expressions is that they make lower order terms appear naturally,
 as in the inspiration below: there each lower order term is a determinant whose size is set by a small
@@ -53,7 +53,7 @@ determinantal expression of the hook numbers has the same shape at every place.
 
 The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
 ([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
-commit [`1bdf7c8`](https://github.com/leanprover-community/riemann-hypothesis/commit/1bdf7c87d73f19f6bea0143f94fce7701e342d29))
+commit [`c5a6c91`](https://github.com/leanprover-community/riemann-hypothesis/commit/c5a6c91c7753bcd3e11563c6637b538ecf31b89c))
 are products of hook lengths.
 
 `New.hookNumber κ N` is the Fock (Fischer) norm over ℤ of a product of leading principal minors,
@@ -377,7 +377,7 @@ theorem).
 
 ## Building
 
-The GRH formalisation is pinned at commit `1bdf7c87d73f19f6bea0143f94fce7701e342d29` (`lakefile.toml`). Lean `v4.37.0-rc1` and
+The GRH formalisation is pinned at commit `c5a6c91c7753bcd3e11563c6637b538ecf31b89c` (`lakefile.toml`). Lean `v4.37.0-rc1` and
 Mathlib `31ce06ea` are its pins.
 
 ```bash

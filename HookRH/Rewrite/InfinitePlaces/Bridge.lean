@@ -5,7 +5,7 @@ import HookRH.Layers.Places.ColourSplit
 # `FockHookStatement`: the hook numbers of the GRH formalisation are hook products
 
 The GRH formalisation (`leanprover-community/riemann-hypothesis`, pinned at commit
-`1bdf7c87d73f19f6bea0143f94fce7701e342d29` in `lakefile.toml`) defines the hook number
+`c5a6c91c7753bcd3e11563c6637b538ecf31b89c` in `lakefile.toml`) defines the hook number
 
   `New.hookNumber κ N = ⟨P_κ, P_κ⟩_F`,   `P_κ = ∏_τ ∏_{h < N_τ} Δ_{τ,h}^{κ_τ(h)}`,
 

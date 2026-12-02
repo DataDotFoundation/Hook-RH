@@ -96,7 +96,7 @@ Hall algebra (Appendices~\ref{app:fock} and~\ref{app:finite}), further pieces of
 We write \crh{$\langle$name$\rangle$} for the declaration $\langle$name$\rangle$, fully qualified, in the
 pinned version of the condensed RH proof: the repository \nolinkurl{leanprover-community/riemann-hypothesis},
 which since November 2026 holds a highly condensed version of the formalization, at commit
-\texttt{1bdf7c8}. For example \crh{New.Rows.hookNumberMinus\_le} is the bound
+\texttt{c5a6c91}. For example \crh{New.Rows.hookNumberMinus\_le} is the bound
 $\mathrm{hk}(\mu^-_j)\le e^{x^{999}}$, and a path such as
 \crh{src\slash{}New\slash{}OneLift\slash{}ComparisonOperator\slash{}GluingMaps.lean} refers to a file. For declarations that appear
 only here we propose the same form with the name of the accompanying repository,
@@ -104,7 +104,7 @@ only here we propose the same form with the name of the accompanying repository,
 dependencies \ml{$\langle$name$\rangle$}, \tc{$\langle$name$\rangle$} and \core{$\langle$name$\rangle$}
 for Mathlib, TauCeti and the Lean core library, at the versions pinned by Hook-RH. Each prefix stands for
 a repository at a fixed commit; when the commit has to be explicit we write it after the prefix,
-\lean{condensed-rh@1bdf7c8:$\langle$name$\rangle$}, and a version of this paper is meant to be read
+\lean{condensed-rh@c5a6c91:$\langle$name$\rangle$}, and a version of this paper is meant to be read
 against one commit of Hook-RH, recorded with it. A reference of this form names a declaration in a
 fixed snapshot, can be resolved by a reader or by a tool without searching, and survives later renamings
 in the libraries; the qualified name also says which of the two proofs, the condensed one or ours, a
@@ -1146,8 +1146,10 @@ A (currently partial) formalization of the results of this note is available at
 \lean{HookRH.Layers} for Section~\ref{sec:layers}, \lean{HookRH.Rewrite} for Section~\ref{sec:rewrite},
 with one folder per subsection, and \lean{HookRH.Appendix} for the appendices. Its declarations are cited as
 \hrh{$\langle$name$\rangle$}, and the version of this paper should be read against the Hook-RH commit
-that builds it. The references \crh{$\langle$name$\rangle$} are to commit \texttt{1bdf7c87\allowbreak d73f19f6\allowbreak bea0143f\allowbreak 94fce770\allowbreak 1e342d29} of
-\nolinkurl{leanprover-community/riemann-hypothesis}. The table of Appendix~\ref{app:status} records, for each
+that builds it. The references \crh{$\langle$name$\rangle$} are to commit \texttt{c5a6c91c\allowbreak 7753bcd3\allowbreak e11563c6\allowbreak 637b538e\allowbreak cf31b89c} of
+\nolinkurl{leanprover-community/riemann-hypothesis} (2 December 2026), built from source; every
+\hrh{$\langle$name$\rangle$} result, the exponents of Section~\ref{sec:bounds} and the audit of the
+hierarchy of scales were rechecked at this commit. The table of Appendix~\ref{app:status} records, for each
 quantity of this part of the proof, what is formalized, what is checked in exact arithmetic, and what is
 open.
 

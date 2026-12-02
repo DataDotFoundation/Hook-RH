@@ -9,7 +9,7 @@
 # in a temporary directory and reuses the existing builds of the dependencies.
 #
 # Usage: scripts/scale_audit.sh K [WORKDIR]      (run from the root of Hook-RH, after `lake build`)
-# Results reported in the paper (§4.5): K = 290 builds the whole proof, including `Main`; K = 280
+# Results reported in the paper (§4.5), checked at condensed-rh c5a6c91 and at 1bdf7c8: K = 290 builds the whole proof, including `Main`; K = 280
 # fails only in `New.Spanning.Bessel.FillingData`; K = 175 also fails in
 # `New.UpperBound.Kernels.DefiniteKernelSize`; K = 200 passes the latter.
 set -euo pipefail

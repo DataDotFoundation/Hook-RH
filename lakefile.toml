@@ -15,7 +15,7 @@ maxHeartbeats = 4000000
 [[require]]
 name = "GRH"
 git = "https://github.com/leanprover-community/riemann-hypothesis"
-rev = "1bdf7c87d73f19f6bea0143f94fce7701e342d29"
+rev = "c5a6c91c7753bcd3e11563c6637b538ecf31b89c"
 
 [[lean_lib]]
 name = "HookRH"
