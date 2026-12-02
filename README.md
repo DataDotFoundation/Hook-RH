@@ -3,6 +3,12 @@
 A partial Lean formalization accompanying the paper *Hook numbers in the Lean formalization of GRH:
 homogeneous structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
 
+The motivation for the Giambelli expressions is that they make lower order terms appear naturally,
+as in the inspiration below: there each lower order term is a determinant whose size is set by a small
+deviation from the leading shape. The GRH proof keeps only leading terms and bounds them; the aim here
+is to compute these quantities, lower order terms included, to understand better that part of the
+proof.
+
 Its inspiration is [arXiv:1201.4478](https://arxiv.org/abs/1201.4478) (P.-O. Dehaye, *Combinatorics of
 lower order terms in the moment conjectures for the Riemann zeta function*): there the moment
 computations reduce to determinants of much smaller size than expected, and behind them, though not

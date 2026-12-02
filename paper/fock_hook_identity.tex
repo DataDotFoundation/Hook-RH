@@ -73,6 +73,16 @@ overall integral that matches the factors according to their total weight. The G
 determinants of Section~\ref{sec:gram}, of the size of the Durfee square rather than of the number
 of rows, are of the same kind.
 
+This is why we look for Giambelli expressions. In \cite{DeL} the Giambelli formula is what makes the
+lower order terms appear naturally: each term is indexed by small partitions, the deviations from the
+shape that gives the leading term, and the Giambelli formula computes it as a determinant whose size
+is set by those small partitions alone, not by the large shape. The leading term is the empty
+deviation. The GRH proof keeps only leading terms, and bounds them: it chooses its data so that the
+lower order terms vanish (Section~\ref{sec:gram}), and it uses only upper and lower bounds for what
+remains. We want to compute these quantities, the lower order terms included, rather than bound
+them, in order to understand better this part of the proof: which quantities it actually controls,
+what their exact values are, and what is lost in each estimate.
+
 The analogous move for the GRH formalisation is to harmonise its data across the places. Doing so
 at the level of the number fields themselves runs against the inertia of the way number fields,
 their places and their absolute values are normalised in Lean, and against the size of the proof.
