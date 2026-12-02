@@ -16,8 +16,10 @@ shifted parts `ℓ` of a diagram `ν`, with `H'_q(ν) = ∏_□ (q^{h(□)} - 1)
 (`specialize_det_jtMatrix_mul`), with `E = ∑_{i<j} ℓ'_i` as in `QJacobiTrudi.lean`. The value at the
 identity of the class function `det [h_{ℓ_i - c}]` (the unipotent character attached to `ν`, by
 Green's theory, which is not formalised here) is thus `(q;q)_n` times an explicit monomial over the
-`q`-hook product. Here `sign(rev)` is the sign of the reversal of `Fin N`; classically it is
-`(-1)^{N(N-1)/2}` and cancels against `∏_k (-1)^k`.
+`q`-hook product. Here `sign(rev)` is the sign of the reversal of `Fin N`, which is `(-1)^{∑_c c}`
+(`sign_revPerm`, from the Vandermonde determinant) and cancels against `∏_k (-1)^k`:
+`ψ_n(det [h_{ℓ_i - c}]) · H'_q(ν) · (-1)^{∑ ℓ_i} · q^{∑_c c(c-1)/2} = q^E`
+(`specialize_det_jtMatrix_mul'`).
 -/
 
 open Finset Matrix New New.Hall
@@ -118,5 +120,75 @@ theorem specialize_det_jtMatrix_mul {k : Type*} [Field k] [Finite k] {N : ℕ} (
   rw [h_det, h_signs] at h_jt
   rw [← h_jt]
   ring
+
+/-- **The sign of the reversal of `Fin N`** is `(-1)^{∑_c c} = (-1)^{N(N-1)/2}`: reversing the
+rows of the Vandermonde matrix of `0, 1, …, N-1` reverses each of the `∑_c c` pairwise factors. -/
+theorem sign_revPerm (N : ℕ) :
+    ((Equiv.Perm.sign (Fin.revPerm (n := N)) : ℤ) : ℚ) = (-1) ^ (∑ c : Fin N, (c : ℕ)) := by
+  set v : Fin N → ℚ := fun i => (i : ℚ)
+  have hv : Function.Injective v := fun i j h => Fin.ext (by simpa [v] using h)
+  have h_det_ne : (vandermonde v).det ≠ 0 := by
+    rw [det_vandermonde_ne_zero_iff]; exact hv
+  have h_perm : ((vandermonde v).submatrix Fin.revPerm id).det =
+      ((Equiv.Perm.sign (Fin.revPerm (n := N)) : ℤ) : ℚ) * (vandermonde v).det := by
+    rw [det_permute]
+  -- The reversed Vandermonde determinant: the pairwise factors are reversed.
+  have h_rev : ((vandermonde v).submatrix Fin.revPerm id).det =
+      ∏ i : Fin N, ∏ j ∈ Ioi i, (v i - v j) := by
+    have h_eq : (vandermonde v).submatrix Fin.revPerm id = vandermonde (v ∘ Fin.rev) := by
+      ext i j; simp [vandermonde]
+    rw [h_eq, det_vandermonde]
+    rw [show ∏ i : Fin N, ∏ j ∈ Ioi i, ((v ∘ Fin.rev) j - (v ∘ Fin.rev) i) =
+        ∏ i : Fin N, ∏ j : Fin N, (if i < j then v j.rev - v i.rev else 1) by
+      refine prod_congr rfl fun i _ => ?_
+      rw [← prod_filter]; congr 1; ext j; simp]
+    rw [show ∏ i : Fin N, ∏ j ∈ Ioi i, (v i - v j) =
+        ∏ i : Fin N, ∏ j : Fin N, (if i < j then v i - v j else 1) by
+      refine prod_congr rfl fun i _ => ?_
+      rw [← prod_filter]; congr 1; ext j; simp]
+    rw [prod_comm]
+    refine Fintype.prod_equiv Fin.revPerm _ _ (fun j => ?_)
+    refine Fintype.prod_equiv Fin.revPerm _ _ (fun i => ?_)
+    simp only [Fin.revPerm_apply, Fin.rev_lt_rev, Fin.rev_rev]
+  have h_flip : ∏ i : Fin N, ∏ j ∈ Ioi i, (v i - v j) =
+      (-1) ^ (∑ c : Fin N, (c : ℕ)) * (vandermonde v).det := by
+    rw [det_vandermonde]
+    have h_count : ∑ c : Fin N, (c : ℕ) = ∑ i : Fin N, #(Ioi i) := by
+      rw [show ∑ c : Fin N, (c : ℕ) = ∑ i : Fin N, (i.rev : ℕ) from
+        (Fintype.sum_equiv Fin.revPerm _ _ (fun x => by simp))]
+      refine sum_congr rfl fun i _ => ?_
+      rw [Fin.card_Ioi, Fin.val_rev]
+      omega
+    rw [h_count, ← prod_pow_eq_pow_sum, ← prod_mul_distrib]
+    refine prod_congr rfl fun i _ => ?_
+    rw [← prod_const, ← prod_mul_distrib]
+    exact prod_congr rfl fun j _ => by ring
+  rw [h_rev, h_flip] at h_perm
+  exact (mul_right_cancel₀ h_det_ne h_perm).symm
+
+/-- **The evaluation without the reversal sign.** `ψ_n(det [h_{ℓ_i - c}]) · H'_q(ν) · (-1)^{∑ ℓ_i} ·
+q^{∑_c c(c-1)/2} = q^E`. -/
+theorem specialize_det_jtMatrix_mul' {k : Type*} [Field k] [Finite k] {N : ℕ} (ν : Fin N → ℕ)
+    (hν : Antitone ν) :
+    HallIdentity.specialize (∑ i, ell ν i - ∑ c : Fin N, (c : ℕ))
+        (HallIdentity.jtMatrix (k := k) (ell ν)).det *
+      hookProdWith (fun m => (Nat.card k : ℂ) ^ m - 1) ν *
+      ((-1) ^ (∑ i, ell ν i) * ∏ c : Fin N, (Nat.card k : ℂ) ^ (c : ℕ).choose 2) =
+      (Nat.card k : ℂ) ^ (∑ i : Fin N, ∑ j ∈ Ioi i, ell ν i.rev) := by
+  rw [← specialize_det_jtMatrix_mul ν hν]
+  have h_sign : ((Equiv.Perm.sign (Fin.revPerm (n := N)) : ℤ) : ℂ) = (-1) ^ (∑ c : Fin N, (c : ℕ)) := by
+    have h := sign_revPerm N
+    have := congrArg (fun x : ℚ => (x : ℂ)) h
+    push_cast at this
+    exact this
+  rw [h_sign]
+  simp only [prod_mul_distrib, prod_pow_eq_pow_sum]
+  have h_one : ((-1 : ℂ) ^ (∑ c : Fin N, (c : ℕ))) * (-1) ^ (∑ c : Fin N, (c : ℕ)) = 1 := by
+    rw [← pow_add, ← two_mul, pow_mul]; simp
+  generalize HallIdentity.specialize (k := k) _ _ = X
+  generalize hookProdWith (fun m => (Nat.card k : ℂ) ^ m - 1) ν = Hq
+  generalize ((-1 : ℂ) ^ (∑ c : Fin N, (c : ℕ))) = u at h_one ⊢
+  linear_combination (-(X * Hq * ((-1) ^ (∑ i, ell ν i) *
+    (Nat.card k : ℂ) ^ (∑ c : Fin N, (c : ℕ).choose 2)))) * h_one
 
 end HookRH

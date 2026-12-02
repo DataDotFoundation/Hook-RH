@@ -152,3 +152,5 @@ import HookRH.Radial
 #print axioms HookRH.HallIdentity.specialize_det_jtMatrix
 #print axioms HookRH.qJacobiTrudi_entry
 #print axioms HookRH.specialize_det_jtMatrix_mul
+#print axioms HookRH.sign_revPerm
+#print axioms HookRH.specialize_det_jtMatrix_mul'
