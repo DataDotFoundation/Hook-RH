@@ -188,8 +188,31 @@ characters of the degree, $\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P}$ for homogen
 $\psi^T_n=(-q)^n\psi_n$, so quantities of product one, centred across the places, are the same in
 both; the second also exchanges the roles of $h_n$ and $e_n$, so that at the finite places Tate's
 normalisation transposes the diagrams. The statements in the formalized normalisation are collected
-in Appendix~\ref{app:formal}. The absolute values are Tate's normalised ones in both: grouping the
-embeddings of a number field $K$ by place gives $|\cdot|_v^{[K_v:\mathbb Q_p]}$.
+in Appendix~\ref{app:formal}.
+
+Neither is the normalisation of the number fields in the formalization of the proof. Mathlib's
+\lean{NumberField} normalises the absolute values of a number field $K$ almost as Tate does: at a
+finite place $|x|_v=N(v)^{-v(x)}$, Tate's normalised absolute value; at an infinite place
+$w(x)=|\varphi(x)|$, the absolute value of an embedding, unsquared also at a complex place, and the
+square that Tate puts into $|z|_{\mathbb C}=|z|^2$ (the modulus of $2\,dx\,dy$) reappears as the
+multiplicity $\mathrm{mult}\,w=2$ in the product formula
+$\prod_w w(x)^{\mathrm{mult}\,w}\prod_v|x|_v=1$ (\lean{NumberField.prod\_abs\_eq\_one}). In the part of
+the proof studied here, \lean{NumberField.InfinitePlace} indexes the archimedean data, the Fock spaces
+and the diagrams $\lambda_\tau$, one per complex place and with no multiplicity. The heights of the
+proof do not use the places of a number field at all. A height bound (\lean{HeightLe}) asks for
+$|\sigma(H)|\le e^\alpha$ for every automorphism $\sigma$ of $\mathbb C$ and
+$|\iota(Hy_\iota)|_\ell\le\ell^{h_\ell}$ for every isomorphism $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$,
+at the cost $\alpha+\sum_\ell h_\ell\log\ell$: a supremum over the conjugates rather than a product over
+the places, with unsquared absolute values, each prime counted once, and no local degrees. The
+product formula enters only over $\mathbb Q$, for the norm of $H$ from $\mathbb Q(H)$, where the degree
+$[\mathbb Q(H):\mathbb Q]$ multiplies every term and cancels (\lean{HeightLe.nonneg\_of\_one}). This is the
+absolute, degree-normalised height: grouping the conjugates of $H$ by place weights a place $v$ of
+$K=\mathbb Q(H)$ by its local degree $[K_v:\mathbb Q_p]$, which turns $|\cdot|_\iota$ into Tate's
+$|\cdot|_v$ (a complex place being counted through its two conjugate embeddings), up to the global
+degree. The place-by-place presentation of Section~\ref{sec:gram} keeps the embeddings and the
+supremum of the proof; Tate's normalisation is used in this note only for the local measures and the
+local factors, for which the Fischer pairing and the specialisation $\psi$ are the algebraic
+substitutes in the formalization.
 
 \subsection*{Status}
 The moment identity itself is a proposal, not proved here. Two algebraic links hold. First, the
