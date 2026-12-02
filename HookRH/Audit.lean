@@ -1,3 +1,4 @@
+import HookRH.Tableaux.QHooks
 import HookRH.Tableaux.JacobiTrudi
 import HookRH.FrameConstant
 import HookRH.RelativeLift
@@ -119,3 +120,6 @@ import HookRH.Radial
 #print axioms HookRH.FrameConstant.hookNumberMinus_eq_pow
 #print axioms HookRH.FrameConstant.hookProd_dvd_hookNumberMinus
 #print axioms HookRH.hookProd_mul_det_jacobiTrudi
+#print axioms HookRH.hookProdWith_mul_prod
+#print axioms HookRH.qHookProd_mul_prod
+#print axioms HookRH.qHookProd_neg_mul_prod

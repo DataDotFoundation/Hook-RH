@@ -141,11 +141,16 @@ theorem row_partition (ν : Fin N → ℕ) (hν : Antitone ν) (i : Fin N) :
   simp only [ell]
   omega
 
-/-- One row: `∏_c hook(i, c) · ∏_{j>i} (ℓ_i − ℓ_j) = ℓ_i!`. -/
-theorem row_identity (ν : Fin N → ℕ) (hν : Antitone ν) (i : Fin N) :
-    (∏ c ∈ range (ν i), hook ν i c) * (∏ j ∈ Ioi i, (ell ν i - ell ν j)) = (ell ν i)! := by
+/-- The hook product weighted by `g`: `∏_□ g(h(□))`. -/
+def hookProdWith {M : Type*} [CommMonoid M] (g : ℕ → M) (ν : Fin N → ℕ) : M :=
+  ∏ i, ∏ c ∈ range (ν i), g (hook ν i c)
+
+/-- **One row, weighted.** `∏_c g(hook(i, c)) · ∏_{j>i} g(ℓ_i − ℓ_j) = ∏_{1 ≤ k ≤ ℓ_i} g(k)`. -/
+theorem row_identity_with {M : Type*} [CommMonoid M] (g : ℕ → M) (ν : Fin N → ℕ) (hν : Antitone ν)
+    (i : Fin N) :
+    (∏ c ∈ range (ν i), g (hook ν i c)) * (∏ j ∈ Ioi i, g (ell ν i - ell ν j)) =
+      ∏ k ∈ Ico 1 (ell ν i + 1), g k := by
   obtain ⟨hd, hu⟩ := row_partition ν hν i
-  have hiN := i.isLt
   have hook_inj : Set.InjOn (hook ν i) (range (ν i) : Set ℕ) := by
     intro c hc c' hc' h
     simp only [coe_range, Set.mem_Iio] at hc hc'
@@ -168,11 +173,18 @@ theorem row_identity (ν : Fin N → ℕ) (hν : Antitone ν) (i : Fin N) :
     rcases lt_or_gt_of_ne hne with hlt | hlt
     · have := hν hlt.le; have : (j : ℕ) < j' := hlt; have := j'.isLt; omega
     · have := hν hlt.le; have : (j' : ℕ) < j := hlt; have := j.isLt; omega
-  have e1 : ∏ c ∈ range (ν i), hook ν i c = ∏ x ∈ (range (ν i)).image (hook ν i), x :=
-    (prod_image (f := fun x => x) hook_inj).symm
-  have e2 : ∏ j ∈ Ioi i, (ell ν i - ell ν j) = ∏ x ∈ (Ioi i).image (fun j => ell ν i - ell ν j), x :=
-    (prod_image (f := fun x => x) gap_inj).symm
-  rw [e1, e2, ← prod_union hd, hu, prod_Ico_id_eq_factorial]
+  have e1 : ∏ c ∈ range (ν i), g (hook ν i c) = ∏ x ∈ (range (ν i)).image (hook ν i), g x :=
+    (prod_image hook_inj).symm
+  have e2 : ∏ j ∈ Ioi i, g (ell ν i - ell ν j) =
+      ∏ x ∈ (Ioi i).image (fun j => ell ν i - ell ν j), g x :=
+    (prod_image gap_inj).symm
+  rw [e1, e2, ← prod_union hd, hu]
+
+/-- One row: `∏_c hook(i, c) · ∏_{j>i} (ℓ_i − ℓ_j) = ℓ_i!`. -/
+theorem row_identity (ν : Fin N → ℕ) (hν : Antitone ν) (i : Fin N) :
+    (∏ c ∈ range (ν i), hook ν i c) * (∏ j ∈ Ioi i, (ell ν i - ell ν j)) = (ell ν i)! := by
+  rw [← prod_Ico_id_eq_factorial]
+  exact row_identity_with id ν hν i
 
 /-- **Frobenius's hook identity.** -/
 theorem frobenius (ν : Fin N → ℕ) (hν : Antitone ν) :
