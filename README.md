@@ -8,7 +8,10 @@ In studies of the moment conjectures for the Riemann zeta function, the conjectu
 with the Hardy phase, a normalisation at the infinite places respectful of a global norm equal to 1, and
 lower order terms come out of Giambelli identities, which interleave factors at the infinite and the
 finite places. Aided by Lean, the paper rewrites a condensed version of the most mysterious parts of the
-GRH proof respecting those symmetries, with a more precise accounting of the bounds involved.
+GRH proof respecting those symmetries, with a more precise accounting of some of the bounds involved.
+The results are partial and preliminary. The aim is also to start a conversation with the mathematical
+community on tools that support the exploration of proof structures, now that formal proofs, many of them
+AI-assisted, are becoming abundant.
 
 **Structure.** The Lean files follow the paper:
 

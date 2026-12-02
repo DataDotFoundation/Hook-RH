@@ -50,12 +50,16 @@ interfaces for interleaving factors at infinite and finite places. The Giambelli
 type of recursion on partitions, by Durfee rank and by arms and legs rather than by rows and columns, which
 keeps the symmetry with respect to the diagonal.
 
-Aided by Lean, we propose to rewrite a condensed version of the proof of the generalized Riemann
-hypothesis for Dirichlet $L$-functions formalized in \texttt{leanprover-community/riemann-hypothesis},
-or rather of its most mysterious parts, respecting those symmetries, both in the normalisation across
-places and in the type of recursion, and with a more precise accounting of the bounds involved.
+Aided by Lean, we explore how some of the most mysterious parts of the proof of the generalized Riemann
+hypothesis for Dirichlet $L$-functions formalized in \texttt{leanprover-community/riemann-hypothesis}
+can be rewritten in a condensed form respecting those symmetries, both in the normalisation across
+places and in the type of recursion, and with a more precise accounting of some of the bounds involved.
+The results are partial and preliminary.
 
-We hope this will shed more light on the structure of the proof. A (currently partial) formalization
+We hope this will shed some light on the structure of the proof. Our main goal is also to initiate a
+conversation with the mathematical community on tools that support the mathematical exploration of
+proof structures, at a time when formal proofs, many of them produced with AI assistance, are becoming
+abundant. A (currently partial) formalization
 of the results is available at \url{https://github.com/DataDotFoundation/Hook-RH/}.
 \end{abstract}
 
@@ -66,8 +70,19 @@ of the results is available at \url{https://github.com/DataDotFoundation/Hook-RH
 The Lean formalization of the generalized Riemann hypothesis for Dirichlet $L$-functions, in the
 condensed version pinned below, is long, and several of its steps are hard to see through: the
 normalisations of the auxiliary forms, the local factors that enter the Gram determinant of its lower
-bound, and the constants that it only bounds. We propose to read these parts through two layers of
-normalisation, and to rewrite them accordingly.
+bound, and the constants that it only bounds. We propose to read some of these parts through two layers
+of normalisation, and we rewrite a few of them accordingly. We do not attempt a full rewrite of the proof,
+nor do we claim to improve it: its conclusion does not change.
+
+Our aim is as much methodological as mathematical. Formal proofs of major results, many of them produced
+with the help of AI systems, are becoming abundant, and they are large: the condensed proof studied here
+has some 800 files and half a million lines of Lean. Checking such a proof is now routine; understanding
+it is not. We would like to initiate a conversation with the mathematical community on the tools that
+could support the exploration of the structure of such proofs: stable references to their declarations,
+private rebuilds in which one hypothesis is changed at a time, decision procedures for their size
+conditions, and ways to see which symmetries a proof respects and which it breaks. The experiments of
+this note are small examples of what such tools allow, and Section~\ref{sec:recursion} ends with a list of
+requests.
 
 The first layer is mathematical: how the places are normalised, and in particular how the archimedean
 places are put on the same footing as the finite ones. The second is computational: how the arguments
@@ -78,12 +93,12 @@ Section~\ref{sec:rmt}: the Hardy phase, which is one half of Tate's self-dual no
 conjectures simpler; and the Giambelli identities, which recurse on the Durfee rank, remove the hard
 wall of the random-matrix model and organise the lower order terms, so that factors at the infinite and
 at the finite places can be interleaved. Section~\ref{sec:rewrite} rewrites, in the light of these
-insights and with Lean, the parts of the condensed proof where they apply: the skeleton of the lower
+insights and with Lean, some of the parts of the condensed proof where they apply: the skeleton of the lower
 bound place by place, with an exact formula for the ratio of chain determinants; the local factors at
 the infinite places (hook numbers) and at the finite places (Schur classes in the Hall algebra), both
 with Giambelli expressions; the places where the proof removes the lower order terms; and a more precise
-accounting of its bounds, in which the exponent $999$ of its size conditions can be replaced by $54$ and
-the hierarchy $x^{1000}\le x_1$ by $x^{290}\le x_1$. Section~\ref{sec:further} describes further work, in particular a third
+accounting of some of its bounds, in which, in preliminary experiments, the exponent $999$ of its size
+conditions can be replaced by $54$ and the hierarchy $x^{1000}\le x_1$ by $x^{290}\le x_1$. Section~\ref{sec:further} describes further work, in particular a third
 type of recursion, by ribbons of a fixed length, which appears on both sides of the proof.
 
 A statement followed by an anchor \hrh{$\langle$name$\rangle$} is formalized as that declaration, with
@@ -235,8 +250,8 @@ places.
 It does not improve the arithmetic estimates: product one is free for algebraic numbers, rescalings
 that do not depend on the twist cancel in the ratios the proof uses, and every quantity bounded is a
 Gram determinant or a squared absolute value, blind to unit-modulus phases (see \emph{Tate and Hardy}
-above). What the normalisation does is to make the
-structure of the proof visible: which quantities are local, which are global, and which local factors
+above). What the normalisation can do is to make part of the
+structure of the proof more visible: which quantities are local, which are global, and which local factors
 are the same at every place.
 
 \subsection{The computational layer: recursion}\label{sec:recursion}
@@ -423,8 +438,10 @@ the search we did by hand for the exponents of \crh{New\.Data\.le\_of\_hasLogBou
 that each size condition needs, could be automated across a whole proof, so that the hierarchy of scales of a
 formalized argument is computed rather than chosen. And search tools, increasingly used by language models,
 could index statements up to these symmetries, so that a lemma stated by columns is found by a query stated
-by rows. Such tools would make the missing symmetries of a proof visible, and would reduce the bias towards
-the conventions that happen to be in the libraries.
+by rows. Such tools could help make the missing symmetries of a proof visible, and reduce the bias towards
+the conventions that happen to be in the libraries. These are requests, not specifications: we raise them
+to start a discussion, and expect that mathematicians, library maintainers and tool builders will see
+better ways to meet the same needs.
 
 \section{Insights from the random matrix conjectures}\label{sec:rmt}
 
@@ -501,8 +518,11 @@ and free of the hard wall. Section~\ref{sec:rewrite} applies both to the condens
 
 \section{A formalized rewrite of parts of the condensed proof}\label{sec:rewrite}
 
-We now rewrite the parts of the condensed proof where the two insights apply, in Tate's normalisation and
-with Giambelli expressions where they exist, and with Lean.
+We now rewrite some of the parts of the condensed proof where the two insights apply, in Tate's
+normalisation and with Giambelli expressions where they exist, and with Lean. The selection is partial:
+it follows the hook numbers and the local factors of the lower bound, and leaves most of the proof
+untouched. Several of the statements below are formalized; others are checked in exact arithmetic or
+remain open, as indicated.
 
 \subsection{The skeleton of the lower bound, place by place}\label{sec:gram}
 The lower bound of the GRH proof is a bound for one determinant: the Gram determinant of the lifts
@@ -1039,6 +1059,11 @@ on their product. Whether this happens, and whether a recursion over $g$-quotien
 can evaluate and that its libraries support, is open. Related directions are a Giambelli form of the
 Bump--Diaconis--Tracy--Widom limit (Section~\ref{sec:rmt}), an audit of the four other inequalities of
 the hierarchy of scales, and the factorisation of the Rallis determinants into local factors.
+
+More generally, we see this note as a starting point. The questions it raises, which estimates of a long
+formal proof are tight, which symmetries it breaks and at what cost, which earlier arguments it reuses and
+under which hypotheses, are questions that the abundance of formal proofs makes both pressing and, with
+suitable tools, newly tractable. We would welcome comments, corrections and alternative approaches.
 
 \appendix
 \section{Normalisations in the formalization}\label{app:places}
