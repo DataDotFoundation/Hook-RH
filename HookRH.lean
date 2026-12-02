@@ -40,3 +40,4 @@ import HookRH.Tableaux.Durfee
 import HookRH.Tableaux.Giambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.HookBounds
+import HookRH.Tableaux.QGiambelli

@@ -1,3 +1,4 @@
+import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
 import HookRH.Tableaux.Cauchy
@@ -142,3 +143,6 @@ import HookRH.Radial
 #print axioms HookRH.qHookProd_mul_det_qJacobiTrudi
 #print axioms HookRH.hookProd_rowLen_le
 #print axioms HookRH.FrameConstant.hookNumberMinus_le_exp_of_exact
+#print axioms HookRH.hookProdWith_eq_durfee
+#print axioms HookRH.det_cauchyMul_mul
+#print axioms HookRH.qHookProd_mul_det_qGiambelli

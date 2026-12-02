@@ -153,33 +153,36 @@ theorem hook_legDiagram (hν : Antitone ν) (hD : IsDurfee ν) (c : Fin d) (r : 
   simp only [hook, tr_legDiagram hν hD, legDiagram, Fin.val_natAdd]
   omega
 
-/-- **The Durfee decomposition.** `H(ν)` is the product of the hooks of the square, the hook
-product of the arm diagram and the hook product of the leg diagram. -/
-theorem hookProd_eq_durfee (hν : Antitone ν) (hD : IsDurfee ν) :
-    hookProd ν = (∏ i : Fin d, ∏ c : Fin d, hook ν (Fin.castAdd e i) c) *
-      hookProd (armDiagram ν) * hookProd (legDiagram ν) := by
-  unfold hookProd
+/-- **The Durfee decomposition, weighted.** For any function `g` of the hook lengths,
+`∏_□ g(h(□))` is the product over the square, times the same product for the arm diagram and for
+the leg diagram. -/
+theorem hookProdWith_eq_durfee {M : Type*} [CommMonoid M] (g : ℕ → M) (hν : Antitone ν)
+    (hD : IsDurfee ν) :
+    hookProdWith g ν = (∏ i : Fin d, ∏ c : Fin d, g (hook ν (Fin.castAdd e i) c)) *
+      hookProdWith g (armDiagram ν) * hookProdWith g (legDiagram ν) := by
+  unfold hookProdWith
   rw [Fin.prod_univ_add]
   -- The rows of the square: the square part and the arm part.
-  have h_top : ∏ i : Fin d, ∏ c ∈ range (ν (Fin.castAdd e i)), hook ν (Fin.castAdd e i) c =
-      (∏ i : Fin d, ∏ c : Fin d, hook ν (Fin.castAdd e i) c) *
-        ∏ i : Fin d, ∏ c ∈ range (armDiagram ν i), hook (armDiagram ν) i c := by
+  have h_top : ∏ i : Fin d, ∏ c ∈ range (ν (Fin.castAdd e i)), g (hook ν (Fin.castAdd e i) c) =
+      (∏ i : Fin d, ∏ c : Fin d, g (hook ν (Fin.castAdd e i) c)) *
+        ∏ i : Fin d, ∏ c ∈ range (armDiagram ν i), g (hook (armDiagram ν) i c) := by
     rw [← prod_mul_distrib]
     refine prod_congr rfl fun i _ => ?_
     have h_len : ν (Fin.castAdd e i) = d + armDiagram ν i := by
       have := le_of_isDurfee hν hD i
       simp only [armDiagram]; omega
-    rw [h_len, prod_range_add, Fin.prod_univ_eq_prod_range (fun c => hook ν (Fin.castAdd e i) c) d]
+    rw [h_len, prod_range_add,
+      Fin.prod_univ_eq_prod_range (fun c => g (hook ν (Fin.castAdd e i) c)) d]
     congr 1
-    exact prod_congr rfl fun c _ => (hook_armDiagram hν hD i c).symm
+    exact prod_congr rfl fun c _ => by rw [hook_armDiagram hν hD i c]
   -- The rows below the square, read by columns, are the leg diagram.
-  have h_bottom : ∏ r : Fin e, ∏ c ∈ range (ν (Fin.natAdd d r)), hook ν (Fin.natAdd d r) c =
-      ∏ c : Fin d, ∏ r ∈ range (legDiagram ν c), hook (legDiagram ν) c r := by
-    have h_rows (r : Fin e) : ∏ c ∈ range (ν (Fin.natAdd d r)), hook ν (Fin.natAdd d r) c =
-        ∏ c : Fin d, if (c : ℕ) < ν (Fin.natAdd d r) then hook ν (Fin.natAdd d r) c else 1 :=
+  have h_bottom : ∏ r : Fin e, ∏ c ∈ range (ν (Fin.natAdd d r)), g (hook ν (Fin.natAdd d r) c) =
+      ∏ c : Fin d, ∏ r ∈ range (legDiagram ν c), g (hook (legDiagram ν) c r) := by
+    have h_rows (r : Fin e) : ∏ c ∈ range (ν (Fin.natAdd d r)), g (hook ν (Fin.natAdd d r) c) =
+        ∏ c : Fin d, if (c : ℕ) < ν (Fin.natAdd d r) then g (hook ν (Fin.natAdd d r) c) else 1 :=
       prod_range_eq_prod_fin_ite _ (le_d_of_isDurfee hν hD r)
-    have h_cols (c : Fin d) : ∏ r ∈ range (legDiagram ν c), hook (legDiagram ν) c r =
-        ∏ r : Fin e, if (r : ℕ) < legDiagram ν c then hook (legDiagram ν) c r else 1 := by
+    have h_cols (c : Fin d) : ∏ r ∈ range (legDiagram ν c), g (hook (legDiagram ν) c r) =
+        ∏ r : Fin e, if (r : ℕ) < legDiagram ν c then g (hook (legDiagram ν) c r) else 1 := by
       refine prod_range_eq_prod_fin_ite _ ?_
       have := tr_le ν c
       simp only [legDiagram]; omega
@@ -195,5 +198,12 @@ theorem hookProd_eq_durfee (hν : Antitone ν) (hD : IsDurfee ν) :
     · have hrl : ¬ (r : ℕ) < legDiagram ν c := by simp only [legDiagram]; omega
       rw [if_neg hcr, if_neg hrl]
   rw [h_top, h_bottom, mul_assoc]
+
+/-- **The Durfee decomposition.** `H(ν)` is the product of the hooks of the square, the hook
+product of the arm diagram and the hook product of the leg diagram. -/
+theorem hookProd_eq_durfee (hν : Antitone ν) (hD : IsDurfee ν) :
+    hookProd ν = (∏ i : Fin d, ∏ c : Fin d, hook ν (Fin.castAdd e i) c) *
+      hookProd (armDiagram ν) * hookProd (legDiagram ν) :=
+  hookProdWith_eq_durfee id hν hD
 
 end HookRH
