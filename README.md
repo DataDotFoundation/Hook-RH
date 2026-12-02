@@ -141,6 +141,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
+| `paper/complements.tex` | complements to the paper: material less directly relevant to its argument (the relative Fock space, readings of the hook number, a conjectural local moment formula, the $q$-Jacobi–Trudi identity, the statements in the normalisation of the formalization) |
 
 The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti).
 

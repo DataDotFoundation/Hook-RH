@@ -81,13 +81,13 @@ with Giambelli expressions; the places where the proof removes the lower order t
 accounting of its bounds, in which the exponent $999$ of its size conditions can be replaced by $54$.
 
 Every statement marked ``Lean'' is formalized, with the standard axioms only; ``exact arithmetic'' means
-checked by computer on small cases. Everything that is not needed for this line of argument is in the
-appendices: the conventions of the formalization (Appendix~\ref{app:places}), a conjectural relative Fock
-space (Appendix~\ref{app:relative}), the proof and the readings of the Fock hook identity
-(Appendix~\ref{app:fock}), complements at the finite places including a conjectural local moment
-formula (Appendix~\ref{app:finite}), the statements in the normalisation of the formalization
-(Appendix~\ref{app:formal}), further pieces of the skeleton (Appendix~\ref{app:skeleton}), and the status
-of each quantity, with what remains asymmetric (Appendix~\ref{app:status}).
+checked by computer on small cases. The appendices contain the conventions of the formalization
+(Appendix~\ref{app:places}), the proofs of the Fock hook identity and of the Giambelli identity in the
+Hall algebra (Appendices~\ref{app:fock} and~\ref{app:finite}), further pieces of the skeleton
+(Appendix~\ref{app:skeleton}), and the status of each quantity (Appendix~\ref{app:status}). Material that
+is less directly relevant to the argument, a conjectural relative Fock space, a conjectural local moment
+formula at every place, further readings of the hook number, and the statements in the normalisation of
+the formalization, is in the companion note of complements (\texttt{paper/complements.tex}).
 
 \subsection*{Referring to declarations}
 We write \crh{$\langle$name$\rangle$} for the declaration $\langle$name$\rangle$, fully qualified, in the
@@ -163,7 +163,7 @@ $\psi_n(f)=f(1_n)/(q;q)_n$ in base $q$. The two differ by characters of the degr
 $\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P}$ for homogeneous $P$ and $\psi^T_n=(-q)^n\psi_n$, so quantities
 of product one, centred across the places, are the same in both; the second also exchanges the roles of
 $h_n$ and $e_n$, so that at the finite places Tate's normalisation transposes the diagrams. The
-statements in the formalized normalisation are collected in Appendix~\ref{app:formal}; the archimedean
+statements in the formalized normalisation are collected in the companion note of complements (\texttt{paper/complements.tex}); the archimedean
 constants of Tate's normalisation (the mass, the moments $\zeta_{\mathbb C}(a+1)$, the local zeta
 integral $(2\pi)^{1-s}\Gamma(s)$ and the monomial moments $\alpha!/(2\pi)^{|\alpha|}$) are formalized with
 Mathlib's Lebesgue measure on $\mathbb C$ (Lean).
@@ -235,8 +235,7 @@ Gram determinant or a squared absolute value, blind to unit-modulus phases (see 
 above). What the normalisation does is to make the
 structure of the proof visible: which quantities are local, which are global, and which local factors
 are the same at every place. A conjectural relative Fock space built on it, in which every quantity is
-a product of local zeta values along arithmetic progressions, is described in
-Appendix~\ref{app:relative}.
+a product of local zeta values along arithmetic progressions, is described in the companion note of complements (\texttt{paper/complements.tex}).
 
 \subsection{The computational layer: recursion}\label{sec:recursion}
 
@@ -551,8 +550,8 @@ $H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\hrh{HookRH\.hookProd\_eq\
 the latter two, and the Cauchy determinant. This is the archimedean side of the Giambelli interface;
 its finite-place side is in Section~\ref{sec:finite}.
 
-The proof, by induction on the columns with a Cayley--Capelli count, and several equivalent readings
-of $\mathrm{hk}$ are in Appendix~\ref{app:fock}.
+The proof, by induction on the rows and the full columns with a Cayley--Capelli count, is in
+Appendix~\ref{app:fock}; other readings of $\mathrm{hk}$ are in the companion note of complements (\texttt{paper/complements.tex}).
 
 \subsection{Local factors at the finite places: the Hall algebra}\label{sec:finite}
 \subsubsection*{The finite-place counterpart of the hook number}
@@ -582,8 +581,7 @@ determinantal expressions. It sends the trivial character $h_n$ of $GL_n(\mathbb
 $q^{-n(n-1)/2}/(q^{-1};q^{-1})_n$, which is the value of $e_n$, not of $h_n$, at $(1,q^{-1},q^{-2},\dots)$:
 Tate's normalisation transposes the diagrams. At the level of numbers the identities hold for any base
 $x$ that is not a root of unity, in particular for $x=q^{-1}$. With $H_x(\nu)=\prod_\square(1-x^{h(\square)})$
-and $(x;x)_n=\prod_{m\le n}(1-x^m)$, the Giambelli form is (the Jacobi--Trudi form is in
-Appendix~\ref{app:finite})
+and $(x;x)_n=\prod_{m\le n}(1-x^m)$, the Giambelli form is
 \[
 H_x(\nu)\cdot\det\Bigl[\frac{1}{(x;x)_{s_i}\,(x;x)_{t_j}\,(1-x^{1+s_i+t_j})}\Bigr]_{i,j<d}
 =x^{\sum_{i<j}(s_j+t_j+1)},
@@ -643,7 +641,8 @@ functions (Green's characteristic map) is not formalized; only the specialisatio
 \subsubsection*{The same shape at every place}
 In Tate's normalisation the archimedean Fock moment has a conjectural counterpart at every finite place,
 whose radial and angular parts are the Godement--Jacquet and Gindikin--Karpelevich local factors
-(Conjecture~\ref{conj:local}, Appendix~\ref{app:finite}); the specialisations above are its depth-zero
+(a conjecture checked in exact arithmetic for $N=2$ and by Monte Carlo for $N=3$, stated in
+the companion note of complements (\texttt{paper/complements.tex})); the specialisations above are its depth-zero
 shadow, matching the infinite places in shape (Giambelli, Cauchy kernel).
 
 \subsection{Lower order terms}\label{sec:lower}
@@ -786,9 +785,21 @@ of which of its estimates are tight.
 The determinants $\det R_j$ of the series of Rallis' formula, which should factor through the Hecke
 eigenvalues on the target forms into local factors, starting from the multiplicativity of the Rallis
 series over the places (\crh{New\.SiegelWeil\.rallisSeries\_union}); the comparison determinant, which the proof bounds by
-counts of classes and denominators; the lower order terms, for data that do not remove them; a proof of
-Conjecture~\ref{conj:local}; the other uses of the hierarchy of scales; and, in the formalization,
-explicit Haar measures, without which the constants of the constant term are not numbers. What remains asymmetric between the places is listed in Appendix~\ref{app:status}.
+counts of classes and denominators; the lower order terms, for data that do not remove them; the conjectural local moment formula;
+the other uses of the hierarchy of scales; and, in the formalization,
+explicit Haar measures, without which the constants of the constant term are not numbers.
+
+\subsubsection*{What remains asymmetric}
+The frame is now the same at every place: one Gram determinant, a local bound at each place at its local
+twist, and one product formula. The local combinatorics is parallel too: at the infinite places the hook
+numbers, moments of Tate's Gaussian, at the chosen finite places the Schur classes, each with a
+Jacobi--Trudi and a Giambelli expression, and in Tate's normalisation the local factors are values of
+local zeta integrals at both kinds of places. The local computations of the proof are not yet parallel.
+At the archimedean places the bounds are exact formulas (Rallis' inner product formula, hook products);
+at the finite places they are inequalities (integrality, divisibility of derivatives, the prime sums).
+The label characters of the proof are tied to the hooks only through their specialisations; that $s_\nu$
+is the unipotent character attached to $\nu$ and that $\Xi_c$ is a product of power sums (Green's
+theorem), and the full change of basis between power sums and Schur classes, are not formalized.
 
 \appendix
 \section{Normalisations in the formalization}\label{app:places}
@@ -821,103 +832,7 @@ degree. The place-by-place presentation of Section~\ref{sec:gram} keeps the embe
 of the proof; Tate's normalisation is used for the local measures and the local factors, for which the
 Fischer pairing and the specialisation $\psi$ are the algebraic substitutes in the formalization.
 
-\section{The relative Fock space}\label{app:relative}
-On the stage-$q$ staircase of the proof, $q=m-j$, the local highest-weight polynomial is
-\[
-P_q(Z)=\Delta_q(Z)^{B}\prod_{1\le h<q}\Delta_h(Z)^{g-1},\qquad g=\mathrm{gap},\quad
-B=\mathrm{halfGap}-t/2-1,
-\]
-whose beta-numbers form the progression $B+g u$, $u<q$. At each complex place take a matrix $Z_v$ with
-independent entries of Tate's Gaussian law $\mu_T$, and weight the product measure by
-$\prod_v|P_q(Z_v)|^2$. The radial coordinates are the squared diagonal entries $r_{u,v}$ of the $QR$
-factor of $Z_v$; their logarithms are centred across places, not across $u$. The proposal is that, for
-the weighted measure and with $a_u=B+1+g u$,
-\[
-\frac{\displaystyle\int\prod_v|P_q(Z_v)|^2\;\exp\Bigl(\sum_{u,v}\tilde\eta_{u,v}\log r_{u,v}\Bigr)d\mu}
-{\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
-=\prod_{u<q}\prod_v\frac{\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})}{\zeta_{\mathbb C}(a_u)} .
-\]
-The right-hand side does not see the normalisation of the Gaussian: the factors $(2\pi)^{-\tilde\eta}$
-cancel since the exponents are centred, so it is also $\prod\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. In
-the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage $q+1$
-multiplies stage $q$ by the factor at $u=q$.
-
-The proposal is not proved. Two algebraic links hold. The Fock space of all places is the product of
-identical one-place Fock spaces,
-$\langle\prod_\tau p_\tau,\prod_\tau q_\tau\rangle=\prod_\tau\langle p_\tau,q_\tau\rangle$; and per place
-$\mathrm{hk}=\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$, a radial part over an angular part, so that
-for place-dependent integer shifts of the staircase, centred across the places, the ratio of radial
-parts is exactly the product of Gamma ratios above. At integer points the relative moments are ratios
-of hook numbers of place-dependent diagrams, corrected by their angular parts, and the denominator is
-the hook number itself: $(2\pi)^{|\mu^-_j|}\int\prod_v|P_q(Z_v)|^2d\mu_T=\mathrm{hk}(\mu^-_j)$, which
-Theorem~\ref{thm:main} evaluates.
-
-Every quantity is then a product of local zeta values along arithmetic progressions of step $g$, and
-those are Barnes functions: normalising $\Gamma_2(\cdot\mid1,g)$ by $\Gamma_2(z+g)=\Gamma_2(z)/\Gamma(z)$,
-$\prod_{u<q}\Gamma(z+gu)=\Gamma_2(z\mid1,g)/\Gamma_2(z+qg\mid1,g)$; since $g$ is an integer, Gauss
-multiplication rewrites this as Barnes $G$ values on a grid of spacing $1/g$; and over the chain of
-lifts the stages nest, so the product over $j$ is a triple gamma $\Gamma_3(\cdot\mid 1,g,g)$. One local
-zeta value per box, a $G$ per diagram, a $\Gamma_3$ per chain. Tate's normalisation does not simplify
-these functions: $\prod_{u<q}\zeta_{\mathbb C}(z+gu)=(2\pi)^{q(1-z)-gq(q-1)/2}\prod_{u<q}\Gamma(z+gu)$, and
-the powers of $2\pi$ cancel in the relative moments. What it gives is a finite-place counterpart of the
-same shape: $\prod_{u<q}\zeta_p(z+gu)=1/(p^{-z};p^{-g})_q$, a $q$-Pochhammer symbol in base $p^{-g}$, so
-that $\Gamma_2$ and $\Gamma_3$ correspond to finite and nested $q$-Pochhammer products; and Gauss's formula
-$\prod_{k<g}\zeta_{\mathbb C}(z+k/g)=(2\pi)^{g-1}g^{1/2-gz}\zeta_{\mathbb C}(gz)$ corresponds to
-$\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$ over the unramified characters of order dividing $g$.
-
-The normalisation does not make the estimates sharper:
-\begin{itemize}
-\item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
-over all places is already $1$. The proof's height budget (\tc{TauCeti\.PrimePadicIso\.HeightLe}) is a sum of place-by-place
-excesses, and it already optimises over a free scalar normalisation. Rescalings that do not depend on
-the twist cancel in the ratios the proof uses.
-\item \emph{Unit-modulus phases are invisible.} Every quantity bounded is a Gram determinant or a
-squared absolute value, so a phase on rows or columns of the frame matrices changes no term; a
-transcendental phase, such as Hardy's $e^{i\theta(t)}$ itself, would moreover destroy the $\ell$-adic
-height bounds. What carries over from the Hardy phase is the constraint of norm one, not the phase.
-\item \emph{The fluctuations are negligible at the actual parameters.} With $a_u\approx g(u+\tfrac12)$ the
-variance of the relative radial coordinates is of order $(\log q)/g$, astronomically small. The content
-is in the main term, which is linear in $g$ and Barnes-exact.
-\end{itemize}
-
-\section{The Fock hook identity: readings and proof}\label{app:fock}
-Theorem~\ref{thm:main} gives at once:
-\begin{corollary}
-$f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
-\end{corollary}
-
-\subsection*{One number, several readings}
-The same integer $\mathrm{hk}(\lambda)=\|v_\lambda\|^2$ has the following equivalent descriptions.
-
-\medskip
-\noindent\begin{tabular}{@{}P{0.25\textwidth}P{0.7\textwidth}@{}}
-\hline
-Reading & $\mathrm{hk}(\lambda)$ equals\\\hline
-Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$\\
-Tate's Gaussian & $\displaystyle(2\pi)^{|\lambda|}\int|v_\lambda(Z)|^2d\mu_T$, $Z$ a matrix of i.i.d.\ entries of law $\mu_T$\\
-Hook product & $\prod_{\square\in\lambda}h(\square)$\\
-Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$\\
-Giambelli & $1/\det\bigl[1/(s_i!\,t_j!\,(1+s_i+t_j))\bigr]_{i,j<d}$\\
-Tableaux & $|\lambda|!/f^\lambda$\\
-Representations & $\|s_\lambda(X)\|^2/\dim V_\lambda$: $v_\lambda$ is the highest-weight matrix coefficient of $V_\lambda$\\
-Cayley--Capelli & $\prod$ over columns of the eigenvalues $\prod_i(\mu_i+n-i)$ of $\det(\partial)\det X$ on highest-weight vectors\\
-\hline
-\end{tabular}
-
-\medskip
-\noindent On polynomials with real coefficients, homogeneous of degree $D$,
-$\F{p}{q}=(2\pi)^D\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,d\mu_T(z)$, since the monomials are orthogonal for
-both and $\int|z|^{2a}d\mu_T=a!/(2\pi)^a$ \cite{Ba,Fi,Ta}. So Theorem~\ref{thm:main} is a moment identity
-for matrices with independent entries of Tate's law,
-\[
-\int\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}d\mu_T=\prod_{\square\in\lambda}\frac{h(\square)}{2\pi},
-\]
-whose case $\lambda=(1^n)$ is $\int|\det Z|^2d\mu_T=n!/(2\pi)^n$. In the proof the three readings play
-different roles: the adjunctions $x_v^*=\partial_v$ and $\det X^*=\det(\partial)$ are the Fischer reading,
-the uniqueness step is the representation-theoretic reading, and the constant is computed in the
-combinatorial reading.
-
-\subsection*{The proof}
+\section{The proof of the Fock hook identity}\label{app:fock}
 (i) \emph{Places.} The blocks use disjoint variables, so
 \[
 \F{\textstyle\prod_\tau p_\tau}{\textstyle\prod_\tau p_\tau}=\prod_\tau\F{p_\tau}{p_\tau}.
@@ -962,29 +877,7 @@ For $v_\mu\det X$, row $r$ meets $\mu_r+1$ minors and $n-1-r$ rows lie below it,
 $Q(I)=\prod_r(\mu_r+n-r)$.
 \end{proof}
 
-\begin{remark}
-The constant $\prod_r(\mu_r+n-r)$ is a Cayley--Capelli eigenvalue, cf.\ \cite{CSS,FK}; the count above
-avoids the Capelli identity. The step requires the new column to be the tallest one: adding a column of
-height $h<\ell(\mu)$ does not give a multiple of $v_\mu$ (exact arithmetic).
-\end{remark}
-
-
-\subsection*{Arithmetic}
-Only the primes up to the largest hook length divide $\mathrm{hk}$, hence only those primes occur in the
-denominators of the dual bases of \crh{src\slash{}Lib\slash{}GLn\slash{}Dual.lean}.
-
-\section{Complements at the finite places}\label{app:finite}
-
-\subsection*{Jacobi--Trudi}
-With $H_x(\nu)=\prod_\square(1-x^{h(\square)})$ and $\ell'_i=\ell_{N-1-i}$ the reversed beta-numbers,
-\[
-H_x(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(x^{\ell'_i}-x^j)}{\prod_{m\le\ell'_i}(x^m-1)}\Bigr]_{i,k<N}=(-1)^{|\nu|}x^{E},\qquad
-E=\sum_{i<j}\ell'_i,
-\]
-the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, by the same proof from the
-$q$-analogue of Frobenius's identity (Lean).
-
-\subsection*{The Giambelli identity in the Hall algebra}
+\section{The Giambelli identity in the Hall algebra}\label{app:finite}
 The identity $s_\nu=\det[s_{(s_i\mid t_j)}]_{i,j<d}$ of Section~\ref{sec:finite} is proved as follows. Over any commutative ring and for any sequence $h$ with $h_0=1$, multiplying the Jacobi--Trudi matrix by
 the unitriangular Toeplitz matrix of the dual sequence $\varepsilon$ turns the rows below the Durfee
 square into unit vectors, at columns that together with the leg coordinates $t_j$ partition the
@@ -994,91 +887,6 @@ G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m},
 \]
 and for a hook it is a single entry, so $G(s_i+1,t_j)=(-1)^{t_j}s_{(s_i\mid t_j)}$. This gives the identity
 up to a global sign, which is $+1$ because both sides have the same nonzero specialisation.
-
-\subsection*{The Fock moment at every place}
-In Tate's normalisation the archimedean Fock moment has a counterpart at a finite place of the same
-form. For a place $v$, let $\mu_v$ be the standard self-dual vector on $M_N(F_v)$: Tate's Gaussian on
-each entry at a complex place, the indicator of $M_N(\mathcal O_v)$ with $\mathrm{vol}\,M_N(\mathcal O_v)=1$
-at a finite place. Let $\zeta_v$ be Tate's local factor, $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ and
-$\zeta_v(s)=(1-q_v^{-s})^{-1}$, and $\beta_i=\lambda_i+N-1-i$ the beta-numbers of $\lambda$.
-
-\begin{conjecture}\label{conj:local}
-For every place $v$,
-\[
-\int_{M_N(F_v)}\prod_h|\Delta_h(X)|_v^{\kappa(h)}\,d\mu_v
-=\prod_{i}\frac{\zeta_v(\beta_i+1)}{\zeta_v(1)}\prod_{i<j}\frac{\zeta_v(\beta_i-\beta_j)}{\zeta_v(\beta_i-\beta_j+1)} .
-\]
-\end{conjecture}
-
-At a complex place, where $|\cdot|_{\mathbb C}=|\cdot|^2$, $\zeta_{\mathbb C}(1)=1$ and
-$\zeta_{\mathbb C}(m)/\zeta_{\mathbb C}(m+1)=2\pi/m$, this is Theorem~\ref{thm:main} in Tate's normalisation.
-For the powers of $\det$, $\lambda=(k^N)$, the right side telescopes to $\prod_{m\le N}\zeta_v(k+m)/\zeta_v(m)$,
-the local zeta integral of Godement and Jacquet of the standard vector, at every place. At a finite
-place we have checked the formula in exact arithmetic (counting modulo $p^K$) for $N=2$ at $p=2,3,5$, and
-by Monte Carlo for $N=3$ at $p=2,3$. The second product is the Gindikin--Karpelevich $c$-function at
-$\beta=\lambda+\rho$, and the first is of Godement--Jacquet type, so the radial and angular parts of the
-hook number are, at every place, the two classical local factors of Langlands' normalisation. The
-specialisations of class functions above are the depth-zero shadow of this formula: they match the
-infinite places in shape (Giambelli, Cauchy kernel), not as the same formula.
-
-\section{The formalized normalisation}\label{app:formal}
-
-The formalization works in the normalisation in which the algebra is exact; the statements of the main
-text in Tate's normalisation follow from these by characters of the degree,
-\begin{gather*}
-\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P},\\
-\psi^T_n=(-q)^n\psi_n,\qquad \zeta_{\mathbb C}(a+1)=a!/(2\pi)^a .
-\end{gather*}
-
-\subsection*{At the archimedean places}
-On polynomials with real coefficients,
-$\F{p}{q}=\pi^{-d}\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,e^{-|z|^2}\,dz$, since the monomials are
-orthogonal for both and $\pi^{-1}\int|z|^{2a}e^{-|z|^2}dz=a!$ \cite{Ba,Fi}. So Theorem~\ref{thm:main} is
-a moment identity for the complex Ginibre ensemble,
-\[
-\mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
-\]
-whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$, and the relative moments of
-Appendix~\ref{app:relative} are the ratios $\prod_{u,v}\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. The archimedean
-term of the direction amount is, as in the GRH formalization,
-\begin{align*}
-\delta_\infty&=\sum_\tau\bigl(\log\kappa_\tau!+\kappa_\tau\log(M/\Omega)\bigr)\\
-&=f\bigl(\log\Gamma(\bar\kappa+1)+\bar\kappa\log(M/\Omega)\bigr)
-+\sum_\tau\log\frac{\Gamma(\bar\kappa+1+\tilde\kappa_\tau)}{\Gamma(\bar\kappa+1)} .
-\end{align*}
-
-\subsection*{At the finite places}
-Since the value at the identity of a product of class functions of degrees $a$ and $b$ is
-$\binom{a+b}{a}_q$ times the product of their values, $f\mapsto f(1_n)/|GL_n(\mathbb F_q)|$ is
-multiplicative only up to $q^{ab}$. Dividing instead by $(q;q)_n=\prod_{m\le n}(1-q^m)$, the prime-to-$p$
-part of $|GL_n(\mathbb F_q)|$ up to sign, makes $\psi_n(f)=f(1_n)/(q;q)_n$ exactly multiplicative, in base
-$q$; Tate's $\psi^T_n=(-q)^n\psi_n$ is the same up to a character of the degree. In this base, with
-$H'_q(\nu)=\prod_\square(q^{h(\square)}-1)$ and $H_q(\nu)=\prod_\square(1-q^{h(\square)})$,
-\begin{gather*}
-H'_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(q^m-1)}\Bigr]_{i,k<N}=q^{E},\\
-H_q(\nu)\cdot\det\Bigl[\frac{1}{(q;q)_{s_i}\,(q;q)_{t_j}\,(1-q^{1+s_i+t_j})}\Bigr]_{i,j<d}
-=q^{\sum_{i<j}(s_j+t_j+1)}.
-\end{gather*}
-The specialisation $\psi_n$ sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, and
-\[
-\psi_{|\nu|}(s_\nu)\cdot H_q(\nu)=q^{n(\nu)},\qquad\text{that is}\qquad
-s_\nu(1_n)=q^{n(\nu)}\,\frac{\prod_{m\le n}(q^m-1)}{\prod_\square(q^{h(\square)}-1)},
-\]
-the principal specialisation $s_\nu(1,q,q^2,\dots)$ of the classical theory. The hook classes specialise to
-the entries of the $q$-Giambelli matrix up to a column factor,
-$\psi(s_{(a\mid b)})\,(q;q)_a(q;q)_b(1-q^{1+a+b})=q^{b(b+1)/2}$, so that
-\[
-\psi\bigl(\det[s_{(s_i\mid t_j)}]_{i,j<d}\bigr)\cdot H_q(\nu)
-=q^{\sum_j t_j(t_j+1)/2}\;q^{\sum_{i<j}(s_j+t_j+1)},
-\]
-and since $n(\nu)=\sum_j t_j(t_j+1)/2+\sum_{i<j}(s_j+t_j+1)$ the two evaluations agree, which fixes the
-sign in the Giambelli identity. (The column factor, where Tate's normalisation has a row factor, is the
-transposition.) For the label characters, $\psi_r(\Xi_c)\cdot|T_c|=(-1)^r$, and with
-$\psi_n(p_n)=1/(1-q^n)$,
-\[
-\psi_r(\Xi_c)=(-1)^{r+\#\{P\mid c\}}\prod_{P\mid c}\psi(p_{\deg P})
-=\pm\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^b\,\psi\bigl(s_{(a\mid b)}\bigr).
-\]
 
 \section{Further pieces of the skeleton}\label{app:skeleton}
 
@@ -1119,7 +927,7 @@ $\sum_\tau\tilde\kappa_\tau=0$,
 +\sum_\tau\log\frac{\zeta_{\mathbb C}(\bar\kappa+1+\tilde\kappa_\tau)}{\zeta_{\mathbb C}(\bar\kappa+1)} :
 \]
 a term for the mean weight, the same at every place, plus the logarithm of the one-row ($q=1$) relative
-moment of Appendix~\ref{app:relative}, which carries all the dependence on the place, and in which the factors
+moment, which carries all the dependence on the place, and in which the factors
 $2\pi$ cancel. The chain of local terms ends, at the archimedean place, in the hook numbers of Section~\ref{sec:arch}, read as values of Tate's local zeta integral.
 
 \section{Status of the quantities}\label{app:status}
@@ -1137,22 +945,10 @@ the exponent $999$ & three size conditions & $54$ (hook numbers, column fillings
 comparison determinant $\det(\mathrm{pr}\,U_1)$ & bound $e^{3dA}$ & --- & open\\
 constant term of a theta integral & a constant $C>0$ & archimedean part $\zeta_{\mathbb C}$ in Tate's normalisation & archimedean part Lean; rest open\\
 lower order terms & removed by the choice of data & located & open\\
-Fock moments at a finite place & not used & Conjecture~\ref{conj:local} & exact arithmetic, Monte Carlo\\
+Fock moments at a finite place & not used & conjectural formula (complements) & exact arithmetic, Monte Carlo\\
 \hline
 \end{tabular}}
 \medskip
-
-\subsection*{What remains asymmetric}
-The frame is now the same at every place: one Gram determinant, a local bound at each place at its local
-twist, and one product formula. The local combinatorics is parallel too: at the infinite places the hook
-numbers, moments of Tate's Gaussian, at the chosen finite places the Schur classes, each with a
-Jacobi--Trudi and a Giambelli expression, and in Tate's normalisation the local factors are values of
-local zeta integrals at both kinds of places. The local computations of the proof are not yet parallel.
-At the archimedean places the bounds are exact formulas (Rallis' inner product formula, hook products);
-at the finite places they are inequalities (integrality, divisibility of derivatives, the prime sums).
-The label characters of the proof are tied to the hooks only through their specialisations; that $s_\nu$
-is the unipotent character attached to $\nu$ and that $\Xi_c$ is a product of power sums (Green's
-theorem), and the full change of basis between power sums and Schur classes, are not formalized.
 
 \section*{Formalization}
 
