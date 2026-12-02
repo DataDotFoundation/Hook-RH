@@ -20,7 +20,7 @@ with the Gaussian binomial counting the `a`-dimensional subspaces of `𝔽_q^{a+
 expressions of the hook numbers (`HookRH/Tableaux/JacobiTrudi.lean`).
 -/
 
-open Module New New.Hall
+open Module New New.Hall Finset Matrix
 
 namespace HookRH.HallIdentity
 
@@ -139,5 +139,97 @@ theorem specialize_triv_mul_triv (a b : ℕ) :
     specialize (a + b) (triv (k := k) a * triv b) = 1 / qFact k a * (1 / qFact k b) := by
   rw [specialize_mul (fun c hc => triv_eq_zero c hc),
     specialize_triv, specialize_triv]
+
+/-! ## The Jacobi–Trudi determinant of trivial characters -/
+
+/-- A class function is homogeneous of degree `m` if it vanishes off `GL_m`. -/
+def IsHomog (m : ℕ) (f : Hall k) : Prop := ∀ c : SimClass k, c.dim ≠ m → f c = 0
+
+omit [Finite k] in
+theorem isHomog_triv (m : ℕ) : IsHomog m (triv (k := k) m) := fun c hc => triv_eq_zero c hc
+
+theorem isHomog_one : IsHomog 0 (1 : Hall k) := fun c hc => by simp [Hall.one_apply, hc]
+
+/-- The induction product of homogeneous functions of degrees `a` and `b` has degree `a + b`. -/
+theorem isHomog_mul {f h : Hall k} {a b : ℕ} (hf : IsHomog a f) (hh : IsHomog b h) :
+    IsHomog (a + b) (f * h) := by
+  intro c hc
+  rw [Hall.mul_apply]
+  refine finsum_eq_zero_of_forall_eq_zero fun W ↦ ?_
+  have h_dims : finrank k ((Fin c.out.1 → k) ⧸ W.val) + finrank k W.val = c.dim := by
+    rw [W.val.finrank_quotient_add_finrank, Module.finrank_fin_fun]
+  by_cases hW : finrank k W.val = a
+  · rw [hh _ (by rw [dim_simClassOf]; omega), mul_zero]
+  · rw [hf _ (by rwa [dim_simClassOf]), zero_mul]
+
+/-- `ψ(1) = 1`. -/
+theorem specialize_one : specialize 0 (1 : Hall k) = 1 := by
+  simp [specialize, Hall.one_apply, dim_idClass, qFact, TauCeti.qPochhammer_def]
+
+/-- **The specialisation of a product.** For homogeneous `f_i` of degrees `m_i`,
+`ψ_{∑ m_i}(∏ f_i) = ∏ ψ_{m_i}(f_i)`. -/
+theorem specialize_prod {ι : Type*} (s : Finset ι) (f : ι → Hall k) (m : ι → ℕ)
+    (hf : ∀ i, IsHomog (m i) (f i)) :
+    IsHomog (∑ i ∈ s, m i) (∏ i ∈ s, f i) ∧
+      specialize (∑ i ∈ s, m i) (∏ i ∈ s, f i) = ∏ i ∈ s, specialize (m i) (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨by simpa using isHomog_one, by simpa using specialize_one⟩
+  | insert a s ha ih =>
+    rw [sum_insert ha, prod_insert ha, prod_insert ha]
+    exact ⟨isHomog_mul (hf a) ih.1, by rw [specialize_mul (hf a), ih.2]⟩
+
+/-- The specialisation is additive and commutes with integer multiples. -/
+theorem specialize_add (n : ℕ) (f h : Hall k) :
+    specialize n (f + h) = specialize n f + specialize n h := by
+  simp [specialize, add_div]
+
+theorem specialize_sum {ι : Type*} (s : Finset ι) (n : ℕ) (f : ι → Hall k) :
+    specialize n (∑ i ∈ s, f i) = ∑ i ∈ s, specialize n (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [specialize]
+  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, specialize_add, ih]
+
+theorem specialize_zsmul (n : ℕ) (z : ℤ) (f : Hall k) :
+    specialize n (z • f) = z • specialize n f := by
+  change (z • f (idClass k n)) / qFact k n = z • (f (idClass k n) / qFact k n)
+  rw [zsmul_eq_mul, zsmul_eq_mul, mul_div_assoc]
+
+/-- The Jacobi–Trudi matrix of trivial characters, `[h_{ℓ_i - c}]` (and `0` for `c > ℓ_i`). -/
+noncomputable def jtMatrix {N : ℕ} (ℓ : Fin N → ℕ) : Matrix (Fin N) (Fin N) (Hall k) :=
+  .of fun i c => if (c : ℕ) ≤ ℓ i then triv (ℓ i - c) else 0
+
+/-- **The bridge from class functions to numbers.** The specialisation of the Jacobi–Trudi
+determinant `det [h_{ℓ_i - c}]` of trivial characters, in degree `∑ ℓ_i - ∑ c`, is the numeric
+determinant `det [1 / (q;q)_{ℓ_i - c}]`: the determinant whose `q`-analogue Jacobi–Trudi evaluation
+is `HookRH.qHookProd_mul_det_qJacobiTrudi`. -/
+theorem specialize_det_jtMatrix {N : ℕ} (ℓ : Fin N → ℕ) :
+    specialize (∑ i, ℓ i - ∑ c : Fin N, (c : ℕ)) (jtMatrix (k := k) ℓ).det =
+      (Matrix.of fun i c : Fin N => if (c : ℕ) ≤ ℓ i then 1 / qFact k (ℓ i - c) else 0).det := by
+  rw [det_apply, det_apply, specialize_sum]
+  refine sum_congr rfl fun σ _ => ?_
+  rw [Units.smul_def, Units.smul_def, specialize_zsmul]
+  congr 1
+  by_cases hσ : ∀ i : Fin N, (i : ℕ) ≤ ℓ (σ i)
+  · -- All factors are trivial characters, of total degree `∑ ℓ_i - ∑ c`.
+    have h_entries : ∏ i, jtMatrix (k := k) ℓ (σ i) i = ∏ i, triv (k := k) (ℓ (σ i) - i) :=
+      prod_congr rfl fun i _ => by simp only [jtMatrix, of_apply, if_pos (hσ i)]
+    have h_deg : ∑ i : Fin N, (ℓ (σ i) - (i : ℕ)) = ∑ i, ℓ i - ∑ c : Fin N, (c : ℕ) := by
+      have h_sum : ∑ i : Fin N, ℓ (σ i) = ∑ i, ℓ i := Equiv.sum_comp σ ℓ
+      have h_le : ∑ i : Fin N, (i : ℕ) ≤ ∑ i : Fin N, ℓ (σ i) := sum_le_sum fun i _ => hσ i
+      rw [← h_sum, eq_tsub_iff_add_eq_of_le h_le, ← sum_add_distrib]
+      exact sum_congr rfl fun i _ => Nat.sub_add_cancel (hσ i)
+    rw [h_entries, ← h_deg, (specialize_prod univ _ _ fun i => isHomog_triv _).2]
+    refine prod_congr rfl fun i _ => ?_
+    simp only [of_apply, if_pos (hσ i), specialize_triv]
+  · -- Some factor vanishes on both sides.
+    obtain ⟨i, hi⟩ := not_forall.1 hσ
+    have h0 : jtMatrix (k := k) ℓ (σ i) i = 0 := by simp only [jtMatrix, of_apply, if_neg hi]
+    rw [prod_eq_zero (f := fun j => jtMatrix (k := k) ℓ (σ j) j) (mem_univ i) h0,
+      prod_eq_zero (f := fun j => (Matrix.of fun i c : Fin N =>
+        if (c : ℕ) ≤ ℓ i then 1 / qFact k (ℓ i - c) else 0) (σ j) j) (mem_univ i)
+        (by simp only [of_apply, if_neg hi])]
+    simp [specialize]
 
 end HookRH.HallIdentity

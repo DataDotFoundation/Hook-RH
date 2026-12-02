@@ -146,3 +146,6 @@ import HookRH.Radial
 #print axioms HookRH.hookProdWith_eq_durfee
 #print axioms HookRH.det_cauchyMul_mul
 #print axioms HookRH.qHookProd_mul_det_qGiambelli
+#print axioms HookRH.HallIdentity.isHomog_mul
+#print axioms HookRH.HallIdentity.specialize_prod
+#print axioms HookRH.HallIdentity.specialize_det_jtMatrix
