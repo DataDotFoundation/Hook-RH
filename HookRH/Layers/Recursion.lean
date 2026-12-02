@@ -13,7 +13,9 @@ A partition is given by its rows, as a weakly decreasing list. Two recursions ar
   Durfee decomposition (`HookRH.hookProd_eq_durfee`), and transposition only exchanges arms and legs.
   The inner diagram is not a sublist, so Lean needs a measure (`termination_by`).
 
-The two give the same number of boxes (`boxesRows_eq_boxesFrob` on an example). The definition by
+The two give the same number of boxes, in general (`HookRH.Recursion.boxesFrob_eq_sum`), and the
+recursion on hooks commutes with transposition, which exchanges arms and legs
+(`HookRH.Recursion.frobenius_conj`). The definition by
 well-founded recursion is irreducible for the kernel: `decide` cannot evaluate `boxesFrob`, while
 `simp` (which uses the equation lemmas) and the compiler (`native_decide`, `#eval`) can. Structural
 recursion is evaluated by the kernel directly.

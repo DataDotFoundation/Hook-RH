@@ -38,6 +38,7 @@ import HookRH.Rewrite.Bounds.DurfeeStaircase
 import HookRH.Rewrite.Bounds.ExactBoxes
 import HookRH.Rewrite.Bounds.ExplicitExponents
 import HookRH.Rewrite.Bounds.KernelSize
+import HookRH.Rewrite.Bounds.OtherExponents
 
 /-!
 # Section 4 of the paper: a formalized rewrite of parts of the condensed proof

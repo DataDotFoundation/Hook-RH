@@ -37,9 +37,9 @@
 
 \begin{abstract}
 Material removed from the paper as less directly relevant to its argument: a conjectural relative Fock
-space normalised across the infinite places, further readings of the hook number, a conjectural local
+space normalized across the infinite places, further readings of the hook number, a conjectural local
 moment formula with the same shape at every place, the $q$-Jacobi--Trudi identity, and the statements of
-the paper in the normalisation used by the formalization. Notation and references
+the paper in the normalization used by the formalization. Notation and references
 (\crh{$\langle$name$\rangle$}, \hrh{$\langle$name$\rangle$}) are those of the paper.
 \end{abstract}
 
@@ -69,7 +69,7 @@ the weighted measure and with $a_u=B+1+g u$,
 {\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
 =\prod_{u<q}\prod_v\frac{\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})}{\zeta_{\mathbb C}(a_u)} .
 \]
-The right-hand side does not see the normalisation of the Gaussian: the factors $(2\pi)^{-\tilde\eta}$
+The right-hand side does not see the normalization of the Gaussian: the factors $(2\pi)^{-\tilde\eta}$
 cancel since the exponents are centred, so it is also $\prod\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. In
 the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage $q+1$
 multiplies stage $q$ by the factor at $u=q$.
@@ -85,11 +85,11 @@ the hook number itself: $(2\pi)^{|\mu^-_j|}\int\prod_v|P_q(Z_v)|^2d\mu_T=\mathrm
 the Fock hook identity (Theorem~\ref{thm:hook}) evaluates.
 
 Every quantity is then a product of local zeta values along arithmetic progressions of step $g$, and
-those are Barnes functions: normalising $\Gamma_2(\cdot\mid1,g)$ by $\Gamma_2(z+g)=\Gamma_2(z)/\Gamma(z)$,
+those are Barnes functions: normalizing $\Gamma_2(\cdot\mid1,g)$ by $\Gamma_2(z+g)=\Gamma_2(z)/\Gamma(z)$,
 $\prod_{u<q}\Gamma(z+gu)=\Gamma_2(z\mid1,g)/\Gamma_2(z+qg\mid1,g)$; since $g$ is an integer, Gauss
 multiplication rewrites this as Barnes $G$ values on a grid of spacing $1/g$; and over the chain of
 lifts the stages nest, so the product over $j$ is a triple gamma $\Gamma_3(\cdot\mid 1,g,g)$. One local
-zeta value per box, a $G$ per diagram, a $\Gamma_3$ per chain. Tate's normalisation does not simplify
+zeta value per box, a $G$ per diagram, a $\Gamma_3$ per chain. Tate's normalization does not simplify
 these functions: $\prod_{u<q}\zeta_{\mathbb C}(z+gu)=(2\pi)^{q(1-z)-gq(q-1)/2}\prod_{u<q}\Gamma(z+gu)$, and
 the powers of $2\pi$ cancel in the relative moments. What it gives is a finite-place counterpart of the
 same shape: $\prod_{u<q}\zeta_p(z+gu)=1/(p^{-z};p^{-g})_q$, a $q$-Pochhammer symbol in base $p^{-g}$, so
@@ -97,11 +97,11 @@ that $\Gamma_2$ and $\Gamma_3$ correspond to finite and nested $q$-Pochhammer pr
 $\prod_{k<g}\zeta_{\mathbb C}(z+k/g)=(2\pi)^{g-1}g^{1/2-gz}\zeta_{\mathbb C}(gz)$ corresponds to
 $\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$ over the unramified characters of order dividing $g$.
 
-The normalisation does not make the estimates of the GRH proof sharper:
+The normalization does not make the estimates of the GRH proof sharper:
 \begin{itemize}
 \item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
 over all places is already $1$. The proof's height budget (\tc{TauCeti\.PrimePadicIso\.HeightLe}) is a sum of place-by-place
-excesses, and it already optimises over a free scalar normalisation. Rescalings that do not depend on
+excesses, and it already optimises over a free scalar normalization. Rescalings that do not depend on
 the twist cancel in the ratios the proof uses.
 \item \emph{Unit-modulus phases are invisible.} Every quantity bounded is a Gram determinant or a
 squared absolute value, so a phase on rows or columns of the frame matrices changes no term; a
@@ -162,7 +162,7 @@ denominators of the dual bases of \crh{src\slash{}Lib\slash{}GLn\slash{}Dual.lea
 
 
 \section{A local moment formula at every place}
-In Tate's normalisation the archimedean Fock moment has a counterpart at a finite place of the same
+In Tate's normalization the archimedean Fock moment has a counterpart at a finite place of the same
 form. For a place $v$, let $\mu_v$ be the standard self-dual vector on $M_N(F_v)$: Tate's Gaussian on
 each entry at a complex place, the indicator of $M_N(\mathcal O_v)$ with $\mathrm{vol}\,M_N(\mathcal O_v)=1$
 at a finite place. Let $\zeta_v$ be Tate's local factor, $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ and
@@ -177,14 +177,14 @@ For every place $v$,
 \end{conjecture}
 
 At a complex place, where $|\cdot|_{\mathbb C}=|\cdot|^2$, $\zeta_{\mathbb C}(1)=1$ and
-$\zeta_{\mathbb C}(m)/\zeta_{\mathbb C}(m+1)=2\pi/m$, this is the Fock hook identity (Theorem~\ref{thm:hook}) in Tate's normalisation.
+$\zeta_{\mathbb C}(m)/\zeta_{\mathbb C}(m+1)=2\pi/m$, this is the Fock hook identity (Theorem~\ref{thm:hook}) in Tate's normalization.
 For the powers of $\det$, $\lambda=(k^N)$, the right side telescopes to $\prod_{m\le N}\zeta_v(k+m)/\zeta_v(m)$,
 the local zeta integral of Godement and Jacquet of the standard vector, at every place. At a finite
 place we have checked the formula in exact arithmetic (counting modulo $p^K$) for $N=2$ at $p=2,3,5$, and
 by Monte Carlo for $N=3$ at $p=2,3$. The second product is the Gindikin--Karpelevich $c$-function at
 $\beta=\lambda+\rho$, and the first is of Godement--Jacquet type, so the radial and angular parts of the
-hook number are, at every place, the two classical local factors of Langlands' normalisation. The
-specialisations of class functions above are the depth-zero shadow of this formula: they match the
+hook number are, at every place, the two classical local factors of Langlands' normalization. The
+specializations of class functions above are the depth-zero shadow of this formula: they match the
 infinite places in shape (Giambelli, Cauchy kernel), not as the same formula.
 
 \section{The $q$-Jacobi--Trudi identity}
@@ -196,10 +196,10 @@ E=\sum_{i<j}\ell'_i,
 the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, by the same proof from the
 $q$-analogue of Frobenius's identity (Lean).
 
-\section{The formalized normalisation}\label{app:formal}
+\section{The formalized normalization}\label{app:formal}
 
-The formalization works in the normalisation in which the algebra is exact; the statements of the main
-text in Tate's normalisation of the paper follow from these by characters of the degree,
+The formalization works in the normalization in which the algebra is exact; the statements of the main
+text in Tate's normalization of the paper follow from these by characters of the degree,
 \begin{gather*}
 \int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P},\\
 \psi^T_n=(-q)^n\psi_n,\qquad \zeta_{\mathbb C}(a+1)=a!/(2\pi)^a .
@@ -234,12 +234,12 @@ H'_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(
 H_q(\nu)\cdot\det\Bigl[\frac{1}{(q;q)_{s_i}\,(q;q)_{t_j}\,(1-q^{1+s_i+t_j})}\Bigr]_{i,j<d}
 =q^{\sum_{i<j}(s_j+t_j+1)}.
 \end{gather*}
-The specialisation $\psi_n$ sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, and
+The specialization $\psi_n$ sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, and
 \[
 \psi_{|\nu|}(s_\nu)\cdot H_q(\nu)=q^{n(\nu)},\qquad\text{that is}\qquad
 s_\nu(1_n)=q^{n(\nu)}\,\frac{\prod_{m\le n}(q^m-1)}{\prod_\square(q^{h(\square)}-1)},
 \]
-the principal specialisation $s_\nu(1,q,q^2,\dots)$ of the classical theory. The hook classes specialise to
+the principal specialization $s_\nu(1,q,q^2,\dots)$ of the classical theory. The hook classes specialize to
 the entries of the $q$-Giambelli matrix up to a column factor,
 $\psi(s_{(a\mid b)})\,(q;q)_a(q;q)_b(1-q^{1+a+b})=q^{b(b+1)/2}$, so that
 \[
@@ -247,7 +247,7 @@ $\psi(s_{(a\mid b)})\,(q;q)_a(q;q)_b(1-q^{1+a+b})=q^{b(b+1)/2}$, so that
 =q^{\sum_j t_j(t_j+1)/2}\;q^{\sum_{i<j}(s_j+t_j+1)},
 \]
 and since $n(\nu)=\sum_j t_j(t_j+1)/2+\sum_{i<j}(s_j+t_j+1)$ the two evaluations agree, which fixes the
-sign in the Giambelli identity. (The column factor, where Tate's normalisation has a row factor, is the
+sign in the Giambelli identity. (The column factor, where Tate's normalization has a row factor, is the
 transposition.) For the label characters, $\psi_r(\Xi_c)\cdot|T_c|=(-1)^r$, and with
 $\psi_n(p_n)=1/(1-q^n)$,
 \[

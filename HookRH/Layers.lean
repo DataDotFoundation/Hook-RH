@@ -6,6 +6,7 @@ import HookRH.Layers.Places.Places
 import HookRH.Layers.Places.TateGaussian
 import HookRH.Layers.Places.TateNormalization
 import HookRH.Layers.Recursion
+import HookRH.Layers.RecursionTheorems
 
 /-!
 # Section 2 of the paper: two layers of normalisation
@@ -15,5 +16,6 @@ import HookRH.Layers.Recursion
   (`TateNormalization`), centring at the infinite places (`CentredScaling`, `CentredWeights`,
   `CentredTwists`), and one Fock space per place (`Places`, `ColourSplit`).
 * `HookRH.Layers.Recursion` — §2.2, the computational layer: recursion on partitions by rows and by
-  hooks, and `termination_by`.
+  hooks, and `termination_by`; `HookRH.Layers.RecursionTheorems` proves that the two recursions agree
+  and that the recursion on hooks is symmetric under transposition.
 -/
