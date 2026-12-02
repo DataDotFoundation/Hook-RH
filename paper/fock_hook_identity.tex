@@ -17,6 +17,11 @@
 
 \newcommand{\F}[2]{\langle #1,#2\rangle_{F}}
 \newcommand{\lean}[1]{{\ttfamily\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\crh}[1]{\lean{condensed-rh:\allowbreak #1}}
+\newcommand{\hrh}[1]{\lean{hook-rh:\allowbreak #1}}
+\newcommand{\ml}[1]{\lean{mathlib:\allowbreak #1}}
+\newcommand{\tc}[1]{\lean{tauceti:\allowbreak #1}}
+\newcommand{\core}[1]{\lean{lean:\allowbreak #1}}
 \DeclareMathOperator{\sgn}{sgn}
 \setlength{\emergencystretch}{3em}
 
@@ -116,6 +121,25 @@ the Gram determinant of its lower bound, the constants that it only bounds. We r
 version of these parts, respecting the two symmetries above, and account more precisely for the bounds.
 Every statement marked ``Lean'' is formalized in the repository, with the standard axioms only;
 ``exact arithmetic'' means checked by computer on small cases.
+
+\subsection*{Referring to declarations}
+We write \crh{$\langle$name$\rangle$} for the declaration $\langle$name$\rangle$, fully qualified, in the
+pinned version of the condensed RH proof: the repository \nolinkurl{leanprover-community/riemann-hypothesis},
+which since November 2026 holds a highly condensed version of the formalization, at commit
+\texttt{1bdf7c8}. For example \crh{New.Rows.hookNumberMinus\_le} is the bound
+$\mathrm{hk}(\mu^-_j)\le e^{x^{999}}$, and a path such as
+\crh{src\slash{}New\slash{}OneLift\slash{}ComparisonOperator\slash{}GluingMaps.lean} refers to a file. For declarations that appear
+only here we propose the same form with the name of the accompanying repository,
+\hrh{$\langle$name$\rangle$}, for instance \hrh{HookRH.ExactBoxes.boxes\_colsMinus\_eq}, and for the
+dependencies \ml{$\langle$name$\rangle$}, \tc{$\langle$name$\rangle$} and \core{$\langle$name$\rangle$}
+for Mathlib, TauCeti and the Lean core library, at the versions pinned by Hook-RH. Each prefix stands for
+a repository at a fixed commit; when the commit has to be explicit we write it after the prefix,
+\lean{condensed-rh@1bdf7c8:$\langle$name$\rangle$}, and a version of this paper is meant to be read
+against one commit of Hook-RH, recorded with it. A reference of this form names a declaration in a
+fixed snapshot, can be resolved by a reader or by a tool without searching, and survives later renamings
+in the libraries; the qualified name also says which of the two proofs, the condensed one or ours, a
+statement belongs to. Tactics and keywords of Lean are written plainly, as \lean{simp} or
+\lean{termination\_by}.
 
 \begin{itemize}
 \item \emph{Normalisation across places} (Section~\ref{sec:norm}). We use Tate's self-dual
@@ -224,24 +248,24 @@ Mathlib's Lebesgue measure on $\mathbb C$ (Lean).
 
 
 The formalization of the GRH proof fixes neither the measures nor this normalisation of the places:
-its Haar measures are Mathlib's \lean{haar}, normalised by an arbitrary compact set, so that the
-constants of its constant terms are only known to be positive, and its heights (\lean{HeightLe}) are
+its Haar measures are Mathlib's \ml{MeasureTheory\.Measure\.haar}, normalised by an arbitrary compact set, so that the
+constants of its constant terms are only known to be positive, and its heights (\tc{TauCeti\.PrimePadicIso\.HeightLe}) are
 suprema over the conjugates rather than products over the places. Appendix~\ref{app:places} compares
 these conventions with Tate's.
 
 \begin{remark}[Inertia of the Lean conventions]
 The conventions of Mathlib work against a symmetric treatment of the places, and the size of the library
 and of the proof makes them costly to change. The clearest instance is the unit group
-(\lean{NumberField.Units}), although the part of the proof studied here does not use it. By the product
+(\ml{NumberField\.Units}), although the part of the proof studied here does not use it. By the product
 formula the units lie in the hyperplane $\sum_w\mathrm{mult}(w)\log w(x)=0$ of $\mathbb R^{\{w\mid\infty\}}$,
 which is the symmetric home of the unit lattice and is the centring of the next subsection. Mathlib
-instead projects to the coordinate space $\{w\ne w_0\}\to\mathbb R$ (\lean{logSpace}), dropping a
-distinguished place $w_0$, chosen arbitrarily by \lean{Nonempty.some}, and
-defines the regulator as the covolume of the unit lattice there (\lean{regulator}). The symmetric form
-comes back only through \lean{finrank\_mul\_regulator\_eq\_det}, which restores the missing place by
+instead projects to the coordinate space $\{w\ne w_0\}\to\mathbb R$ (\ml{NumberField\.Units\.dirichletUnitTheorem\.logSpace}), dropping a
+distinguished place $w_0$, chosen arbitrarily by \core{Nonempty\.some}, and
+defines the regulator as the covolume of the unit lattice there (\ml{NumberField\.Units\.regulator}). The symmetric form
+comes back only through \ml{NumberField\.Units\.finrank\_mul\_regulator\_eq\_det}, which restores the missing place by
 adding the column $(\mathrm{mult}(w))_w$, the direction of the common scale, at the cost of a factor
 $[K:\mathbb Q]$. The GRH formalization uses exactly this lemma in another part of the proof, for the
-nonvanishing of the $S$-regulator in its Selmer levels (\lean{SelmerLevels.lean}). Every lemma downstream
+nonvanishing of the $S$-regulator in its Selmer levels (\crh{src\slash{}Lib\slash{}ClassField\slash{}GreenbergWiles\slash{}SelmerLevels.lean}). Every lemma downstream
 inherits the choice of $w_0$, so moving to the symmetric hyperplane would mean rebuilding the interface of
 Dirichlet's unit theorem; we work around it, as we do for the measures, by stating the symmetric
 versions alongside.
@@ -284,7 +308,7 @@ Appendix~\ref{app:relative}.
 
 The lower bound of the GRH proof is a bound for one determinant: the Gram determinant of the lifts
 $\Theta_\xi y_1,\dots,\Theta_\xi y_n$ of a family of target forms, for twists $\xi$ (the main
-inequality, \lean{MainInequality.lean}, bounds it from both sides). The formalization measures it in
+inequality, \crh{src\slash{}New\slash{}Reduction\slash{}MainInequality.lean}, bounds it from both sides). The formalization measures it in
 two languages: by a \emph{covolume} at the archimedean places, for the untwisted lift $\Theta_1$, and by
 an \emph{index} at the finite places, for a twist $\xi_\iota$ chosen at each prime. We present the
 argument homogeneously over all places.
@@ -311,7 +335,7 @@ $Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$. Then $0\le c+d+b_{\mathrm{clear}}+b_{\mat
 \end{proposition}
 
 This is the theorem ``a twist for each prime'' of the formalization
-(\lean{covolume\_add\_index\_nonneg}), whose conclusion
+(\crh{New\.TwistedLattice\.covolume\_add\_index\_nonneg}), whose conclusion
 $0\le c+2\delta+n'(b_{\mathrm{short}}+b_{\mathrm{denom}})+b_{\mathrm{vol}}$ follows from the proposition
 and the two suppliers of local bounds (Lean). The proof is the product formula: the archimedean bounds
 control $\mathrm{Gram}(1)^{-1}$, the finite ones $\lambda_\iota\,\mathrm{Gram}(\xi_\iota)$, and their product
@@ -421,13 +445,13 @@ P_\kappa=\prod_{\tau\in\Phi}\ \prod_{h<N_\tau}\Delta_{\tau,h}^{\kappa_\tau(h)},\
 The number $\kappa_\tau(h)$ counts the columns of height $h$ of a Young diagram $\lambda_\tau$, whose rows
 are $\lambda_\tau(i)=\sum_{i<h<N_\tau}\kappa_\tau(h)$, and $P_\kappa$ is homogeneous of degree
 $|\lambda|=\sum_\tau|\lambda_\tau|$, so that $\mathrm{hk}(\kappa,N)=(2\pi)^{|\lambda|}\int|P_\kappa|^2d\mu_T$. In
-Lean this is \lean{New.hookNumber} (\lean{src/Lib/GLn/SchurModule/Basic.lean}).
+Lean this is \crh{New\.hookNumber} (\crh{src\slash{}Lib\slash{}GLn\slash{}SchurModule\slash{}Basic.lean}).
 
 \begin{remark}[Role in the GRH proof]
 $\mathrm{hk}$ normalizes the forms on the auxiliary space $V^\circ$. For the diagram $\mu^-_j$ it is the
-frame constant in $\sum_T\langle\eta_T,\xi\rangle\eta_T=\mathrm{hk}^2\,\xi$ (\lean{GluingMaps.lean}), and it
-is the scalar by which Gram matrices are inverted (\lean{Dual.lean}, \lean{NormBound.lean}). The proof
-uses exactly two facts: \lean{hookNumber\_pos} and \lean{hookNumber\_le}, $\mathrm{hk}\le (L^L)^3$ for
+frame constant in $\sum_T\langle\eta_T,\xi\rangle\eta_T=\mathrm{hk}^2\,\xi$ (\crh{src\slash{}New\slash{}OneLift\slash{}ComparisonOperator\slash{}GluingMaps.lean}), and it
+is the scalar by which Gram matrices are inverted (\crh{src\slash{}Lib\slash{}GLn\slash{}Dual.lean}, \crh{src\slash{}Lib\slash{}GLn\slash{}Branching\slash{}NormBound.lean}). The proof
+uses exactly two facts: \crh{New\.hookNumber\_pos} and \crh{New\.hookNumber\_le}, $\mathrm{hk}\le (L^L)^3$ for
 diagrams with at most $L$ boxes in total.
 \end{remark}
 
@@ -463,7 +487,7 @@ rank of the dual group in the Howe duality behind the moments. It writes the hoo
 determinant of size the Durfee rank, in which the arm $s_i$ and the leg $t_j$ interact through the
 Cauchy kernel $1/(1+s_i+t_j)$, rather than as a product over boxes; it follows from the decomposition
 of the boxes into the Durfee square, the arm diagram and the leg diagram,
-$H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\lean{hookProd\_eq\_durfee}), Frobenius's identity for
+$H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\hrh{HookRH\.hookProd\_eq\_durfee}), Frobenius's identity for
 the latter two, and the Cauchy determinant. This is the archimedean side of the Giambelli interface;
 its finite-place side is in Section~\ref{sec:finite}.
 
@@ -569,20 +593,20 @@ The exact formula of Section~\ref{sec:gram} has only a leading term. The lower o
 formalization, and the proof removes them by its choice of data, at two places.
 
 \emph{Doubling.} The inner product formula comes from the Siegel--Weil formula in Weil's range
-(\lean{siegel\_weil}), which writes the mean of a theta function as the sum of the zero terms over all
+(\crh{New\.SiegelWeil\.siegel\_weil}), which writes the mean of a theta function as the sum of the zero terms over all
 rational Lagrangians, an Eisenstein series as a sum over $P\backslash G$. Applied to $S\oplus S^-$ it gives
 the doubling identity, and the Lagrangians fall into orbits according to their intersection with the
 diagonal, as in the doubling method of Piatetski-Shapiro and Rallis. The data of the proof are
-\emph{clean} (\lean{IsClean}: all signs agree, or the datum is supported at one finite place on matrices of
+\emph{clean} (\crh{New\.SiegelWeil\.IsClean}: all signs agree, or the datum is supported at one finite place on matrices of
 full rank), and for clean data only the Lagrangians that are graphs of isometries contribute
-(\lean{exists\_graph\_eq\_of\_zeroTerm\_ne\_zero}). Only the open orbit survives, and what is left is a
-single product over the places (\lean{rallisSeries\_union}).
+(\crh{New\.SiegelWeil\.exists\_graph\_eq\_of\_zeroTerm\_ne\_zero}). Only the open orbit survives, and what is left is a
+single product over the places (\crh{New\.SiegelWeil\.rallisSeries\_union}).
 
 \emph{The tower.} The constant term of a theta integral along an isotropic line unfolds through Poisson's
 formula on the line, which in Tate's thesis produces two boundary terms, the values at $0$ on either
 side. The ramified data of the proof make both vanish, so that Tate's integral is entire and the
 constant term is a single term, Tate's integral times the theta integral of the smaller pair
-(\lean{exists\_zetaIntegral}); along the tower this gives the recursion
+(\crh{New\.Exchange\.exists\_zetaIntegral}); along the tower this gives the recursion
 $L_*(z+1)=L^\sharp(z+1)^2L_*(z)$.
 
 In both places a sum of several terms is reduced to one. The model for such sums is the constant term of
@@ -625,43 +649,43 @@ the auxiliary forms as the test case, and follow its bound to the size condition
 In the comparison operator of the $j$-th lift, the forms on the auxiliary space $V^\circ$ carry the
 weight of a diagram $\mu^-_j$: at each infinite place $\tau$ the archimedean weight of the $j$-th descent
 pair (the lift from $U(W_j)$, $W_j$ definite of rank $r$, to $U(V_j)$, $V_j=I_{r+t}$) is a pair of diagrams
-$\mu^\pm$, one for each sign of the basis of $W_j$, and \lean{colsMinus} gives the number of columns of
+$\mu^\pm$, one for each sign of the basis of $W_j$, and \crh{New\.DescentPair\.colsMinus} gives the number of columns of
 $\mu^-$ of each height, read off from the target parameters and the weight of the lift. For the data of
 the proof $\mu^-_j$ is the same staircase at every place, with $q=m-j$ rows: $g-1$ columns of each height
-$h<q$ and $B$ of height $q$, for every $1\le j\le m$ (\lean{colsMinus\_eq}; Lean). Hence
+$h<q$ and $B$ of height $q$, for every $1\le j\le m$ (\hrh{HookRH\.Staircase\.colsMinus\_eq}; Lean). Hence
 $\mathrm{hk}(\mu^-_j)=H(\lambda)^f$ is a pure power of one local hook product
-(\lean{hookNumberMinus\_eq\_pow}; Lean), with
+(\hrh{HookRH\.FrameConstant\.hookNumberMinus\_eq\_pow}; Lean), with
 \[
 \mathrm{hk}(\mu^-_j)\cdot\Bigl(g^{\binom{q}{2}}\prod_{v<q}v!\Bigr)^{f}=\Bigl(\prod_{u<q}(B+g u)!\Bigr)^{f},
 \]
 a ratio of Barnes-type products.
 
 \subsection*{The bound of the proof, and sharper ones}
-The proof bounds $\mathrm{hk}(\mu^-_j)$ by $e^{x^{999}}$ (\lean{hookNumberMinus\_le}) in two crude steps.
+The proof bounds $\mathrm{hk}(\mu^-_j)$ by $e^{x^{999}}$ (\crh{New\.Rows\.hookNumberMinus\_le}) in two crude steps.
 First, $\mu^-$ has at most $t$ rows and at most $\Delta=g$ columns of each height, so over the $f=|\Phi|$
 infinite places it has at most
 \[
 L=f\,t^2\Delta=50\,f\,r^{10}
 \]
-boxes, with $t=5r$ and $\Delta=\mathrm{gap}=2r^8$ (\lean{sum\_mul\_colsMinus\_le}). Second, for a product of
+boxes, with $t=5r$ and $\Delta=\mathrm{gap}=2r^8$ (\crh{New\.Rows\.sum\_mul\_colsMinus\_le}). Second, for a product of
 minors with $d$ boxes in all, expanding gives at most $d!$ monomials whose pairwise Fock pairings are at
-most $d!$, so $\mathrm{hk}\le(d!)^3\le(L^L)^3$ (\lean{hookNumber\_le}). Both steps are loose; we
+most $d!$, so $\mathrm{hk}\le(d!)^3\le(L^L)^3$ (\crh{New\.hookNumber\_le}). Both steps are loose; we
 replace them by three bounds of increasing precision (Lean).
 \begin{itemize}
 \item \emph{By the size.} The staircase has $q$ rows, not $t$, and its columns stop at height $q$: at
-each place $|\mu^-_j|=qB+(\Delta-1)\binom q2\le\frac\Delta2\,q^2$ (\lean{boxes\_colsMinus\_eq},
-\lean{boxes\_colsMinus\_le}), so the true size is smaller than $L$ by a factor of at least
-$2t^2/q^2=50r^2/q^2$ (\lean{two\_mul\_sq\_t\_mul\_boxes\_le}), where $q<m<r/100$; accordingly
-$\mathrm{hk}(\mu^-_j)\le(q\Delta+t)^{f\Delta q^2/2}$ (\lean{hookNumberMinus\_le\_staircase}).
+each place $|\mu^-_j|=qB+(\Delta-1)\binom q2\le\frac\Delta2\,q^2$ (\hrh{HookRH\.ExactBoxes\.boxes\_colsMinus\_eq},
+\hrh{HookRH\.ExactBoxes\.boxes\_colsMinus\_le}), so the true size is smaller than $L$ by a factor of at least
+$2t^2/q^2=50r^2/q^2$ (\hrh{HookRH\.ExactBoxes\.two\_mul\_sq\_t\_mul\_boxes\_le}), where $q<m<r/100$; accordingly
+$\mathrm{hk}(\mu^-_j)\le(q\Delta+t)^{f\Delta q^2/2}$ (\hrh{HookRH\.ExactBoxes\.hookNumberMinus\_le\_staircase}).
 \item \emph{By the Durfee rank and the first arm and leg.} For a partition $\nu$ of Durfee rank $d$, first
 arm $a_1=\nu_0-1$ and first leg $b_1=\ell-1$, every hook is at most the corner hook $a_1+b_1+1$, and the
 diagram is covered by its first $d$ rows and $d$ columns, so
 \[
 |\nu|\le d(a_1+b_1+2-d)\le\ell\,\nu_0,\qquad H(\nu)\le(a_1+b_1+1)^{d(a_1+b_1+2-d)}
 \]
-(\lean{sum\_le\_durfee}, \lean{hookProd\_le\_durfee}), the crude counterpart of the exact Durfee
+(\hrh{HookRH\.sum\_le\_durfee}, \hrh{HookRH\.hookProd\_le\_durfee}), the crude counterpart of the exact Durfee
 decomposition of Section~\ref{sec:arch}. For $\mu^-_j$, $d\le\ell\le q$ and $\nu_0\le q\Delta$, so
-$\mathrm{hk}(\mu^-_j)\le(q\Delta+q)^{fq^2\Delta}$ (\lean{hookNumberMinus\_le\_durfee}): the base drops from
+$\mathrm{hk}(\mu^-_j)\le(q\Delta+q)^{fq^2\Delta}$ (\hrh{HookRH\.DurfeeStaircase\.hookNumberMinus\_le\_durfee}): the base drops from
 $L\approx x^{61}$ to $q\Delta+q\approx x^{40.5}$, and the exponent is within a factor $2$ of the exact size,
 a staircase not being a fat hook. The gain over the number of boxes is largest for diagrams with many
 rows and many columns but a small Durfee square, such as the perturbations of~\cite{DeL}.
@@ -672,9 +696,9 @@ rank, carry the size.
 
 \subsection*{The exponent $999$}
 The last step of the proof bounds every fixed polynomial in the parameters by $x^{999}$ at once
-(\lean{le\_of\_hasLogBound}), so these gains show only once that exponent is made explicit, estimate by
+(\crh{New\.Data\.le\_of\_hasLogBound}), so these gains show only once that exponent is made explicit, estimate by
 estimate. The exponent is used three times, with the sizes $f\approx x^{11}$, $r,t\approx x^5$,
-$\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data (\lean{ExplicitExponents.lean}; Lean).
+$\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data (\hrh{HookRH\slash{}ExplicitExponents.lean}; Lean).
 
 \medskip
 \noindent{\small\begin{tabular}{@{}P{0.3\textwidth}P{0.28\textwidth}P{0.36\textwidth}@{}}
@@ -688,9 +712,9 @@ twist errors & --- & negligible with exponent $49$, from $\log n_{\mathrm{Aut}}\
 \medskip
 
 \noindent Downstream, the archimedean bound of one lift closes with $6x^{54}\le A/2$ in place of
-$6x^{999}\le A/2$ (\lean{card\_prod\_mul\_card\_tightFrameIndex\_mul\_sq\_le\_54}), and the height budget of
+$6x^{999}\le A/2$ (\hrh{HookRH\.ExplicitExponents\.card\_prod\_mul\_card\_tightFrameIndex\_mul\_sq\_le\_54}), and the height budget of
 the twist ratios with $x^{49}\le x_1$ in place of $x^{999}\le x_1$
-(\lean{sum\_twistError\_mul\_log\_le\_x\textsubscript{1}}). So $999$ can be replaced by $54$ throughout, and
+(\hrh{HookRH\.ExplicitExponents\.sum\_twistError\_mul\_log\_le\_x\textsubscript{1}}). So $999$ can be replaced by $54$ throughout, and
 these are the least exponents that the size estimates of the proof give ($53$ and $48$ fail). The budget
 $A=fmb\log^2b$ is so much larger, with $b\ge x_1^{100}\ge x^{10^5}$, that the first two uses never
 constrained the parameters; the third is the one place where the exponent meets the hierarchy of scales,
@@ -705,7 +729,7 @@ of which of its estimates are tight.
 \subsection*{To be computed rather than bounded}
 The determinants $\det R_j$ of the series of Rallis' formula, which should factor through the Hecke
 eigenvalues on the target forms into local factors, starting from the multiplicativity of the Rallis
-series over the places (\lean{rallisSeries\_union}); the comparison determinant, which the proof bounds by
+series over the places (\crh{New\.SiegelWeil\.rallisSeries\_union}); the comparison determinant, which the proof bounds by
 counts of classes and denominators; the lower order terms, for data that do not remove them; a proof of
 Conjecture~\ref{conj:local}; the other uses of the hierarchy of scales; and, in the formalization,
 explicit Haar measures, without which the constants of the constant term are not numbers.
@@ -725,27 +749,27 @@ theorem), and the full change of basis between power sums and Schur classes, are
 \appendix
 \section{Normalisations in the formalization}\label{app:places}
 The formalization of the GRH proof does not fix measures: its Haar measures are Mathlib's
-\lean{haar}, normalised by an arbitrary compact set, so the constant in its formula for the constant
-term of a theta integral (\lean{exists\_zetaIntegral}), a product of an unfolding constant, a line
+\ml{MeasureTheory\.Measure\.haar}, normalised by an arbitrary compact set, so the constant in its formula for the constant
+term of a theta integral (\crh{New\.Exchange\.exists\_zetaIntegral}), a product of an unfolding constant, a line
 constant and the volume of the unit ideles, is only known to be positive and independent of the
 character. In Tate's normalisation its archimedean part would be the value of $\zeta_{\mathbb C}$ above
 and the volume of the unit ideles would be $1$.
 
-Mathlib's \lean{NumberField} normalises the absolute values of a number field $K$ almost as Tate does:
+Mathlib's \ml{NumberField} normalises the absolute values of a number field $K$ almost as Tate does:
 at a finite place $|x|_v=N(v)^{-v(x)}$, Tate's normalised absolute value; at an infinite place
 $w(x)=|\varphi(x)|$, the absolute value of an embedding, unsquared also at a complex place, and the
 square that Tate puts into $|z|_{\mathbb C}=|z|^2$ (the modulus of $2\,dx\,dy$) reappears as the
 multiplicity $\mathrm{mult}\,w=2$ in the product formula
-$\prod_w w(x)^{\mathrm{mult}\,w}\prod_v|x|_v=1$ (\lean{NumberField.prod\_abs\_eq\_one}). In the part of
-the proof studied here, \lean{NumberField.InfinitePlace} indexes the archimedean data, the Fock spaces
+$\prod_w w(x)^{\mathrm{mult}\,w}\prod_v|x|_v=1$ (\ml{NumberField\.prod\_abs\_eq\_one}). In the part of
+the proof studied here, \ml{NumberField\.InfinitePlace} indexes the archimedean data, the Fock spaces
 and the diagrams $\lambda_\tau$, one per complex place and with no multiplicity. The heights of the
-proof do not use the places of a number field at all. A height bound (\lean{HeightLe}) asks for
+proof do not use the places of a number field at all. A height bound (\tc{TauCeti\.PrimePadicIso\.HeightLe}) asks for
 $|\sigma(H)|\le e^\alpha$ for every automorphism $\sigma$ of $\mathbb C$ and
 $|\iota(Hy_\iota)|_\ell\le\ell^{h_\ell}$ for every isomorphism $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$,
 at the cost $\alpha+\sum_\ell h_\ell\log\ell$: a supremum over the conjugates rather than a product over
 the places, with unsquared absolute values, each prime counted once, and no local degrees. The product
 formula enters only over $\mathbb Q$, for the norm of $H$ from $\mathbb Q(H)$, where the degree
-$[\mathbb Q(H):\mathbb Q]$ multiplies every term and cancels (\lean{HeightLe.nonneg\_of\_one}). This is the
+$[\mathbb Q(H):\mathbb Q]$ multiplies every term and cancels (\tc{TauCeti\.PrimePadicIso\.HeightLe\.nonneg\_of\_one}). This is the
 absolute, degree-normalised height: grouping the conjugates of $H$ by place weights a place $v$ of
 $K=\mathbb Q(H)$ by its local degree $[K_v:\mathbb Q_p]$, which turns $|\cdot|_\iota$ into Tate's
 $|\cdot|_v$ (a complex place being counted through its two conjugate embeddings), up to the global
@@ -800,7 +824,7 @@ $\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$ over the unramified characters of 
 The normalisation does not make the estimates sharper:
 \begin{itemize}
 \item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
-over all places is already $1$. The proof's height budget (\lean{HeightLe}) is a sum of place-by-place
+over all places is already $1$. The proof's height budget (\tc{TauCeti\.PrimePadicIso\.HeightLe}) is a sum of place-by-place
 excesses, and it already optimises over a free scalar normalisation. Rescalings that do not depend on
 the twist cancel in the ratios the proof uses.
 \item \emph{Unit-modulus phases are invisible.} Every quantity bounded is a Gram determinant or a
@@ -903,7 +927,7 @@ height $h<\ell(\mu)$ does not give a multiple of $v_\mu$ (exact arithmetic).
 
 \subsection*{Arithmetic}
 Only the primes up to the largest hook length divide $\mathrm{hk}$, hence only those primes occur in the
-denominators of the dual bases of \lean{Dual.lean}.
+denominators of the dual bases of \crh{src\slash{}Lib\slash{}GLn\slash{}Dual.lean}.
 
 \section{Complements at the finite places}\label{app:finite}
 
@@ -1018,12 +1042,12 @@ $\psi_n(p_n)=1/(1-q^n)$,
 Most arguments about a partition $\lambda$ are recursions, and two kinds are natural. The first strips
 a row (or a column): Jacobi--Trudi determinants, the row-length encoding of Young diagrams, the
 branching $U(N-1)\subset U(N)$, and the proof of Theorem~\ref{thm:main} in the formalization
-(\lean{fischer\_hwv\_eq\_hookProd}), by structural recursion on the number of rows and then on the
+(\hrh{HookRH\.Fock\.fischer\_hwv\_eq\_hookProd}), by structural recursion on the number of rows and then on the
 number of full columns. The second strips the outer hook $(a_1\mid b_1)$ and recurses on the diagram
 inside it, decreasing the Durfee rank by one: Frobenius coordinates, the Giambelli formula, the Durfee
-decomposition $H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\lean{hookProd\_eq\_durfee}), and the
+decomposition $H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\hrh{HookRH\.hookProd\_eq\_durfee}), and the
 bounds of Section~\ref{sec:bounds} by the Durfee rank and the first arm and leg
-(\lean{hookProd\_le\_durfee}). The two differ in what they preserve. Transposition $\lambda\mapsto\lambda'$
+(\hrh{HookRH\.hookProd\_le\_durfee}). The two differ in what they preserve. Transposition $\lambda\mapsto\lambda'$
 exchanges a recursion on rows with a recursion on columns, so a statement proved by rows must be
 proved again, or transported, for columns; it fixes the Durfee rank and only exchanges arms and legs, so
 a statement proved by peeling hooks is symmetric by construction. The hard wall of the introduction is
@@ -1037,7 +1061,7 @@ In Lean the two recursions are of different kinds. Stripping the first row of a 
 structural recursion, which the kernel evaluates. Peeling the outer hook produces the list of the
 remaining rows shortened by one, which is not a sublist, so the definition needs a measure that
 decreases, given by \lean{termination\_by}, and is compiled to well-founded recursion
-(\lean{HookRH/Recursion.lean}; Lean):
+(\hrh{HookRH\slash{}Recursion.lean}; Lean):
 \begin{verbatim}
 def frobenius : List Nat -> List (Nat x Nat)
   | [] => []
@@ -1056,7 +1080,7 @@ same number computed from the Frobenius coordinates is not, and has to be obtain
 lemmas (\lean{simp}) or by the compiler (\lean{native\_decide}, which trusts the compiled code). Proofs
 about it go through functional induction on the measure rather than through the inductive type.
 
-The same separation appears in the core library. \lean{Nat.gcd} is defined by Euclid's algorithm with
+The same separation appears in the core library. \core{Nat\.gcd} is defined by Euclid's algorithm with
 \lean{termination\_by m}, as ``the logical model'', and is overridden by an arbitrary-precision
 implementation both in the kernel and in the compiler (\lean{@[extern "lean\_nat\_gcd"]}). Other
 algorithms (binary gcd, subtractive Euclid) are equally valid mathematically; one was chosen as the
@@ -1065,15 +1089,15 @@ definition, the others become theorems, and the efficient one is not a definitio
 \subsection*{Conventions chosen by the libraries}
 The same partition can be encoded by its rows or by its columns, and a library has to choose. Mathlib
 chooses the rows. Its Young diagrams are drawn in English notation, their canonical encoding is the
-list of row lengths (\lean{YoungDiagram.equivListRowLens}), and its semistandard tableaux are weakly
+list of row lengths (\ml{YoungDiagram\.equivListRowLens}), and its semistandard tableaux are weakly
 increasing along the rows and strictly increasing down the columns
-(\lean{SemistandardYoungTableau}); transposition is a separate order isomorphism
-(\lean{YoungDiagram.transposeOrderIso}). The GRH formalization chooses the opposite. Its diagrams are
-encoded by the number of columns of each height (\lean{colsMinus}, $\kappa_\tau(h)$), its highest-weight
+(\ml{SemistandardYoungTableau}); transposition is a separate order isomorphism
+(\ml{YoungDiagram\.transposeOrderIso}). The GRH formalization chooses the opposite. Its diagrams are
+encoded by the number of columns of each height (\crh{New\.DescentPair\.colsMinus}, $\kappa_\tau(h)$), its highest-weight
 vectors are products of leading minors, one per column, and the basis tensors it counts are column
 fillings, strictly increasing along the columns with no condition along the rows
-(\lean{ColumnFilling}); Hook-RH translates between the two by $\lambda_i=\sum_{i<h<N}\kappa(h)$
-(\lean{rowLen}). This is natural for the representation theory (a column of height $h$ is
+(\crh{New\.ColumnFilling}); Hook-RH translates between the two by $\lambda_i=\sum_{i<h<N}\kappa(h)$
+(\hrh{HookRH\.rowLen}). This is natural for the representation theory (a column of height $h$ is
 $\Lambda^h$ of the standard representation, a minor), and it is why the proof's bound on column
 fillings is $(t+1)^L$ rather than a dimension of a representation. At the finite places Tate's
 normalisation exchanges $h_n$ and $e_n$ and so transposes the diagrams (Section~\ref{sec:finite}):
@@ -1106,7 +1130,7 @@ decomposition, the Giambelli form and the Durfee bounds came afterwards, when th
 was asked. One valid goal is therefore to re-engineer the algorithms that combine analytic and
 arithmetic arguments in the light of normalisations that treat all places alike: Tate's self-dual local
 measures and product one; Arakelov's view of the archimedean places as fibres of an arithmetic
-surface, in which a height such as the budget of \lean{HeightLe} is an arithmetic degree \cite{Ar}; and
+surface, in which a height such as the budget of \tc{TauCeti\.PrimePadicIso\.HeightLe} is an arithmetic degree \cite{Ar}; and
 the condensed framework of Clausen and Scholze, which treats archimedean and non-archimedean analysis
 in one language \cite{CS}. Whether a recursion that respects these symmetries is also the one that
 computes best, or that a model finds first, is an open question, and the examples above suggest that
@@ -1115,8 +1139,9 @@ the answer depends as much on the libraries as on the mathematics.
 \section*{Formalization}
 
 A (currently partial) formalization of the results of this note is available at
-\url{https://github.com/DataDotFoundation/Hook-RH/}. All file paths and declaration names of the GRH
-formalization refer to commit \texttt{1bdf7c87\allowbreak d73f19f6\allowbreak bea0143f\allowbreak 94fce770\allowbreak 1e342d29} of
+\url{https://github.com/DataDotFoundation/Hook-RH/}; its declarations are cited as
+\hrh{$\langle$name$\rangle$}, and the version of this paper should be read against the Hook-RH commit
+that builds it. The references \crh{$\langle$name$\rangle$} are to commit \texttt{1bdf7c87\allowbreak d73f19f6\allowbreak bea0143f\allowbreak 94fce770\allowbreak 1e342d29} of
 \nolinkurl{leanprover-community/riemann-hypothesis}. The table of Section~\ref{sec:intro} records, for each
 quantity of this part of the proof, what is formalized, what is checked in exact arithmetic, and what is
 open.

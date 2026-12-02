@@ -10,6 +10,12 @@ lower order terms come out of Giambelli identities, which interleave factors at 
 finite places. Aided by Lean, the paper rewrites a condensed version of the most mysterious parts of the
 GRH proof respecting those symmetries, with a more precise accounting of the bounds involved.
 
+**Referring to declarations.** The paper writes `condensed-rh:<name>` for a fully qualified declaration
+(or `condensed-rh:src/...` for a file) in the pinned condensed proof, `leanprover-community/riemann-hypothesis`
+at commit `1bdf7c8`, and `hook-rh:<name>` for declarations that appear only in this repository; dependencies
+are `mathlib:`, `tauceti:` and `lean:` (core), at the versions in `lake-manifest.json`. An explicit commit
+can be added after the prefix, as in `condensed-rh@1bdf7c8:New.Rows.hookNumberMinus_le`.
+
 The motivation for the Giambelli expressions is that they make lower order terms appear naturally,
 as in the inspiration below: there each lower order term is a determinant whose size is set by a small
 deviation from the leading shape. The GRH proof keeps only leading terms and bounds them; the aim here
