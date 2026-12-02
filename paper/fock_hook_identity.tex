@@ -274,7 +274,7 @@ In Lean the two recursions are of different kinds. Stripping the first row of a 
 structural recursion, which the kernel evaluates. Peeling the outer hook produces the list of the
 remaining rows shortened by one, which is not a sublist, so the definition needs a measure that
 decreases, given by \lean{termination\_by}, and is compiled to well-founded recursion
-(\hrh{HookRH\slash{}Recursion.lean}; Lean):
+(\hrh{HookRH\slash{}Layers\slash{}Recursion.lean}; Lean):
 \begin{verbatim}
 def frobenius : List Nat -> List (Nat x Nat)
   | [] => []
@@ -777,7 +777,7 @@ rank, carry the size.
 The last step of the proof bounds every fixed polynomial in the parameters by $x^{999}$ at once
 (\crh{New\.Data\.le\_of\_hasLogBound}), so these gains show only once that exponent is made explicit, estimate by
 estimate. The exponent is used three times, with the sizes $f\approx x^{11}$, $r,t\approx x^5$,
-$\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data (\hrh{HookRH\slash{}ExplicitExponents.lean}; Lean).
+$\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data (\hrh{HookRH\slash{}Rewrite\slash{}Bounds\slash{}ExplicitExponents.lean}; Lean).
 
 \medskip
 \noindent{\small\begin{tabular}{@{}P{0.3\textwidth}P{0.28\textwidth}P{0.36\textwidth}@{}}
@@ -975,7 +975,9 @@ Fock moments at a finite place & not used & conjectural formula & exact arithmet
 \section*{Formalization}
 
 A (currently partial) formalization of the results of this note is available at
-\url{https://github.com/DataDotFoundation/Hook-RH/}; its declarations are cited as
+\url{https://github.com/DataDotFoundation/Hook-RH/}. Its modules follow the structure of the paper:
+\lean{HookRH.Layers} for Section~\ref{sec:layers}, \lean{HookRH.Rewrite} for Section~\ref{sec:rewrite},
+with one folder per subsection, and \lean{HookRH.Appendix} for the appendices. Its declarations are cited as
 \hrh{$\langle$name$\rangle$}, and the version of this paper should be read against the Hook-RH commit
 that builds it. The references \crh{$\langle$name$\rangle$} are to commit \texttt{1bdf7c87\allowbreak d73f19f6\allowbreak bea0143f\allowbreak 94fce770\allowbreak 1e342d29} of
 \nolinkurl{leanprover-community/riemann-hypothesis}. The table of Appendix~\ref{app:status} records, for each

@@ -1,64 +1,17 @@
-import HookRH.Fock.Basic
-import HookRH.Fock.Cayley
-import HookRH.Fock.CayleyConst
-import HookRH.Fock.HookIdentity
-import HookRH.Tableaux.Hooks
-import HookRH.ColourSplit
-import HookRH.Bridge
-import HookRH.RelativeFock
-import HookRH.RelativeFockBridge
-import HookRH.Places
-import HookRH.Radial
-import HookRH.CentredScaling
-import HookRH.CentredAdelicSum
-import HookRH.CentredFock
-import HookRH.CentredWeil
-import HookRH.CentredJets
-import HookRH.CentredWeights
-import HookRH.StaircaseColumns
-import HookRH.CentredIntegrated
-import HookRH.CentredTwists
-import HookRH.CentredEstimates
-import HookRH.CentredKernel
-import HookRH.CentredThetaSum
-import HookRH.CentredGRHData
-import HookRH.GramPlaces
-import HookRH.LiftCostPlaces
-import HookRH.DirectionPlaces
-import HookRH.HeckeRatioPlaces
-import HookRH.OneRowHooks
-import HookRH.UpperBoundPlaces
-import HookRH.RelativeDirection
-import HookRH.RelativeLift
-import HookRH.FrameConstant
-import HookRH.Tableaux.JacobiTrudi
-import HookRH.Tableaux.QHooks
-import HookRH.GreenDegree
-import HookRH.HallIdentity
-import HookRH.Tableaux.Cauchy
-import HookRH.Tableaux.Durfee
-import HookRH.Tableaux.DurfeeBounds
-import HookRH.Tableaux.Giambelli
-import HookRH.Tableaux.QJacobiTrudi
-import HookRH.Tableaux.HookBounds
-import HookRH.Tableaux.QGiambelli
-import HookRH.HallJacobiTrudi
-import HookRH.HallGiambelli
-import HookRH.Tableaux.GiambelliRing
-import HookRH.HallGiambelliIdentity
-import HookRH.LabelSpecialize
-import HookRH.HallPowerSums
-import HookRH.TateNormalization
-import HookRH.TateGaussian
-import HookRH.ExactChain
-import HookRH.IndexExponent
-import HookRH.ExactExponent
-import HookRH.NormPow
-import HookRH.ExactExchange
-import HookRH.ExactTriangle
-import HookRH.ExactE
-import HookRH.ExactFinal
-import HookRH.ExactBoxes
-import HookRH.ExplicitExponents
-import HookRH.DurfeeStaircase
-import HookRH.Recursion
+import HookRH.Layers
+import HookRH.Rewrite
+import HookRH.Appendix
+import HookRH.Complements
+
+/-!
+# Hook-RH
+
+The Lean companion of *Symmetries across places in the Lean proof of GRH*, organised as the paper:
+
+* `HookRH.Layers` — §2, two layers of normalisation (across places; recursion);
+* `HookRH.Rewrite` — §4, the formalized rewrite of parts of the condensed proof;
+* `HookRH.Appendix` — the appendices;
+* `HookRH.Complements` — the complements (`paper/complements.tex`).
+
+`HookRH.Audit` prints the axioms of the main results.
+-/
