@@ -37,6 +37,7 @@ import HookRH.GreenDegree
 import HookRH.HallIdentity
 import HookRH.Tableaux.Cauchy
 import HookRH.Tableaux.Durfee
+import HookRH.Tableaux.DurfeeBounds
 import HookRH.Tableaux.Giambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.HookBounds
@@ -59,3 +60,4 @@ import HookRH.ExactE
 import HookRH.ExactFinal
 import HookRH.ExactBoxes
 import HookRH.ExplicitExponents
+import HookRH.DurfeeStaircase

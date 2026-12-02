@@ -112,7 +112,20 @@ height $q$: at each place
 (\lean{boxes\_colsMinus\_eq}, \lean{boxes\_colsMinus\_le}), so the true size $f|\mu^-_j|$ is smaller
 than $L$ by a factor of at least $2t^2/q^2=50r^2/q^2$ (\lean{two\_mul\_sq\_t\_mul\_boxes\_le}), where
 $q<m<r/100$. Accordingly $\mathrm{hk}(\mu^-_j)\le(q\Delta+t)^{f\Delta q^2/2}$
-(\lean{hookNumberMinus\_le\_staircase}), against $(L^L)^3$. The last step of the proof bounds every fixed
+(\lean{hookNumberMinus\_le\_staircase}), against $(L^L)^3$. The same bound comes from the Durfee
+rank $d$ and the first arm and leg $a_1=\nu_0-1$, $b_1=\ell-1$ alone: every hook is at most the
+corner hook $a_1+b_1+1$, and the diagram is covered by its first $d$ rows and $d$ columns, so
+$|\nu|\le d(a_1+b_1+2-d)\le\ell\,\nu_0$ and
+\[
+H(\nu)\le(a_1+b_1+1)^{d(a_1+b_1+2-d)}
+\]
+(\lean{sum\_le\_durfee}, \lean{hookProd\_le\_durfee}), the crude counterpart of the exact Durfee
+decomposition $H(\nu)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\lean{hookProd\_eq\_durfee}). For
+$\mu^-_j$, $d\le\ell\le q$ and $\nu_0\le q\Delta$, so $\mathrm{hk}(\mu^-_j)\le(q\Delta+q)^{fq^2\Delta}$
+(\lean{hookNumberMinus\_le\_durfee}): the base drops from $L\approx x^{61}$ to $q\Delta+q\approx
+x^{40.5}$, and the exponent is within a factor $2$ of the exact size, a staircase not being a fat
+hook. The gain over the number of boxes is largest for diagrams with many rows and many columns
+but a small Durfee square, such as the perturbations of~\cite{DeL}. The last step of the proof bounds every fixed
 polynomial in the parameters by $x^{999}$ at once (\lean{le\_of\_hasLogBound}), so the gain shows
 only once that exponent is made explicit estimate by estimate. We do this for the three uses of
 $x^{999}$ (\lean{ExplicitExponents.lean}), with the sizes $f\approx x^{11}$, $r,t\approx x^5$,

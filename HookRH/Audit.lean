@@ -8,6 +8,7 @@ import HookRH.ExactChain
 import HookRH.ExactFinal
 import HookRH.ExactBoxes
 import HookRH.ExplicitExponents
+import HookRH.DurfeeStaircase
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -223,3 +224,8 @@ import HookRH.Radial
 #print axioms HookRH.ExplicitExponents.card_prod_mul_card_tightFrameIndex_mul_sq_le_54
 #print axioms HookRH.ExplicitExponents.isNegligible_twistError_49
 #print axioms HookRH.ExplicitExponents.sum_twistError_mul_log_le_x₁
+#print axioms HookRH.sum_le_durfee
+#print axioms HookRH.durfee_mul_le_len_mul
+#print axioms HookRH.hookProd_le_durfee
+#print axioms HookRH.DurfeeStaircase.hookNumberMinus_le_durfee
+#print axioms HookRH.DurfeeStaircase.hookNumberMinus_le_exp_x54_durfee
