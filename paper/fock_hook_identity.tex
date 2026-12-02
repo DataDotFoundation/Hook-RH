@@ -180,7 +180,7 @@ The conventions of Mathlib work against a symmetric treatment of the places, and
 and of the proof makes them costly to change. The clearest instance is the unit group
 (\ml{NumberField\.Units}), although the part of the proof studied here does not use it. By the product
 formula the units lie in the hyperplane $\sum_w\mathrm{mult}(w)\log w(x)=0$ of $\mathbb R^{\{w\mid\infty\}}$,
-which is the symmetric home of the unit lattice and is the centring of the next subsection. Mathlib
+which is the symmetric home of the unit lattice and is the centring below. Mathlib
 instead projects to the coordinate space $\{w\ne w_0\}\to\mathbb R$ (\ml{NumberField\.Units\.dirichletUnitTheorem\.logSpace}), dropping a
 distinguished place $w_0$, chosen arbitrarily by \core{Nonempty\.some}, and
 defines the regulator as the covolume of the unit lattice there (\ml{NumberField\.Units\.regulator}). The symmetric form
@@ -193,14 +193,27 @@ Dirichlet's unit theorem; we work around it, as we do for the measures, by stati
 versions alongside.
 \end{remark}
 
-\subsubsection*{Product one at the infinite places}
-Let $f$ be the number of infinite places $v$, and let $x=(x_v)_v$ be logarithmic sizes, one per place.
-Remove their common scale:
+\subsubsection*{Centring at the infinite places}
+Tate's constraint is the product formula over all places, $\prod_v|x|_v=1$ for $x\in K^\times$, and the
+ideles split as $J=J^1\times\mathbb R_{>0}$, norm-one ideles times a scale. The splitting needs a section
+of the norm, and the usual one puts the scale at a single archimedean place, which is the asymmetric
+choice of Mathlib's unit lattice. The symmetric section spreads the scale over the infinite places in
+proportion to their local degrees $n_v=[K_v:\mathbb R]$. On logarithmic sizes $x=(x_v)_v$, one per
+infinite place, it removes the common scale:
 \[
-\tilde x_v=x_v-\frac1f\sum_w x_w,\qquad \sum_v\tilde x_v=0,\qquad \prod_v e^{\tilde x_v}=1 .
+\tilde x_v=x_v-\frac{n_v}{n}\sum_w x_w,\qquad \sum_v\tilde x_v=0,\qquad \prod_v e^{\tilde x_v}=1,
+\qquad n=\sum_w n_w .
 \]
-The norm-one coordinates $e^{\tilde x_v}$ are unchanged by a common translation $x_v\mapsto x_v+c$. In
-this part of the proof:
+The fields of the proof are CM, so every infinite place is complex, $n_v=2$, and the weights are all
+$1/f$, $f$ the number of infinite places. The norm-one coordinates $e^{\tilde x_v}$ are unchanged by a
+common translation $x_v\mapsto x_v+c$. This is the archimedean part of Tate's picture, not his product
+formula: it is a theorem for units, whose finite absolute values are $1$, and a free choice for quantities
+that live only at the infinite places, which are those of this subsection. Where the proof uses product
+one across finite and infinite places together, it does so elsewhere: in the normalisation of the target
+forms by $c_B$, which moves budget between the archimedean and the $\ell$-adic places
+(Appendix~\ref{app:skeleton}), and in the exact ratio of chain determinants, where the powers of
+$\mathrm{Nm}\,Q$ produced at the finite places of the twist cancel, leaving only local Euler factors
+(Section~\ref{sec:gram}). For the quantities of the auxiliary forms:
 \begin{itemize}
 \item the Fock space of all the infinite places is a product of identical one-place Fock spaces, and
 the normalising constant $\mathrm{hk}$ of the auxiliary forms is a product of local hook products
