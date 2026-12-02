@@ -1,6 +1,7 @@
 % Draft. Compile with xelatex or lualatex.
 \documentclass[11pt]{amsart}
-\usepackage{amssymb,mathtools}
+\usepackage{amssymb,mathtools,array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage[no-math]{fontspec}
 \usepackage[hidelinks]{hyperref}
 
@@ -15,8 +16,9 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\F}[2]{\langle #1,#2\rangle_{F}}
-\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\lean}[1]{{\ttfamily\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
 \DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{3em}
 
 \title[Symmetries across places in the Lean proof of GRH]{Symmetries across places in the Lean proof
 of GRH:\\ normalisation, Giambelli identities and explicit bounds}
@@ -119,8 +121,11 @@ conventions of the formalization (Appendix~\ref{app:places}), a conjectural rela
 (Appendix~\ref{app:formal}).
 
 \subsection*{What the proof bounds, and what is computed here}
+The table lists the quantities of this part of the proof, how the proof uses them, and what is known
+exactly.
+
 \medskip
-\noindent{\small\begin{tabular}{p{0.24\textwidth}p{0.2\textwidth}p{0.3\textwidth}p{0.14\textwidth}}
+\noindent{\small\begin{tabular}{@{}P{0.22\textwidth}P{0.18\textwidth}P{0.36\textwidth}P{0.16\textwidth}@{}}
 \hline
 quantity & use in the proof & exact form here & status\\\hline
 hook number $\mathrm{hk}(\kappa,N)$ & $\mathrm{hk}>0$, $\mathrm{hk}\le e^{x^{999}}$ & $\prod_\tau H(\lambda_\tau)$; for $\mu^-_j$ a pure power, a Barnes-type ratio, and a Giambelli form of the type of \cite{DeL}; $\mathrm{hk}\le e^{x^{54}}$ & Lean; the Giambelli form in exact arithmetic\\
@@ -469,10 +474,10 @@ a product of local Euler factors (Lean). This is the specialisation of a product
 Schur class. Define the power-sum classes through the hooks, by the Murnaghan--Nakayama rule for a single
 border strip, $p_n=\sum_{a+b+1=n}(-1)^b s_{(a\mid b)}$. Cauchy's $q$-binomial theorem gives
 $\psi^T(p_n)=(-1)^{n-1}/(1-q^{-n})$, the local factor $(1-q^{-s})^{-1}$ at $s=n$ up to sign. Hence
-\[
-\psi^T_r(\Xi_c)=\prod_{P\mid c}(-1)^{\deg P-1}\psi^T(p_{\deg P})
-=\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^{b+\deg P-1}\,\psi^T\bigl(s_{(a\mid b)}\bigr):
-\]
+\begin{align*}
+\psi^T_r(\Xi_c)&=\prod_{P\mid c}(-1)^{\deg P-1}\psi^T(p_{\deg P})\\
+&=\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^{b+\deg P-1}\,\psi^T\bigl(s_{(a\mid b)}\bigr):
+\end{align*}
 the identity coefficient that the proof bounds for its good-form idempotents is a product of local Euler
 factors, each an alternating sum over hooks. That $\Xi_c=\prod_{P\mid c}(-1)^{\deg P-1}p_{\deg P}$ as class
 functions (Green's characteristic map) is not formalized; only the specialisations are compared.
@@ -598,7 +603,7 @@ estimate. The exponent is used three times, with the sizes $f\approx x^{11}$, $r
 $\Delta\approx x^{40}$, $m\approx x^{1/2}$ of the data (\lean{ExplicitExponents.lean}; Lean).
 
 \medskip
-\noindent{\small\begin{tabular}{p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}}
+\noindent{\small\begin{tabular}{@{}P{0.3\textwidth}P{0.28\textwidth}P{0.36\textwidth}@{}}
 \hline
 use of $x^{999}$ & with the proof's bounds & with the staircase\\\hline
 hook number of $\mu^-_j$ & $3L^2\le x^{123}$ & $\mathrm{hk}\le e^{x^{54}}$\\
@@ -684,11 +689,11 @@ whose beta-numbers form the progression $B+g u$, $u<q$. At each complex place ta
 independent entries of Tate's Gaussian law $\mu_T$, and weight the product measure by
 $\prod_v|P_q(Z_v)|^2$. The radial coordinates are the squared diagonal entries $r_{u,v}$ of the $QR$
 factor of $Z_v$; their logarithms are centred across places, not across $u$. The proposal is that, for
-the weighted measure,
+the weighted measure and with $a_u=B+1+g u$,
 \[
 \frac{\displaystyle\int\prod_v|P_q(Z_v)|^2\;\exp\Bigl(\sum_{u,v}\tilde\eta_{u,v}\log r_{u,v}\Bigr)d\mu}
 {\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
-=\prod_{u<q}\prod_v\frac{\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})}{\zeta_{\mathbb C}(a_u)},\qquad a_u=B+1+g u .
+=\prod_{u<q}\prod_v\frac{\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})}{\zeta_{\mathbb C}(a_u)} .
 \]
 The right-hand side does not see the normalisation of the Gaussian: the factors $(2\pi)^{-\tilde\eta}$
 cancel since the exponents are centred, so it is also $\prod\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. In
@@ -743,7 +748,7 @@ $f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
 The same integer $\mathrm{hk}(\lambda)=\|v_\lambda\|^2$ has the following equivalent descriptions.
 
 \medskip
-\noindent\begin{tabular}{p{0.25\textwidth}p{0.68\textwidth}}
+\noindent\begin{tabular}{@{}P{0.25\textwidth}P{0.7\textwidth}@{}}
 \hline
 Reading & $\mathrm{hk}(\lambda)$ equals\\\hline
 Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$\\
@@ -771,8 +776,11 @@ the uniqueness step is the representation-theoretic reading, and the constant is
 combinatorial reading.
 
 \subsection*{The proof}
-(i) \emph{Places.} The blocks use disjoint variables, so $\F{\prod_\tau p_\tau}{\prod_\tau p_\tau}
-=\prod_\tau\F{p_\tau}{p_\tau}$. (ii) \emph{One square matrix.} The Fischer pairing is invariant under
+(i) \emph{Places.} The blocks use disjoint variables, so
+\[
+\F{\textstyle\prod_\tau p_\tau}{\textstyle\prod_\tau p_\tau}=\prod_\tau\F{p_\tau}{p_\tau}.
+\]
+(ii) \emph{One square matrix.} The Fischer pairing is invariant under
 injective renaming of variables; a diagram with $\ell(\lambda)<n$ only uses the top-left $\ell\times\ell$
 block, and $H$ ignores empty rows. Theorem~\ref{thm:main} then follows by induction on columns from the
 next proposition, since adding a full first column to $\mu$ multiplies $H$ by $\prod_i(\mu_i+n-i)$.
@@ -838,7 +846,10 @@ $q$-analogue of Frobenius's identity (Lean).
 The identity $s_\nu=\det[s_{(s_i\mid t_j)}]_{i,j<d}$ of Section~\ref{sec:finite} is proved as follows. Over any commutative ring and for any sequence $h$ with $h_0=1$, multiplying the Jacobi--Trudi matrix by
 the unitriangular Toeplitz matrix of the dual sequence $\varepsilon$ turns the rows below the Durfee
 square into unit vectors, at columns that together with the leg coordinates $t_j$ partition the
-columns; what remains is the $d\times d$ determinant of $G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m}$,
+columns; what remains is the $d\times d$ determinant of
+\[
+G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m},
+\]
 and for a hook it is a single entry, so $G(s_i+1,t_j)=(-1)^{t_j}s_{(s_i\mid t_j)}$. This gives the identity
 up to a global sign, which is $+1$ because both sides have the same nonzero specialisation.
 
@@ -872,10 +883,10 @@ infinite places in shape (Giambelli, Cauchy kernel), not as the same formula.
 
 The formalization works in the normalisation in which the algebra is exact; the statements of the main
 text in Tate's normalisation follow from these by characters of the degree,
-\[
-\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P},\qquad \psi^T_n=(-q)^n\psi_n,\qquad
-\zeta_{\mathbb C}(a+1)=a!/(2\pi)^a .
-\]
+\begin{gather*}
+\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P},\\
+\psi^T_n=(-q)^n\psi_n,\qquad \zeta_{\mathbb C}(a+1)=a!/(2\pi)^a .
+\end{gather*}
 
 \subsection*{At the archimedean places}
 On polynomials with real coefficients,
@@ -888,11 +899,11 @@ a moment identity for the complex Ginibre ensemble,
 whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$, and the relative moments of
 Appendix~\ref{app:relative} are the ratios $\prod_{u,v}\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. The archimedean
 term of the direction amount is, as in the GRH formalization,
-\[
-\delta_\infty=\sum_\tau\bigl(\log\kappa_\tau!+\kappa_\tau\log(M/\Omega)\bigr)
-=f\bigl(\log\Gamma(\bar\kappa+1)+\bar\kappa\log(M/\Omega)\bigr)
+\begin{align*}
+\delta_\infty&=\sum_\tau\bigl(\log\kappa_\tau!+\kappa_\tau\log(M/\Omega)\bigr)\\
+&=f\bigl(\log\Gamma(\bar\kappa+1)+\bar\kappa\log(M/\Omega)\bigr)
 +\sum_\tau\log\frac{\Gamma(\bar\kappa+1+\tilde\kappa_\tau)}{\Gamma(\bar\kappa+1)} .
-\]
+\end{align*}
 
 \subsection*{At the finite places}
 Since the value at the identity of a product of class functions of degrees $a$ and $b$ is
@@ -901,11 +912,11 @@ multiplicative only up to $q^{ab}$. Dividing instead by $(q;q)_n=\prod_{m\le n}(
 part of $|GL_n(\mathbb F_q)|$ up to sign, makes $\psi_n(f)=f(1_n)/(q;q)_n$ exactly multiplicative, in base
 $q$; Tate's $\psi^T_n=(-q)^n\psi_n$ is the same up to a character of the degree. In this base, with
 $H'_q(\nu)=\prod_\square(q^{h(\square)}-1)$ and $H_q(\nu)=\prod_\square(1-q^{h(\square)})$,
-\[
-H'_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(q^m-1)}\Bigr]_{i,k<N}=q^{E},\qquad
+\begin{gather*}
+H'_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(q^m-1)}\Bigr]_{i,k<N}=q^{E},\\
 H_q(\nu)\cdot\det\Bigl[\frac{1}{(q;q)_{s_i}\,(q;q)_{t_j}\,(1-q^{1+s_i+t_j})}\Bigr]_{i,j<d}
 =q^{\sum_{i<j}(s_j+t_j+1)}.
-\]
+\end{gather*}
 The specialisation $\psi_n$ sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, and
 \[
 \psi_{|\nu|}(s_\nu)\cdot H_q(\nu)=q^{n(\nu)},\qquad\text{that is}\qquad
@@ -931,8 +942,8 @@ $\psi_n(p_n)=1/(1-q^n)$,
 
 A (currently partial) formalization of the results of this note is available at
 \url{https://github.com/DataDotFoundation/Hook-RH/}. All file paths and declaration names of the GRH
-formalization refer to commit \texttt{1bdf7c87d73f19f6bea0143f94fce7701e342d29} of
-\texttt{leanprover-community/riemann-hypothesis}. The table of Section~\ref{sec:intro} records, for each
+formalization refer to commit \texttt{1bdf7c87\allowbreak d73f19f6\allowbreak bea0143f\allowbreak 94fce770\allowbreak 1e342d29} of
+\nolinkurl{leanprover-community/riemann-hypothesis}. The table of Section~\ref{sec:intro} records, for each
 quantity of this part of the proof, what is formalized, what is checked in exact arithmetic, and what is
 open.
 
