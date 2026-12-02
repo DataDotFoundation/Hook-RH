@@ -4,6 +4,7 @@
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage[no-math]{fontspec}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -241,7 +242,56 @@ are the same at every place.
 \subsection{The computational layer: recursion}\label{sec:recursion}
 
 \subsubsection*{Two recursions on partitions}
-Most arguments about a partition $\lambda$ are recursions, and two kinds are natural. The first strips
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+% rows
+\begin{scope}
+  \foreach \r/\l in {0/5,1/4,2/2,3/1} {
+    \foreach \c in {1,...,\l} {\draw (\c-1,-\r) rectangle (\c,-\r-1);}
+    \node[anchor=west] at (5.2,-\r-0.5) {$\l$};}
+  \node at (2.5,-5.2) {rows $(5,4,2,1)$};
+\end{scope}
+% columns
+\begin{scope}[shift={(7.5,0)}]
+  \foreach \r/\l in {0/5,1/4,2/2,3/1} {\foreach \c in {1,...,\l} {\draw (\c-1,-\r) rectangle (\c,-\r-1);}}
+  \foreach \c/\h in {0/4,1/3,2/2,3/2,4/1} {\node at (\c+0.5,-4.5) {$\h$};}
+  \node at (2.5,-5.2) {columns $(4,3,2,2,1)$};
+  \node at (2.5,-6) {$\kappa(1),\dots,\kappa(4)=1,2,1,1$};
+\end{scope}
+% Frobenius coordinates
+\begin{scope}[shift={(15,0)}]
+  \foreach \c in {1,...,4} {\fill[blue!25] (\c,0) rectangle (\c+1,-1);}
+  \foreach \c in {2,...,3} {\fill[blue!25] (\c,-1) rectangle (\c+1,-2);}
+  \foreach \r in {1,...,3} {\fill[red!25] (0,-\r) rectangle (1,-\r-1);}
+  \fill[red!25] (1,-2) rectangle (2,-3);
+  \fill[gray!45] (0,0) rectangle (1,-1); \fill[gray!45] (1,-1) rectangle (2,-2);
+  \foreach \r/\l in {0/5,1/4,2/2,3/1} {\foreach \c in {1,...,\l} {\draw (\c-1,-\r) rectangle (\c,-\r-1);}}
+  \node at (2.5,-5.2) {$(a\mid b)=(4,2\mid 3,1)$};
+  \node at (2.5,-6) {arms {\color{blue!70!black}$a_i$}, legs {\color{red!70!black}$b_i$}};
+\end{scope}
+% Durfee square
+\begin{scope}[shift={(22.5,0)}]
+  \fill[gray!45] (0,0) rectangle (2,-2);
+  \foreach \r/\l in {0/5,1/4,2/2,3/1} {\foreach \c in {1,...,\l} {\draw (\c-1,-\r) rectangle (\c,-\r-1);}}
+  \draw[very thick] (0,0) rectangle (2,-2);
+  \node at (2.5,-5.2) {Durfee rank $d=2$};
+  \node at (2.5,-6) {$|\lambda|=12$};
+\end{scope}
+\end{tikzpicture}
+\caption{The partition $\lambda=(5,4,2,1)$, specified in four ways. By its rows, the encoding of
+Mathlib (\ml{YoungDiagram\.equivListRowLens}); by its columns, the transposed partition, or by the
+numbers $\kappa(h)$ of columns of each height $h$, the encoding of the condensed proof
+(\crh{New\.DescentPair\.colsMinus}); by its Frobenius coordinates, the arms $a_i=\lambda_i-i-1$ and
+legs $b_i=\lambda'_i-i-1$ of the diagonal boxes (shaded); and by its Durfee rank $d$, the side of the
+largest square in the diagram, with $|\lambda|=\sum_{i<d}(a_i+b_i+1)=8+4$. A recursion on rows strips the first row; a recursion on hooks strips the
+outer hook $(a_1\mid b_1)=(4\mid3)$, leaving $(2\mid1)$, and is unchanged by transposition, which only
+exchanges $a$ and $b$.}
+\label{fig:partition}
+\end{figure}
+
+Most arguments about a partition $\lambda$ are recursions, and two kinds are natural
+(Figure~\ref{fig:partition}). The first strips
 a row (or a column): Jacobi--Trudi determinants, the row-length encoding of Young diagrams, the
 branching $U(N-1)\subset U(N)$, and the proof of Theorem~\ref{thm:main} in the formalization
 (\hrh{HookRH\.Fock\.fischer\_hwv\_eq\_hookProd}), by structural recursion on the number of rows and then on the
