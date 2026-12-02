@@ -5,7 +5,10 @@ homogeneous structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich;
 
 This is not a new proof of the Riemann hypothesis. It works inside an existing Lean formalization of
 GRH for Dirichlet L-functions, which it does not modify: it computes exactly a constant that proof
-only bounds, and reorganises its archimedean data so that every infinite place looks the same.
+only bounds, and reorganises its archimedean data so that every infinite place looks the same. At
+the chosen finite places it builds the counterpart of the hook numbers in the Hall algebra of
+`GL_n(𝔽_q)`, Schur classes with the `q`-hook formula and Giambelli's identity, so that the
+determinantal expression of the hook numbers has the same shape at every place.
 
 The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
 ([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
@@ -43,7 +46,10 @@ The paper does not describe the formalization; it links here. This table maps it
 | §5 Proof: reductions, adjunction, raising operators, the constant as a count | proved, standard axioms only |
 | §5 Proof: uniqueness (`hwv_unique`) | proved, by Gaussian elimination (no analysis needed) |
 | §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized; the shape of `μ⁻_j` they rely on is proved (`StaircaseColumns.lean`) |
-| §7 The Gram matrix of the lifts, place by place: local bounds, product formula (Proposition), the same pattern for one lift, the direction amount over the places of `ℚ`, hook numbers at `∞` | proved, standard axioms only (`GramPlaces.lean`, `LiftCostPlaces.lean`, `DirectionPlaces.lean`, `HeckeRatioPlaces.lean`, `OneRowHooks.lean`) |
+| §7 The Gram matrix of the lifts, place by place: local bounds, product formula (Proposition), the same pattern for one lift, the direction amount over the places of `ℚ`, hook numbers at `∞` | proved, standard axioms only (`GramPlaces.lean`, `LiftCostPlaces.lean`, `DirectionPlaces.lean`, `HeckeRatioPlaces.lean`, `OneRowHooks.lean`, `UpperBoundPlaces.lean`, `FrameConstant.lean`) |
+| §7 The finite-place counterpart: Green degrees, `q`-Jacobi–Trudi and `q`-Giambelli identities, the Hall-algebra specialisation | proved, standard axioms only (`GreenDegree.lean`, `Tableaux/QJacobiTrudi.lean`, `Tableaux/QGiambelli.lean`, `HallIdentity.lean`, `HallJacobiTrudi.lean`) |
+| §7 Schur classes: `q`-hook formula, unipotent degree, Giambelli's identity `s_ν = det[s_{(s_i\|t_j)}]` in the Hall algebra | proved, standard axioms only (`HallGiambelli.lean`, `Tableaux/GiambelliRing.lean`, `HallGiambelliIdentity.lean`) |
+| §7 `s_ν` is the unipotent character of `ν` (Green's theorem); the good-form idempotents in terms of Schur classes | not formalized |
 
 ## Layout
 
@@ -275,9 +281,24 @@ has local Gram bounds at every place, with archimedean budget `n (main − m rem
 finite budget `2 d_T · indexBudget`, and Theorem C bounds the same two budgets from below: the main
 inequality is a two-sided bound on the local budget of one Gram determinant.
 
-Still to do in this direction: the local factors themselves, at the archimedean places the Rallis products whose
-normalisation is the hook numbers (`New/Determinant/Chain/NormOfChain.lean`), at the finite places
-the valuations controlled by the prime sums.
+At the chosen finite places the counterpart of the hook number is not a diagram of the GRH data but
+a class function. The good forms are cut out by idempotents of Green's characters, whose degrees are
+exact (`HookRH/GreenDegree.lean`). In the Hall algebra of class functions on all `GL_n(𝔽_q)` the
+specialisation `ψ_n(f) = f(1_n)/(q;q)_n` is multiplicative (`HookRH/HallIdentity.lean`), the
+`q`-analogue of `s_λ ↦ 1/H(λ)`. The Schur class `s_ν`, the Jacobi–Trudi determinant of trivial
+characters, satisfies the `q`-hook formula `ψ(s_ν) · ∏_□(1 − q^{h(□)}) = q^{n(ν)}` and has the degree
+of the unipotent character of `ν` (`HookRH/HallJacobiTrudi.lean`, `HookRH/HallGiambelli.lean`). It
+also satisfies Giambelli's identity `s_ν = det[s_{(s_i|t_j)}]`, and its specialisation is the
+`q`-Giambelli determinant with the multiplicative Cauchy kernel `1/(1 − q^{1+s_i+t_j})`, where at `∞`
+the hook number has the additive kernel `1/(1+s_i+t_j)` (`HookRH/HallGiambelliIdentity.lean`,
+`HookRH/Tableaux/QGiambelli.lean`, `HookRH/Tableaux/Giambelli.lean`). So the local combinatorics has
+the same determinantal shape at every place.
+
+Still to do in this direction: the local factors themselves, at the archimedean places the Rallis
+products whose normalisation is the hook numbers (`New/Determinant/Chain/NormOfChain.lean`), at the
+finite places the valuations controlled by the prime sums, and the link between the two finite-place
+pictures: that `s_ν` is the unipotent character of `ν` (Green's theorem), and how the idempotents of
+the good forms decompose on these characters.
 
 ## Axioms
 
@@ -285,7 +306,8 @@ Every result in `HookRH/Audit.lean`, including `fockHookStatement` and `hwv_uniq
 the standard axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no
 added axiom. What remains unformalized is listed in the table above: the relative moment identity
 (stated as a proposition), the tableaux corollary and the readings that need tableaux, Gaussian
-measures or representation theory, and the consequences of §6.
+measures or representation theory, the consequences of §6, and the identification of the Schur
+classes with unipotent characters (Green's theorem).
 
 ## Building
 

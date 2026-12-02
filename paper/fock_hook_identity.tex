@@ -39,7 +39,11 @@ $\mathrm{hk}(\kappa,N)$ is the product of the hook lengths of the Young diagrams
 encodes, and we derive closed forms for the hook numbers that occur in the proof. We also present
 the Gram matrix of the lifts, whose determinant the lower bound of the proof controls,
 homogeneously over all places: local bounds at the archimedean and the $\ell$-adic places, joined by
-the product formula, down to the hook numbers at the archimedean place. A (currently partial)
+the product formula, down to the hook numbers at the archimedean place. At the chosen finite places
+the counterpart of the hook number is a Schur class in the Hall algebra of $GL_n(\mathbb F_q)$: its
+degree is given by the $q$-hook formula, and it satisfies Giambelli's identity, so the determinantal
+expression of the hook numbers in Frobenius coordinates has the same shape at every place, with the
+multiplicative Cauchy kernel in place of the additive one. A (currently partial)
 formalization is available at \url{https://github.com/DataDotFoundation/Hook-RH/}.
 \end{abstract}
 
@@ -342,7 +346,9 @@ inequality, \lean{MainInequality.lean}, bounds it from both sides). The formaliz
 in two languages: by a \emph{covolume} at the archimedean places, for the untwisted lift
 $\Theta_1$, and by an \emph{index} at the finite places, for a twist $\xi_\iota$ chosen at each
 prime. We present the argument homogeneously over all places; the statements below are
-formalized in the repository.
+formalized in the repository. The section ends at the local factors: hook numbers at the
+infinite places, and at the chosen finite places Schur classes of $GL_n(\mathbb F_q)$, both with a
+Giambelli expression in Frobenius coordinates.
 
 \subsection*{Places and local twists}
 The places of $\mathbb C$ seen by the proof are the automorphisms $\sigma$ of $\mathbb C$ and the
@@ -467,6 +473,7 @@ H_q(\nu)\cdot\det\Bigl[\frac{1}{(q;q)_{s_i}\,(q;q)_{t_j}\,(1-q^{1+s_i+t_j})}\Big
 with the multiplicative Cauchy kernel $1/(1-x_iy_j)$, $x_i=q^{1+s_i}$, $y_j=q^{t_j}$, in place of
 $1/(1+s_i+t_j)$.
 
+\subsection*{Schur classes and Giambelli's identity in the Hall algebra}
 These numeric identities are the images of identities among class functions. The specialisation
 $\psi_n(f)=f(1_n)/(q;q)_n$ is multiplicative on homogeneous class functions and sends the trivial
 character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, so it sends the Jacobi--Trudi determinant
@@ -513,10 +520,15 @@ global sign, which is $+1$ because both sides have the same nonzero specialisati
 
 \subsection*{What remains asymmetric}
 The frame is now the same at every place: one Gram determinant, a local bound at each place at its
-local twist, and one product formula. The local computations are not yet parallel. At the
-archimedean places the bounds are exact formulas (Rallis' inner product formula, hook products); at
-the finite places they are inequalities (integrality, divisibility of derivatives, the prime
-sums). The archimedean scales themselves are already homogeneous for the fields of the proof
+local twist, and one product formula. The local combinatorics is parallel too: at the infinite
+places the hook numbers, at the chosen finite places the Schur classes, each with a Jacobi--Trudi
+and a Giambelli expression, related by the specialisation $\psi$ and by $R=\infty$ against $q$. The
+local computations of the proof are not yet parallel. At the archimedean places the bounds are
+exact formulas (Rallis' inner product formula, hook products); at the finite places they are
+inequalities (integrality, divisibility of derivatives, the prime sums), and the formalization does
+not connect them to the Schur classes: that $s_\nu$ is the unipotent character attached to $\nu$
+(Green's theorem), and how the idempotents of the good forms decompose on these characters, are not
+formalized. The archimedean scales themselves are already homogeneous for the fields of the proof
 (Section~\ref{sec:context}).
 
 \section*{Formalization}
