@@ -88,8 +88,7 @@ Every statement marked ``Lean'' is formalized in the repository, with the standa
 \begin{itemize}
 \item \emph{Normalisation across places} (Section~\ref{sec:norm}). We use Tate's self-dual
 normalisation of the local measures throughout, and isolate what is global in constraints of product
-one. We compare it with the normalisations of the formalization: Mathlib's Haar measures, its
-\lean{NumberField} absolute values, and the heights of the proof.
+one, the counterpart for the proof of the Hardy phase.
 \item \emph{The skeleton of the lower bound, place by place} (Section~\ref{sec:gram}). One Gram
 determinant, a local bound at each place at its local twist, one product formula. The ratio of chain
 determinants whose height the proof bounds is assembled into one exact formula, with the exponent of
@@ -112,7 +111,12 @@ and its arms and legs), and make explicit the exponents hidden in the bound $x^{
 suffices in all three places where it is used.
 \end{itemize}
 Section~\ref{sec:remains} lists what remains to be computed rather than bounded, and what remains
-asymmetric between the places.
+asymmetric between the places. Material that is not needed for the argument is in the appendices: the
+conventions of the formalization (Appendix~\ref{app:places}), a conjectural relative Fock space
+(Appendix~\ref{app:relative}), the proof and the readings of the Fock hook identity
+(Appendix~\ref{app:fock}), complements at the finite places including a conjectural local moment formula
+(Appendix~\ref{app:finite}), and the statements in the normalisation of the formalization
+(Appendix~\ref{app:formal}).
 
 \subsection*{What the proof bounds, and what is computed here}
 \medskip
@@ -158,34 +162,11 @@ integral $(2\pi)^{1-s}\Gamma(s)$ and the monomial moments $\alpha!/(2\pi)^{|\alp
 Mathlib's Lebesgue measure on $\mathbb C$ (Lean).
 
 \subsection*{The normalisations of the formalization}
-The formalization of the GRH proof does not fix measures: its Haar measures are Mathlib's
-\lean{haar}, normalised by an arbitrary compact set, so the constant in its formula for the constant
-term of a theta integral (\lean{exists\_zetaIntegral}), a product of an unfolding constant, a line
-constant and the volume of the unit ideles, is only known to be positive and independent of the
-character. In Tate's normalisation its archimedean part would be the value of $\zeta_{\mathbb C}$ above
-and the volume of the unit ideles would be $1$.
-
-Mathlib's \lean{NumberField} normalises the absolute values of a number field $K$ almost as Tate does:
-at a finite place $|x|_v=N(v)^{-v(x)}$, Tate's normalised absolute value; at an infinite place
-$w(x)=|\varphi(x)|$, the absolute value of an embedding, unsquared also at a complex place, and the
-square that Tate puts into $|z|_{\mathbb C}=|z|^2$ (the modulus of $2\,dx\,dy$) reappears as the
-multiplicity $\mathrm{mult}\,w=2$ in the product formula
-$\prod_w w(x)^{\mathrm{mult}\,w}\prod_v|x|_v=1$ (\lean{NumberField.prod\_abs\_eq\_one}). In the part of
-the proof studied here, \lean{NumberField.InfinitePlace} indexes the archimedean data, the Fock spaces
-and the diagrams $\lambda_\tau$, one per complex place and with no multiplicity. The heights of the
-proof do not use the places of a number field at all. A height bound (\lean{HeightLe}) asks for
-$|\sigma(H)|\le e^\alpha$ for every automorphism $\sigma$ of $\mathbb C$ and
-$|\iota(Hy_\iota)|_\ell\le\ell^{h_\ell}$ for every isomorphism $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$,
-at the cost $\alpha+\sum_\ell h_\ell\log\ell$: a supremum over the conjugates rather than a product over
-the places, with unsquared absolute values, each prime counted once, and no local degrees. The product
-formula enters only over $\mathbb Q$, for the norm of $H$ from $\mathbb Q(H)$, where the degree
-$[\mathbb Q(H):\mathbb Q]$ multiplies every term and cancels (\lean{HeightLe.nonneg\_of\_one}). This is the
-absolute, degree-normalised height: grouping the conjugates of $H$ by place weights a place $v$ of
-$K=\mathbb Q(H)$ by its local degree $[K_v:\mathbb Q_p]$, which turns $|\cdot|_\iota$ into Tate's
-$|\cdot|_v$ (a complex place being counted through its two conjugate embeddings), up to the global
-degree. The place-by-place presentation of Section~\ref{sec:gram} keeps the embeddings and the supremum
-of the proof; Tate's normalisation is used for the local measures and the local factors, for which the
-Fischer pairing and the specialisation $\psi$ are the algebraic substitutes in the formalization.
+The formalization of the GRH proof fixes neither the measures nor this normalisation of the places:
+its Haar measures are Mathlib's \lean{haar}, normalised by an arbitrary compact set, so that the
+constants of its constant terms are only known to be positive, and its heights (\lean{HeightLe}) are
+suprema over the conjugates rather than products over the places. Appendix~\ref{app:places} compares
+these conventions with Tate's.
 
 \subsection*{Product one at the infinite places}
 Let $f$ be the number of infinite places $v$, and let $x=(x_v)_v$ be logarithmic sizes, one per place.
@@ -209,67 +190,16 @@ determinant twist of the descent is a power of the one global character $\prod_w
 What remains place-dependent is then visible as such: the weights of the characters at the infinite
 places.
 
-\subsection*{The relative Fock space}
-On the stage-$q$ staircase of the proof, $q=m-j$, the local highest-weight polynomial is
-\[
-P_q(Z)=\Delta_q(Z)^{B}\prod_{1\le h<q}\Delta_h(Z)^{g-1},\qquad g=\mathrm{gap},\quad
-B=\mathrm{halfGap}-t/2-1,
-\]
-whose beta-numbers form the progression $B+g u$, $u<q$. At each complex place take a matrix $Z_v$ with
-independent entries of Tate's Gaussian law $\mu_T$, and weight the product measure by
-$\prod_v|P_q(Z_v)|^2$. The radial coordinates are the squared diagonal entries $r_{u,v}$ of the $QR$
-factor of $Z_v$; their logarithms are centred across places, not across $u$. The proposal is that, for
-the weighted measure,
-\[
-\frac{\displaystyle\int\prod_v|P_q(Z_v)|^2\;\exp\Bigl(\sum_{u,v}\tilde\eta_{u,v}\log r_{u,v}\Bigr)d\mu}
-{\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
-=\prod_{u<q}\prod_v\frac{\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})}{\zeta_{\mathbb C}(a_u)},\qquad a_u=B+1+g u .
-\]
-The right-hand side does not see the normalisation of the Gaussian: the factors $(2\pi)^{-\tilde\eta}$
-cancel since the exponents are centred, so it is also $\prod\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. In
-the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage $q+1$
-multiplies stage $q$ by the factor at $u=q$.
 
-The proposal is not proved. Two algebraic links hold. The Fock space of all places is the product of
-identical one-place Fock spaces,
-$\langle\prod_\tau p_\tau,\prod_\tau q_\tau\rangle=\prod_\tau\langle p_\tau,q_\tau\rangle$; and per place
-$\mathrm{hk}=\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$, a radial part over an angular part, so that
-for place-dependent integer shifts of the staircase, centred across the places, the ratio of radial
-parts is exactly the product of Gamma ratios above. At integer points the relative moments are ratios
-of hook numbers of place-dependent diagrams, corrected by their angular parts, and the denominator is
-the hook number itself: $(2\pi)^{|\mu^-_j|}\int\prod_v|P_q(Z_v)|^2d\mu_T=\mathrm{hk}(\mu^-_j)$, which
-Theorem~\ref{thm:main} evaluates.
-
-Every quantity is then a product of local zeta values along arithmetic progressions of step $g$, and
-those are Barnes functions: normalising $\Gamma_2(\cdot\mid1,g)$ by $\Gamma_2(z+g)=\Gamma_2(z)/\Gamma(z)$,
-$\prod_{u<q}\Gamma(z+gu)=\Gamma_2(z\mid1,g)/\Gamma_2(z+qg\mid1,g)$; since $g$ is an integer, Gauss
-multiplication rewrites this as Barnes $G$ values on a grid of spacing $1/g$; and over the chain of
-lifts the stages nest, so the product over $j$ is a triple gamma $\Gamma_3(\cdot\mid 1,g,g)$. One local
-zeta value per box, a $G$ per diagram, a $\Gamma_3$ per chain. Tate's normalisation does not simplify
-these functions: $\prod_{u<q}\zeta_{\mathbb C}(z+gu)=(2\pi)^{q(1-z)-gq(q-1)/2}\prod_{u<q}\Gamma(z+gu)$, and
-the powers of $2\pi$ cancel in the relative moments. What it gives is a finite-place counterpart of the
-same shape: $\prod_{u<q}\zeta_p(z+gu)=1/(p^{-z};p^{-g})_q$, a $q$-Pochhammer symbol in base $p^{-g}$, so
-that $\Gamma_2$ and $\Gamma_3$ correspond to finite and nested $q$-Pochhammer products; and Gauss's formula
-$\prod_{k<g}\zeta_{\mathbb C}(z+k/g)=(2\pi)^{g-1}g^{1/2-gz}\zeta_{\mathbb C}(gz)$ corresponds to
-$\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$ over the unramified characters of order dividing $g$.
-
-\subsection*{What the normalisation does not do}
-It does not improve the arithmetic estimates.
-\begin{itemize}
-\item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
-over all places is already $1$. The proof's height budget (\lean{HeightLe}) is a sum of place-by-place
-excesses, and it already optimises over a free scalar normalisation. Rescalings that do not depend on
-the twist cancel in the ratios the proof uses.
-\item \emph{Unit-modulus phases are invisible.} Every quantity bounded is a Gram determinant or a
-squared absolute value, so a phase on rows or columns of the frame matrices changes no term; a
-transcendental phase, such as Hardy's $e^{i\theta(t)}$ itself, would moreover destroy the $\ell$-adic
-height bounds. What carries over from the Hardy phase is the constraint of norm one, not the phase.
-\item \emph{The fluctuations are negligible at the actual parameters.} With $a_u\approx g(u+\tfrac12)$ the
-variance of the relative radial coordinates is of order $(\log q)/g$, astronomically small. The content
-is in the main term, which is linear in $g$ and Barnes-exact.
-\end{itemize}
-What it does is to make the structure of the proof visible: which quantities are local, which are
-global, and which local factors are the same at every place.
+\subsection*{What the normalisation does and does not do}
+It does not improve the arithmetic estimates: product one is free for algebraic numbers, rescalings
+that do not depend on the twist cancel in the ratios the proof uses, and every quantity bounded is a
+Gram determinant or a squared absolute value, blind to unit-modulus phases. What carries over from the
+Hardy phase is the constraint of norm one, not the phase. What the normalisation does is to make the
+structure of the proof visible: which quantities are local, which are global, and which local factors
+are the same at every place. A conjectural relative Fock space built on it, in which every quantity is
+a product of local zeta values along arithmetic progressions, is described in
+Appendix~\ref{app:relative}.
 
 \section{The skeleton of the lower bound, place by place}\label{sec:gram}
 
@@ -388,7 +318,7 @@ $\sum_\tau\tilde\kappa_\tau=0$,
 +\sum_\tau\log\frac{\zeta_{\mathbb C}(\bar\kappa+1+\tilde\kappa_\tau)}{\zeta_{\mathbb C}(\bar\kappa+1)} :
 \]
 a term for the mean weight, the same at every place, plus the logarithm of the one-row ($q=1$) relative
-moment of Section~\ref{sec:norm}, which carries all the dependence on the place, and in which the factors
+moment of Appendix~\ref{app:relative}, which carries all the dependence on the place, and in which the factors
 $2\pi$ cancel. The chain of local terms ends, at the archimedean place, in the hook numbers of the next
 section, read as values of Tate's local zeta integral.
 
@@ -439,9 +369,6 @@ and $v_\lambda=\prod_i\Delta_{i+1}^{\lambda_i-\lambda_{i+1}}$ on the generic $n\
 reads $\F{v_\lambda}{v_\lambda}=H(\lambda)$; with Tate's Gaussian,
 $\int|v_\lambda|^2d\mu_T=\prod_{\square\in\lambda}h(\square)/2\pi$, one factor $h/2\pi$ per box.
 
-\begin{corollary}
-$f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
-\end{corollary}
 \begin{corollary}[Giambelli form; Lean]\label{cor:giambelli}
 Let $\lambda=(s\mid t)$ in Frobenius coordinates, of rank $d$. Then
 \[
@@ -461,85 +388,8 @@ $H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\lean{hookProd\_eq\_durfee
 the latter two, and the Cauchy determinant. This is the archimedean side of the Giambelli interface;
 its finite-place side is in Section~\ref{sec:finite}.
 
-\subsection*{One number, several readings}\label{sec:readings}
-The same integer $\mathrm{hk}(\lambda)=\|v_\lambda\|^2$ has the following equivalent descriptions.
-
-\medskip
-\noindent\begin{tabular}{p{0.25\textwidth}p{0.68\textwidth}}
-\hline
-Reading & $\mathrm{hk}(\lambda)$ equals\\\hline
-Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$\\
-Tate's Gaussian & $\displaystyle(2\pi)^{|\lambda|}\int|v_\lambda(Z)|^2d\mu_T$, $Z$ a matrix of i.i.d.\ entries of law $\mu_T$\\
-Hook product & $\prod_{\square\in\lambda}h(\square)$\\
-Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$\\
-Giambelli & $1/\det\bigl[1/(s_i!\,t_j!\,(1+s_i+t_j))\bigr]_{i,j<d}$\\
-Tableaux & $|\lambda|!/f^\lambda$\\
-Representations & $\|s_\lambda(X)\|^2/\dim V_\lambda$: $v_\lambda$ is the highest-weight matrix coefficient of $V_\lambda$\\
-Cayley--Capelli & $\prod$ over columns of the eigenvalues $\prod_i(\mu_i+n-i)$ of $\det(\partial)\det X$ on highest-weight vectors\\
-\hline
-\end{tabular}
-
-\medskip
-\noindent On polynomials with real coefficients, homogeneous of degree $D$,
-$\F{p}{q}=(2\pi)^D\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,d\mu_T(z)$, since the monomials are orthogonal for
-both and $\int|z|^{2a}d\mu_T=a!/(2\pi)^a$ \cite{Ba,Fi,Ta}. So Theorem~\ref{thm:main} is a moment identity
-for matrices with independent entries of Tate's law,
-\[
-\int\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}d\mu_T=\prod_{\square\in\lambda}\frac{h(\square)}{2\pi},
-\]
-whose case $\lambda=(1^n)$ is $\int|\det Z|^2d\mu_T=n!/(2\pi)^n$. In the proof the three readings play
-different roles: the adjunctions $x_v^*=\partial_v$ and $\det X^*=\det(\partial)$ are the Fischer reading,
-the uniqueness step is the representation-theoretic reading, and the constant is computed in the
-combinatorial reading.
-
-\subsection*{The proof}
-(i) \emph{Places.} The blocks use disjoint variables, so $\F{\prod_\tau p_\tau}{\prod_\tau p_\tau}
-=\prod_\tau\F{p_\tau}{p_\tau}$. (ii) \emph{One square matrix.} The Fischer pairing is invariant under
-injective renaming of variables; a diagram with $\ell(\lambda)<n$ only uses the top-left $\ell\times\ell$
-block, and $H$ ignores empty rows. Theorem~\ref{thm:main} then follows by induction on columns from the
-next proposition, since adding a full first column to $\mu$ multiplies $H$ by $\prod_i(\mu_i+n-i)$.
-
-\begin{proposition}[Column step]\label{prop:step}
-For $\mu$ with at most $n$ rows,
-$\|v_\mu\det X\|_F^2=\prod_{i=0}^{n-1}(\mu_i+n-i)\cdot\|v_\mu\|_F^2$.
-\end{proposition}
-
-\begin{proof}[Proof outline]
-\emph{Adjunction.} $\det(\partial)=\sum_\sigma\sgn\sigma\prod_i\partial_{\sigma(i),i}$ is adjoint to
-multiplication by $\det X$, so $\|v_\mu\det X\|^2=\F{v_\mu}{Q}$ with $Q=\det(\partial)(v_\mu\det X)$.
-
-\emph{Raising operators.} Let $L_{ab}=\sum_j x_{aj}\partial_{bj}$ and $R_{ab}=\sum_i x_{ia}\partial_{ib}$. For
-$a<b$ they kill every leading minor; $L_{aa},R_{aa}$ act on $v_\mu$ by $\mu_a$. Since $L_{ab}^*=L_{ba}$
-and $L_{ba}$ is a derivation killing $\det X$, pairing against arbitrary $g$ shows that $Q$ is killed by
-the raising operators and has weight $\mu$. The pairing is non-degenerate.
-
-\emph{Uniqueness (analytic input).} A polynomial of bi-weight $\mu$ killed by the raising operators is a
-multiple of $v_\mu$: invariance under unitriangular matrices and density of the Gauss decomposition
-$X=LDU$ reduce it to diagonal matrices \cite{GW}. Hence $Q=\kappa(\mu)\,v_\mu$, and $\kappa(\mu)=Q(I)$
-since $v_\mu(I)=1$.
-
-\emph{The constant is a count.} Translation by $I$ commutes with $\partial$, so $Q(I)=\Psi_{[n]}$, where
-for $R\subseteq[n]$ and a polynomial $G$,
-\[
-\Psi_R(G)=\sum_{\sigma\,\text{fixing }R^c}\sgn\sigma\cdot[x^{e_\sigma|R}]\,G(I+X),\qquad
-e_\sigma|R=\textstyle\sum_{i\in R}[\sigma(i),i].
-\]
-Expanding $\Delta_k(I+X)$ and splitting squarefree coefficients of products over subsets gives
-$\Psi_R\bigl(\Delta_k(I+X)\,G\bigr)=\sum_{A\subseteq R\cap[0,k)}|A|!\;\Psi_{R\setminus A}(G)$, and by
-induction on the smallest element of $R$, for any heights $h_p\le n$,
-\[
-\Psi_R\Bigl(\prod_p\Delta_{h_p}(I+X)\Bigr)=\prod_{r\in R}\Bigl(\#\{p:h_p>r\}+\#\{j\in R:j>r\}\Bigr).
-\]
-For $v_\mu\det X$, row $r$ meets $\mu_r+1$ minors and $n-1-r$ rows lie below it, so
-$Q(I)=\prod_r(\mu_r+n-r)$.
-\end{proof}
-
-\begin{remark}
-The constant $\prod_r(\mu_r+n-r)$ is a Cayley--Capelli eigenvalue, cf.\ \cite{CSS,FK}; the count above
-avoids the Capelli identity. The step requires the new column to be the tallest one: adding a column of
-height $h<\ell(\mu)$ does not give a multiple of $v_\mu$ (exact arithmetic).
-\end{remark}
-
+The proof, by induction on the columns with a Cayley--Capelli count, and several equivalent readings
+of $\mathrm{hk}$ are in Appendix~\ref{app:fock}.
 \section{Local factors at the finite places: the Hall algebra}\label{sec:finite}
 
 \subsection*{The finite-place counterpart of the hook number}
@@ -568,13 +418,9 @@ $s_\lambda\mapsto f^\lambda/n!=1/H(\lambda)$ that turns the Jacobi--Trudi and Gi
 determinantal expressions. It sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to
 $q^{-n(n-1)/2}/(q^{-1};q^{-1})_n$, which is the value of $e_n$, not of $h_n$, at $(1,q^{-1},q^{-2},\dots)$:
 Tate's normalisation transposes the diagrams. At the level of numbers the identities hold for any base
-$x$ that is not a root of unity, in particular for $x=q^{-1}$. With $H_x(\nu)=\prod_\square(1-x^{h(\square)})$,
-$(x;x)_n=\prod_{m\le n}(1-x^m)$ and $\ell'_i=\ell_{N-1-i}$,
-\[
-H_x(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(x^{\ell'_i}-x^j)}{\prod_{m\le\ell'_i}(x^m-1)}\Bigr]_{i,k<N}=(-1)^{|\nu|}x^{E},\qquad
-E=\sum_{i<j}\ell'_i,
-\]
-the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, and the Giambelli form,
+$x$ that is not a root of unity, in particular for $x=q^{-1}$. With $H_x(\nu)=\prod_\square(1-x^{h(\square)})$
+and $(x;x)_n=\prod_{m\le n}(1-x^m)$, the Giambelli form is (the Jacobi--Trudi form is in
+Appendix~\ref{app:finite})
 \[
 H_x(\nu)\cdot\det\Bigl[\frac{1}{(x;x)_{s_i}\,(x;x)_{t_j}\,(1-x^{1+s_i+t_j})}\Bigr]_{i,j<d}
 =x^{\sum_{i<j}(s_j+t_j+1)},
@@ -601,12 +447,7 @@ $s_{(a\mid b)}=s_{(a+1,1^b)}$,
 \[
 s_\nu=\det\bigl[s_{(s_i\mid t_j)}\bigr]_{i,j<d}.
 \]
-Over any commutative ring and for any sequence $h$ with $h_0=1$, multiplying the Jacobi--Trudi matrix by
-the unitriangular Toeplitz matrix of the dual sequence $\varepsilon$ turns the rows below the Durfee
-square into unit vectors, at columns that together with the leg coordinates $t_j$ partition the
-columns; what remains is the $d\times d$ determinant of $G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m}$,
-and for a hook it is a single entry, so $G(s_i+1,t_j)=(-1)^{t_j}s_{(s_i\mid t_j)}$. This gives the identity
-up to a global sign, which is $+1$ because both sides have the same nonzero specialisation. In Tate's
+(The proof is in Appendix~\ref{app:finite}.) In Tate's
 normalisation the hook classes specialise to the entries of the $q^{-1}$-Giambelli matrix up to a row
 factor, $\psi^T(s_{(a\mid b)})\,(q^{-1};q^{-1})_a(q^{-1};q^{-1})_b(1-q^{-1-a-b})=q^{-a(a+1)/2}$, and
 \[
@@ -636,31 +477,11 @@ the identity coefficient that the proof bounds for its good-form idempotents is 
 factors, each an alternating sum over hooks. That $\Xi_c=\prod_{P\mid c}(-1)^{\deg P-1}p_{\deg P}$ as class
 functions (Green's characteristic map) is not formalized; only the specialisations are compared.
 
-\subsection*{The Fock moment at every place}
-In Tate's normalisation the archimedean Fock moment has a counterpart at a finite place of the same
-form. For a place $v$, let $\mu_v$ be the standard self-dual vector on $M_N(F_v)$: Tate's Gaussian on
-each entry at a complex place, the indicator of $M_N(\mathcal O_v)$ with $\mathrm{vol}\,M_N(\mathcal O_v)=1$
-at a finite place. Let $\zeta_v$ be Tate's local factor, $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ and
-$\zeta_v(s)=(1-q_v^{-s})^{-1}$, and $\beta_i=\lambda_i+N-1-i$ the beta-numbers of $\lambda$.
-
-\begin{conjecture}\label{conj:local}
-For every place $v$,
-\[
-\int_{M_N(F_v)}\prod_h|\Delta_h(X)|_v^{\kappa(h)}\,d\mu_v
-=\prod_{i}\frac{\zeta_v(\beta_i+1)}{\zeta_v(1)}\prod_{i<j}\frac{\zeta_v(\beta_i-\beta_j)}{\zeta_v(\beta_i-\beta_j+1)} .
-\]
-\end{conjecture}
-
-At a complex place, where $|\cdot|_{\mathbb C}=|\cdot|^2$, $\zeta_{\mathbb C}(1)=1$ and
-$\zeta_{\mathbb C}(m)/\zeta_{\mathbb C}(m+1)=2\pi/m$, this is Theorem~\ref{thm:main} in Tate's normalisation.
-For the powers of $\det$, $\lambda=(k^N)$, the right side telescopes to $\prod_{m\le N}\zeta_v(k+m)/\zeta_v(m)$,
-the local zeta integral of Godement and Jacquet of the standard vector, at every place. At a finite
-place we have checked the formula in exact arithmetic (counting modulo $p^K$) for $N=2$ at $p=2,3,5$, and
-by Monte Carlo for $N=3$ at $p=2,3$. The second product is the Gindikin--Karpelevich $c$-function at
-$\beta=\lambda+\rho$, and the first is of Godement--Jacquet type, so the radial and angular parts of the
-hook number are, at every place, the two classical local factors of Langlands' normalisation. The
-specialisations of class functions above are the depth-zero shadow of this formula: they match the
-infinite places in shape (Giambelli, Cauchy kernel), not as the same formula.
+\subsection*{The same shape at every place}
+In Tate's normalisation the archimedean Fock moment has a conjectural counterpart at every finite place,
+whose radial and angular parts are the Godement--Jacquet and Gindikin--Karpelevich local factors
+(Conjecture~\ref{conj:local}, Appendix~\ref{app:finite}); the specialisations above are its depth-zero
+shadow, matching the infinite places in shape (Giambelli, Cauchy kernel).
 
 \section{Lower order terms}\label{sec:lower}
 
@@ -734,8 +555,7 @@ $\mathrm{hk}(\mu^-_j)=H(\lambda)^f$ is a pure power of one local hook product
 \[
 \mathrm{hk}(\mu^-_j)\cdot\Bigl(g^{\binom{q}{2}}\prod_{v<q}v!\Bigr)^{f}=\Bigl(\prod_{u<q}(B+g u)!\Bigr)^{f},
 \]
-a ratio of Barnes-type products; only primes up to the largest hook length divide it, hence only those
-primes occur in the denominators of the dual bases of \lean{Dual.lean}.
+a ratio of Barnes-type products.
 
 \subsection*{The bound of the proof, and sharper ones}
 The proof bounds $\mathrm{hk}(\mu^-_j)$ by $e^{x^{999}}$ (\lean{hookNumberMinus\_le}) in two crude steps.
@@ -824,6 +644,230 @@ is the unipotent character attached to $\nu$ and that $\Xi_c$ is a product of po
 theorem), and the full change of basis between power sums and Schur classes, are not formalized.
 
 \appendix
+\section{Normalisations in the formalization}\label{app:places}
+The formalization of the GRH proof does not fix measures: its Haar measures are Mathlib's
+\lean{haar}, normalised by an arbitrary compact set, so the constant in its formula for the constant
+term of a theta integral (\lean{exists\_zetaIntegral}), a product of an unfolding constant, a line
+constant and the volume of the unit ideles, is only known to be positive and independent of the
+character. In Tate's normalisation its archimedean part would be the value of $\zeta_{\mathbb C}$ above
+and the volume of the unit ideles would be $1$.
+
+Mathlib's \lean{NumberField} normalises the absolute values of a number field $K$ almost as Tate does:
+at a finite place $|x|_v=N(v)^{-v(x)}$, Tate's normalised absolute value; at an infinite place
+$w(x)=|\varphi(x)|$, the absolute value of an embedding, unsquared also at a complex place, and the
+square that Tate puts into $|z|_{\mathbb C}=|z|^2$ (the modulus of $2\,dx\,dy$) reappears as the
+multiplicity $\mathrm{mult}\,w=2$ in the product formula
+$\prod_w w(x)^{\mathrm{mult}\,w}\prod_v|x|_v=1$ (\lean{NumberField.prod\_abs\_eq\_one}). In the part of
+the proof studied here, \lean{NumberField.InfinitePlace} indexes the archimedean data, the Fock spaces
+and the diagrams $\lambda_\tau$, one per complex place and with no multiplicity. The heights of the
+proof do not use the places of a number field at all. A height bound (\lean{HeightLe}) asks for
+$|\sigma(H)|\le e^\alpha$ for every automorphism $\sigma$ of $\mathbb C$ and
+$|\iota(Hy_\iota)|_\ell\le\ell^{h_\ell}$ for every isomorphism $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$,
+at the cost $\alpha+\sum_\ell h_\ell\log\ell$: a supremum over the conjugates rather than a product over
+the places, with unsquared absolute values, each prime counted once, and no local degrees. The product
+formula enters only over $\mathbb Q$, for the norm of $H$ from $\mathbb Q(H)$, where the degree
+$[\mathbb Q(H):\mathbb Q]$ multiplies every term and cancels (\lean{HeightLe.nonneg\_of\_one}). This is the
+absolute, degree-normalised height: grouping the conjugates of $H$ by place weights a place $v$ of
+$K=\mathbb Q(H)$ by its local degree $[K_v:\mathbb Q_p]$, which turns $|\cdot|_\iota$ into Tate's
+$|\cdot|_v$ (a complex place being counted through its two conjugate embeddings), up to the global
+degree. The place-by-place presentation of Section~\ref{sec:gram} keeps the embeddings and the supremum
+of the proof; Tate's normalisation is used for the local measures and the local factors, for which the
+Fischer pairing and the specialisation $\psi$ are the algebraic substitutes in the formalization.
+
+\section{The relative Fock space}\label{app:relative}
+On the stage-$q$ staircase of the proof, $q=m-j$, the local highest-weight polynomial is
+\[
+P_q(Z)=\Delta_q(Z)^{B}\prod_{1\le h<q}\Delta_h(Z)^{g-1},\qquad g=\mathrm{gap},\quad
+B=\mathrm{halfGap}-t/2-1,
+\]
+whose beta-numbers form the progression $B+g u$, $u<q$. At each complex place take a matrix $Z_v$ with
+independent entries of Tate's Gaussian law $\mu_T$, and weight the product measure by
+$\prod_v|P_q(Z_v)|^2$. The radial coordinates are the squared diagonal entries $r_{u,v}$ of the $QR$
+factor of $Z_v$; their logarithms are centred across places, not across $u$. The proposal is that, for
+the weighted measure,
+\[
+\frac{\displaystyle\int\prod_v|P_q(Z_v)|^2\;\exp\Bigl(\sum_{u,v}\tilde\eta_{u,v}\log r_{u,v}\Bigr)d\mu}
+{\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
+=\prod_{u<q}\prod_v\frac{\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})}{\zeta_{\mathbb C}(a_u)},\qquad a_u=B+1+g u .
+\]
+The right-hand side does not see the normalisation of the Gaussian: the factors $(2\pi)^{-\tilde\eta}$
+cancel since the exponents are centred, so it is also $\prod\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. In
+the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage $q+1$
+multiplies stage $q$ by the factor at $u=q$.
+
+The proposal is not proved. Two algebraic links hold. The Fock space of all places is the product of
+identical one-place Fock spaces,
+$\langle\prod_\tau p_\tau,\prod_\tau q_\tau\rangle=\prod_\tau\langle p_\tau,q_\tau\rangle$; and per place
+$\mathrm{hk}=\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$, a radial part over an angular part, so that
+for place-dependent integer shifts of the staircase, centred across the places, the ratio of radial
+parts is exactly the product of Gamma ratios above. At integer points the relative moments are ratios
+of hook numbers of place-dependent diagrams, corrected by their angular parts, and the denominator is
+the hook number itself: $(2\pi)^{|\mu^-_j|}\int\prod_v|P_q(Z_v)|^2d\mu_T=\mathrm{hk}(\mu^-_j)$, which
+Theorem~\ref{thm:main} evaluates.
+
+Every quantity is then a product of local zeta values along arithmetic progressions of step $g$, and
+those are Barnes functions: normalising $\Gamma_2(\cdot\mid1,g)$ by $\Gamma_2(z+g)=\Gamma_2(z)/\Gamma(z)$,
+$\prod_{u<q}\Gamma(z+gu)=\Gamma_2(z\mid1,g)/\Gamma_2(z+qg\mid1,g)$; since $g$ is an integer, Gauss
+multiplication rewrites this as Barnes $G$ values on a grid of spacing $1/g$; and over the chain of
+lifts the stages nest, so the product over $j$ is a triple gamma $\Gamma_3(\cdot\mid 1,g,g)$. One local
+zeta value per box, a $G$ per diagram, a $\Gamma_3$ per chain. Tate's normalisation does not simplify
+these functions: $\prod_{u<q}\zeta_{\mathbb C}(z+gu)=(2\pi)^{q(1-z)-gq(q-1)/2}\prod_{u<q}\Gamma(z+gu)$, and
+the powers of $2\pi$ cancel in the relative moments. What it gives is a finite-place counterpart of the
+same shape: $\prod_{u<q}\zeta_p(z+gu)=1/(p^{-z};p^{-g})_q$, a $q$-Pochhammer symbol in base $p^{-g}$, so
+that $\Gamma_2$ and $\Gamma_3$ correspond to finite and nested $q$-Pochhammer products; and Gauss's formula
+$\prod_{k<g}\zeta_{\mathbb C}(z+k/g)=(2\pi)^{g-1}g^{1/2-gz}\zeta_{\mathbb C}(gz)$ corresponds to
+$\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$ over the unramified characters of order dividing $g$.
+
+The normalisation does not make the estimates sharper:
+\begin{itemize}
+\item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
+over all places is already $1$. The proof's height budget (\lean{HeightLe}) is a sum of place-by-place
+excesses, and it already optimises over a free scalar normalisation. Rescalings that do not depend on
+the twist cancel in the ratios the proof uses.
+\item \emph{Unit-modulus phases are invisible.} Every quantity bounded is a Gram determinant or a
+squared absolute value, so a phase on rows or columns of the frame matrices changes no term; a
+transcendental phase, such as Hardy's $e^{i\theta(t)}$ itself, would moreover destroy the $\ell$-adic
+height bounds. What carries over from the Hardy phase is the constraint of norm one, not the phase.
+\item \emph{The fluctuations are negligible at the actual parameters.} With $a_u\approx g(u+\tfrac12)$ the
+variance of the relative radial coordinates is of order $(\log q)/g$, astronomically small. The content
+is in the main term, which is linear in $g$ and Barnes-exact.
+\end{itemize}
+
+\section{The Fock hook identity: readings and proof}\label{app:fock}
+Theorem~\ref{thm:main} gives at once:
+\begin{corollary}
+$f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
+\end{corollary}
+
+\subsection*{One number, several readings}
+The same integer $\mathrm{hk}(\lambda)=\|v_\lambda\|^2$ has the following equivalent descriptions.
+
+\medskip
+\noindent\begin{tabular}{p{0.25\textwidth}p{0.68\textwidth}}
+\hline
+Reading & $\mathrm{hk}(\lambda)$ equals\\\hline
+Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$\\
+Tate's Gaussian & $\displaystyle(2\pi)^{|\lambda|}\int|v_\lambda(Z)|^2d\mu_T$, $Z$ a matrix of i.i.d.\ entries of law $\mu_T$\\
+Hook product & $\prod_{\square\in\lambda}h(\square)$\\
+Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$\\
+Giambelli & $1/\det\bigl[1/(s_i!\,t_j!\,(1+s_i+t_j))\bigr]_{i,j<d}$\\
+Tableaux & $|\lambda|!/f^\lambda$\\
+Representations & $\|s_\lambda(X)\|^2/\dim V_\lambda$: $v_\lambda$ is the highest-weight matrix coefficient of $V_\lambda$\\
+Cayley--Capelli & $\prod$ over columns of the eigenvalues $\prod_i(\mu_i+n-i)$ of $\det(\partial)\det X$ on highest-weight vectors\\
+\hline
+\end{tabular}
+
+\medskip
+\noindent On polynomials with real coefficients, homogeneous of degree $D$,
+$\F{p}{q}=(2\pi)^D\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,d\mu_T(z)$, since the monomials are orthogonal for
+both and $\int|z|^{2a}d\mu_T=a!/(2\pi)^a$ \cite{Ba,Fi,Ta}. So Theorem~\ref{thm:main} is a moment identity
+for matrices with independent entries of Tate's law,
+\[
+\int\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}d\mu_T=\prod_{\square\in\lambda}\frac{h(\square)}{2\pi},
+\]
+whose case $\lambda=(1^n)$ is $\int|\det Z|^2d\mu_T=n!/(2\pi)^n$. In the proof the three readings play
+different roles: the adjunctions $x_v^*=\partial_v$ and $\det X^*=\det(\partial)$ are the Fischer reading,
+the uniqueness step is the representation-theoretic reading, and the constant is computed in the
+combinatorial reading.
+
+\subsection*{The proof}
+(i) \emph{Places.} The blocks use disjoint variables, so $\F{\prod_\tau p_\tau}{\prod_\tau p_\tau}
+=\prod_\tau\F{p_\tau}{p_\tau}$. (ii) \emph{One square matrix.} The Fischer pairing is invariant under
+injective renaming of variables; a diagram with $\ell(\lambda)<n$ only uses the top-left $\ell\times\ell$
+block, and $H$ ignores empty rows. Theorem~\ref{thm:main} then follows by induction on columns from the
+next proposition, since adding a full first column to $\mu$ multiplies $H$ by $\prod_i(\mu_i+n-i)$.
+
+\begin{proposition}[Column step]\label{prop:step}
+For $\mu$ with at most $n$ rows,
+$\|v_\mu\det X\|_F^2=\prod_{i=0}^{n-1}(\mu_i+n-i)\cdot\|v_\mu\|_F^2$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+\emph{Adjunction.} $\det(\partial)=\sum_\sigma\sgn\sigma\prod_i\partial_{\sigma(i),i}$ is adjoint to
+multiplication by $\det X$, so $\|v_\mu\det X\|^2=\F{v_\mu}{Q}$ with $Q=\det(\partial)(v_\mu\det X)$.
+
+\emph{Raising operators.} Let $L_{ab}=\sum_j x_{aj}\partial_{bj}$ and $R_{ab}=\sum_i x_{ia}\partial_{ib}$. For
+$a<b$ they kill every leading minor; $L_{aa},R_{aa}$ act on $v_\mu$ by $\mu_a$. Since $L_{ab}^*=L_{ba}$
+and $L_{ba}$ is a derivation killing $\det X$, pairing against arbitrary $g$ shows that $Q$ is killed by
+the raising operators and has weight $\mu$. The pairing is non-degenerate.
+
+\emph{Uniqueness (analytic input).} A polynomial of bi-weight $\mu$ killed by the raising operators is a
+multiple of $v_\mu$: invariance under unitriangular matrices and density of the Gauss decomposition
+$X=LDU$ reduce it to diagonal matrices \cite{GW}. Hence $Q=\kappa(\mu)\,v_\mu$, and $\kappa(\mu)=Q(I)$
+since $v_\mu(I)=1$.
+
+\emph{The constant is a count.} Translation by $I$ commutes with $\partial$, so $Q(I)=\Psi_{[n]}$, where
+for $R\subseteq[n]$ and a polynomial $G$,
+\[
+\Psi_R(G)=\sum_{\sigma\,\text{fixing }R^c}\sgn\sigma\cdot[x^{e_\sigma|R}]\,G(I+X),\qquad
+e_\sigma|R=\textstyle\sum_{i\in R}[\sigma(i),i].
+\]
+Expanding $\Delta_k(I+X)$ and splitting squarefree coefficients of products over subsets gives
+$\Psi_R\bigl(\Delta_k(I+X)\,G\bigr)=\sum_{A\subseteq R\cap[0,k)}|A|!\;\Psi_{R\setminus A}(G)$, and by
+induction on the smallest element of $R$, for any heights $h_p\le n$,
+\[
+\Psi_R\Bigl(\prod_p\Delta_{h_p}(I+X)\Bigr)=\prod_{r\in R}\Bigl(\#\{p:h_p>r\}+\#\{j\in R:j>r\}\Bigr).
+\]
+For $v_\mu\det X$, row $r$ meets $\mu_r+1$ minors and $n-1-r$ rows lie below it, so
+$Q(I)=\prod_r(\mu_r+n-r)$.
+\end{proof}
+
+\begin{remark}
+The constant $\prod_r(\mu_r+n-r)$ is a Cayley--Capelli eigenvalue, cf.\ \cite{CSS,FK}; the count above
+avoids the Capelli identity. The step requires the new column to be the tallest one: adding a column of
+height $h<\ell(\mu)$ does not give a multiple of $v_\mu$ (exact arithmetic).
+\end{remark}
+
+
+\subsection*{Arithmetic}
+Only the primes up to the largest hook length divide $\mathrm{hk}$, hence only those primes occur in the
+denominators of the dual bases of \lean{Dual.lean}.
+
+\section{Complements at the finite places}\label{app:finite}
+
+\subsection*{Jacobi--Trudi}
+With $H_x(\nu)=\prod_\square(1-x^{h(\square)})$ and $\ell'_i=\ell_{N-1-i}$ the reversed beta-numbers,
+\[
+H_x(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(x^{\ell'_i}-x^j)}{\prod_{m\le\ell'_i}(x^m-1)}\Bigr]_{i,k<N}=(-1)^{|\nu|}x^{E},\qquad
+E=\sum_{i<j}\ell'_i,
+\]
+the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, by the same proof from the
+$q$-analogue of Frobenius's identity (Lean).
+
+\subsection*{The Giambelli identity in the Hall algebra}
+The identity $s_\nu=\det[s_{(s_i\mid t_j)}]_{i,j<d}$ of Section~\ref{sec:finite} is proved as follows. Over any commutative ring and for any sequence $h$ with $h_0=1$, multiplying the Jacobi--Trudi matrix by
+the unitriangular Toeplitz matrix of the dual sequence $\varepsilon$ turns the rows below the Durfee
+square into unit vectors, at columns that together with the leg coordinates $t_j$ partition the
+columns; what remains is the $d\times d$ determinant of $G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m}$,
+and for a hook it is a single entry, so $G(s_i+1,t_j)=(-1)^{t_j}s_{(s_i\mid t_j)}$. This gives the identity
+up to a global sign, which is $+1$ because both sides have the same nonzero specialisation.
+
+\subsection*{The Fock moment at every place}
+In Tate's normalisation the archimedean Fock moment has a counterpart at a finite place of the same
+form. For a place $v$, let $\mu_v$ be the standard self-dual vector on $M_N(F_v)$: Tate's Gaussian on
+each entry at a complex place, the indicator of $M_N(\mathcal O_v)$ with $\mathrm{vol}\,M_N(\mathcal O_v)=1$
+at a finite place. Let $\zeta_v$ be Tate's local factor, $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ and
+$\zeta_v(s)=(1-q_v^{-s})^{-1}$, and $\beta_i=\lambda_i+N-1-i$ the beta-numbers of $\lambda$.
+
+\begin{conjecture}\label{conj:local}
+For every place $v$,
+\[
+\int_{M_N(F_v)}\prod_h|\Delta_h(X)|_v^{\kappa(h)}\,d\mu_v
+=\prod_{i}\frac{\zeta_v(\beta_i+1)}{\zeta_v(1)}\prod_{i<j}\frac{\zeta_v(\beta_i-\beta_j)}{\zeta_v(\beta_i-\beta_j+1)} .
+\]
+\end{conjecture}
+
+At a complex place, where $|\cdot|_{\mathbb C}=|\cdot|^2$, $\zeta_{\mathbb C}(1)=1$ and
+$\zeta_{\mathbb C}(m)/\zeta_{\mathbb C}(m+1)=2\pi/m$, this is Theorem~\ref{thm:main} in Tate's normalisation.
+For the powers of $\det$, $\lambda=(k^N)$, the right side telescopes to $\prod_{m\le N}\zeta_v(k+m)/\zeta_v(m)$,
+the local zeta integral of Godement and Jacquet of the standard vector, at every place. At a finite
+place we have checked the formula in exact arithmetic (counting modulo $p^K$) for $N=2$ at $p=2,3,5$, and
+by Monte Carlo for $N=3$ at $p=2,3$. The second product is the Gindikin--Karpelevich $c$-function at
+$\beta=\lambda+\rho$, and the first is of Godement--Jacquet type, so the radial and angular parts of the
+hook number are, at every place, the two classical local factors of Langlands' normalisation. The
+specialisations of class functions above are the depth-zero shadow of this formula: they match the
+infinite places in shape (Giambelli, Cauchy kernel), not as the same formula.
+
 \section{The formalized normalisation}\label{app:formal}
 
 The formalization works in the normalisation in which the algebra is exact; the statements of the main
@@ -842,7 +886,7 @@ a moment identity for the complex Ginibre ensemble,
 \mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
 \]
 whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$, and the relative moments of
-Section~\ref{sec:norm} are the ratios $\prod_{u,v}\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. The archimedean
+Appendix~\ref{app:relative} are the ratios $\prod_{u,v}\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. The archimedean
 term of the direction amount is, as in the GRH formalization,
 \[
 \delta_\infty=\sum_\tau\bigl(\log\kappa_\tau!+\kappa_\tau\log(M/\Omega)\bigr)
