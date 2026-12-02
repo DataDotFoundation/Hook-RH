@@ -31,3 +31,4 @@ import HookRH.UpperBoundPlaces
 import HookRH.RelativeDirection
 import HookRH.RelativeLift
 import HookRH.FrameConstant
+import HookRH.Tableaux.JacobiTrudi

@@ -1,3 +1,4 @@
+import HookRH.Tableaux.JacobiTrudi
 import HookRH.FrameConstant
 import HookRH.RelativeLift
 import HookRH.RelativeDirection
@@ -117,3 +118,4 @@ import HookRH.Radial
 #print axioms HookRH.RelativeLift.exists_log_norm_map_norm_sq_trivialLift_relative
 #print axioms HookRH.FrameConstant.hookNumberMinus_eq_pow
 #print axioms HookRH.FrameConstant.hookProd_dvd_hookNumberMinus
+#print axioms HookRH.hookProd_mul_det_jacobiTrudi

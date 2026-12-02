@@ -54,6 +54,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/Fock/CayleyConst.lean` | the Cayley constant `∏_i (μ_i + n − i)`, as a count |
 | `HookRH/Fock/HookIdentity.lean` | the Fock hook identity for one matrix (`HookRH.Fock.fischer_hwv_eq_hookProd`) |
 | `HookRH/Tableaux/Hooks.lean` | hook products and Frobenius's identity |
+| `HookRH/Tableaux/JacobiTrudi.lean` | the hook product as a determinant, the `R = ∞` Jacobi–Trudi form of the moments side: `H(ν) · det [1/(ℓ'_i − k)!] = 1` (`hookProd_mul_det_jacobiTrudi`), from Frobenius's identity and the falling-factorial Vandermonde determinant |
 | `HookRH/ColourSplit.lean` | the Fock norm is multiplicative over places |
 | `HookRH/Bridge.lean` | the bookkeeping to `New.hookNumber`: pairings over ℤ and ℚ, one place, the places, the beta-number form |
 | `HookRH/RelativeFock.lean` | relative coordinates across the infinite places: centring, product one, relative Mellin moments, their nesting |
