@@ -257,6 +257,23 @@ $2k$-th moment, and the determinants of the size of the Frobenius rank for the l
 \cite{DeL}, are the trace of a recursion on hooks. Durfee recursion also changes the cost: a Giambelli
 determinant has size $d\le\sqrt{|\lambda|}$, against $\ell(\lambda)$ for Jacobi--Trudi.
 
+\subsubsection*{Cauchy--Binet}
+The determinantal identity that the condensed proof uses most is the Cauchy--Binet formula, as a sum over
+strictly increasing sequences, $\det(AB)=\sum_I\det A_{\cdot,I}\det B_{I,\cdot}$
+(\crh{New\.det\_mul\_eq\_sum\_increasing}): in the Weyl kernel, in the polarisation of the forms, and,
+with Hadamard's inequality, in the bound for the comparison operator. Each sequence $I$ is a column of the
+diagram, and the column fillings that the proof counts (\crh{New\.ColumnFilling}) are one sequence per
+column: in this form Cauchy--Binet is a recursion on columns, and transposition exchanges the two factors
+rather than the rows and the columns of the partition. Its continuous form, the identity of Heine and
+Andréief, turns averages over $U(N)$ into Toeplitz determinants of size $N$, and this is where the hard
+wall of Section~\ref{sec:rmt} enters. Its infinite form is the expansion of a Fredholm determinant,
+$\det(1+AB)=\sum_I\det A_{\cdot,I}\det B_{I,\cdot}$ over the finite sets $I$, and it becomes symmetric
+with respect to the diagonal once partitions are indexed by their modified Frobenius coordinates
+$\lambda_i-i+\frac12$, as in Okounkov's infinite wedge \cite{Ok}, where transposition is the exchange
+of particles and holes. The formula of Borodin and Okounkov writes a Toeplitz determinant as such a
+Fredholm determinant, from Gessel's expansion of Toeplitz determinants over partitions and the infinite
+wedge \cite{BO}: the Cauchy--Binet counterpart of the recursion on hooks.
+
 \subsubsection*{\texttt{termination\_by}}
 In Lean the two recursions are of different kinds. Stripping the first row of a list of rows is
 structural recursion, which the kernel evaluates. Peeling the outer hook produces the list of the
@@ -378,6 +395,17 @@ $k\times k$ determinant of hook Schur functions, in which $N$ enters only throug
 arms and legs play symmetric parts. The wall disappears from the expression, the size of the
 determinant is set by the moment rather than by the rank of the group, and the archimedean factor can
 be matched with the local factors at the primes.
+
+The same wall, and its removal, appear for Toeplitz minors. Bump and Diaconis extend Heine's identity to
+minors, so that averages over $U(N)$ of $s_\lambda(g)\overline{s_\mu(g)}f(g)$ become Toeplitz determinants
+of size $N$ with rows and columns shifted by $\lambda$ and $\mu$, and they compute the limit $N\to\infty$
+with the representation theory of symmetric groups \cite{BD}; Tracy and Widom obtain the same limit from
+the Wiener--Hopf factorisation of the symbol \cite{TW}; and the identity between the two forms is a
+differentiated version of the Jacobi--Trudi identity \cite{DeBDTW}. In the limit $N$ disappears and the
+size is set by $\lambda$ and $\mu$, but the expression is organised by rows. A Giambelli form, of the size
+of the Durfee ranks of $\lambda$ and $\mu$, would be the analogue for Toeplitz minors of what the
+Giambelli formula does for the lower order terms below; the Fredholm expansion in Frobenius coordinates
+of Section~\ref{sec:recursion} is a natural place to look for it.
 
 \subsection*{Lower order terms}
 The lower order terms benefit from the same expression \cite{DeL}. Their coefficients are sums, over
@@ -963,13 +991,16 @@ open.
 \subsection*{Acknowledgements}
 We thank Joel Reardon (University of Calgary) for access to computing resources on quick notice.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Ba} V.~Bargmann, \emph{On a Hilbert space of analytic functions and an associated integral
 transform}, Comm.\ Pure Appl.\ Math.\ 14 (1961).
 \bibitem{Fi} E.~Fischer, \emph{Über die Differentiationsprozesse der Algebra}, J.\ reine angew.\
 Math.\ 148 (1918).
 \bibitem{BG} D.~Bump, A.~Gamburd, \emph{On the averages of characteristic polynomials from classical
 groups}, Comm.\ Math.\ Phys.\ 265 (2006), 227--274.
+\bibitem{BO} A.~Borodin, A.~Okounkov, \emph{A Fredholm determinant formula for Toeplitz determinants},
+Integral Equations Operator Theory 37 (2000), 386--396, \href{https://arxiv.org/abs/math/9907165}{arXiv:math/9907165}.
+\bibitem{BD} D.~Bump, P.~Diaconis, \emph{Toeplitz minors}, J.\ Combin.\ Theory Ser.\ A 97 (2002), 252--271.
 \bibitem{CSS} S.~Caracciolo, A.~D.~Sokal, A.~Sportiello, \emph{Algebraic/combinatorial proofs of
 Cayley-type identities for derivatives of determinants and pfaffians}, Adv.\ Appl.\ Math.\ 50 (2013).
 \bibitem{Ar} S.~J.~Arakelov, \emph{Intersection theory of divisors on an arithmetic surface}, Izv.\
@@ -978,6 +1009,8 @@ Akad.\ Nauk SSSR Ser.\ Mat.\ 38 (1974), 1179--1192.
 \bibitem{De} P.-O.~Dehaye, \emph{Joint moments of derivatives of characteristic polynomials},
 Algebra Number Theory 2 (2008), no.~1, 31--68. \href{https://doi.org/10.2140/ant.2008.2.31}{doi:10.2140/ant.2008.2.31},
 \href{https://arxiv.org/abs/math/0703440}{arXiv:math/0703440}.
+\bibitem{DeBDTW} P.-O.~Dehaye, \emph{On an identity due to ((Bump and Diaconis) and (Tracy and Widom))},
+Canad.\ Math.\ Bull.\ 54 (2011), no.~2, 255--269, \href{https://arxiv.org/abs/math/0601348}{arXiv:math/0601348}.
 \bibitem{DeL} P.-O.~Dehaye, \emph{Combinatorics of lower order terms in the moment conjectures for
 the Riemann zeta function}, preprint, 2012, \href{https://arxiv.org/abs/1201.4478}{arXiv:1201.4478}.
 \bibitem{FK} J.~Faraut, A.~Korányi, \emph{Analysis on Symmetric Cones}, Oxford, 1994.
@@ -985,6 +1018,9 @@ the Riemann zeta function}, preprint, 2012, \href{https://arxiv.org/abs/1201.447
 group}, Canad.\ J.\ Math.\ 6 (1954).
 \bibitem{Fu} W.~Fulton, \emph{Young Tableaux}, London Math.\ Soc.\ Student Texts 35, Cambridge, 1997.
 \bibitem{GW} R.~Goodman, N.~R.~Wallach, \emph{Symmetry, Representations, and Invariants}, Springer, 2009.
+\bibitem{Ok} A.~Okounkov, \emph{Infinite wedge and random partitions}, Selecta Math.\ (N.S.) 7 (2001), 57--81.
+\bibitem{TW} C.~A.~Tracy, H.~Widom, \emph{On the limit of some Toeplitz-like determinants}, SIAM J.\ Matrix
+Anal.\ Appl.\ 23 (2002), 1194--1196, \href{https://arxiv.org/abs/math/0107118}{arXiv:math/0107118}.
 \bibitem{Ta} J.~T.~Tate, \emph{Fourier analysis in number fields, and Hecke's zeta-functions}, in
 J.~W.~S.~Cassels, A.~Fröhlich (eds.), \emph{Algebraic Number Theory}, Academic Press, 1967, 305--347.
 \bibitem{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford, 1995.
