@@ -224,7 +224,7 @@ and of the proof makes them costly to change. The clearest instance is the unit 
 formula the units lie in the hyperplane $\sum_w\mathrm{mult}(w)\log w(x)=0$ of $\mathbb R^{\{w\mid\infty\}}$,
 which is the symmetric home of the unit lattice and is the centring of the next subsection. Mathlib
 instead projects to the coordinate space $\{w\ne w_0\}\to\mathbb R$ (\lean{logSpace}), dropping a
-distinguished place $w_0$ chosen arbitrarily (\lean{w}$_0$, chosen by \lean{Nonempty.some}), and
+distinguished place $w_0$, chosen arbitrarily by \lean{Nonempty.some}, and
 defines the regulator as the covolume of the unit lattice there (\lean{regulator}). The symmetric form
 comes back only through \lean{finrank\_mul\_regulator\_eq\_det}, which restores the missing place by
 adding the column $(\mathrm{mult}(w))_w$, the direction of the common scale, at the cost of a factor
