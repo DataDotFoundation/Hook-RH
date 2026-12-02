@@ -926,30 +926,55 @@ theorem), and the full change of basis between power sums and Schur classes, are
 The two types of recursion of Section~\ref{sec:recursion}, by rows and columns and by hooks, are not
 the only ones. A third organises partitions by ribbons (border strips) of a fixed length $g$: every
 partition is obtained from its $g$-core by adding ribbons of length $g$, and is determined by its
-$g$-core and its $g$-quotient, which records it on the $g$-abacus, one runner per residue of its
-beta-numbers modulo $g$. This recursion appears on both sides of the proof.
+$g$-core and its $g$-quotient, which record it on the $g$-abacus, one runner per residue of its
+beta-numbers modulo $g$. This recursion appears in three places of the proof, with three different
+values of $g$, which we make explicit.
 
-At the finite places it is explicit. The label characters of the proof are products of power sums,
-$\Xi_c=\pm\prod_{P\mid c}p_{\deg P}$, and a power sum $p_n$ is, by the Murnaghan--Nakayama rule for a
-single border strip, the alternating sum of the hook classes of size $n$: a ribbon of length $n$ added
-to the empty partition. Expanding a product of power sums into Schur classes adds ribbons of lengths
-$\deg P$, one for each irreducible factor of the label, with signs; this is the change of basis that is
-not yet formalized (Section~\ref{sec:remains}).
+\emph{The label characters at the chosen places: $g=\deg P$, and $g=r$ at the primitive place.} The good
+forms are cut out at the chosen places $w$ above $p_0,p_1$ by the idempotents of Green's characters
+$\Xi_c$ of $GL_r(\mathbb F_q)$, where $r$ is the rank of $Y_0$ (of size $x^5$) and $q=q_w$ is a level
+prime. The labels $c$ are monic squarefree polynomials of degree $r$ with $c(0)\ne0$, and the proof uses
+good tuples of labels (\crh{New\.goodTuples}): every label is allowed, without roots of unity of a given
+order, and at least one place carries a primitive label, irreducible of degree $r$, whose root generates
+$\mathbb F_{q^r}^\times$. Since $\Xi_c=\pm\prod_{P\mid c}p_{\deg P}$, and a power sum $p_n$ is by the
+Murnaghan--Nakayama rule a single ribbon of length $n$, the alternating sum of the hook classes of size
+$n$, expanding $\Xi_c$ into Schur classes adds one ribbon of length $\deg P$ for each irreducible factor
+$P$ of the label. At the primitive place the label is irreducible and $\Xi_c=\pm p_r$ is a single ribbon
+of length $g=r$: the cuspidal character attached to the anisotropic torus $\mathbb F_{q^r}^\times$. At the
+other places the lengths are the degrees of the factors of an allowed label, which sum to $r$ and are not
+controlled. The change of basis from power sums to Schur classes is not formalized
+(Section~\ref{sec:remains}); its specialisations are.
 
-At the infinite places it appears by its absence. The beta-numbers of $\mu^-_j$ form the progression
-$B,B+\Delta,\dots,B+(q-1)\Delta$, so on the $\Delta$-abacus all its beads lie on one runner, at its
-lowest levels; since $B<\Delta$, no bead can move down. Hence $\mu^-_j$ is a $\Delta$-core, with empty
-$\Delta$-quotient: no hook length is divisible by $\Delta$ (checked in exact arithmetic), and the whole
-diagram is recorded by the number $q$ of beads on a single runner. The next stage of the chain adds one
-bead on the same runner.
+\emph{The diagrams at the infinite places: $g=\Delta=2r^8$.} The lifts of the tower have weights
+$\kappa_j=\kappa+(j+\frac12)\Delta$, spaced by the gap $\Delta$ (\crh{New\.Data\.liftWeight\_eq}), and this
+spacing makes the beta-numbers of $\mu^-_j$ the progression $B,B+\Delta,\dots,B+(q-1)\Delta$. So
+$g=\Delta$, a parameter chosen by the proof to keep the weights of the lifts apart, with no arithmetic
+meaning of its own. On the $\Delta$-abacus all the beads of $\mu^-_j$ lie on one runner, at its lowest
+levels; since $B=\mathrm{halfGap}-\lfloor t/2\rfloor-1<\Delta$, none can move down. Hence $\mu^-_j$ is a
+$\Delta$-core, with empty $\Delta$-quotient: no ribbon of length $\Delta$ can be removed, and no hook length
+is divisible by $\Delta$ (checked in exact arithmetic). The whole diagram is recorded by the number $q$
+of beads on a single runner, and the next stage of the chain adds one bead on the same runner. Here the
+ribbons appear by their absence.
 
-The two sides are matched by the formula of Gauss. The Barnes structure of $\mathrm{hk}(\mu^-_j)$ comes
-from products of local zeta values along progressions of step $g=\Delta$, which Gauss's multiplication
-formula regroups on a grid of spacing $1/g$; its finite-place counterpart,
-$\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$, is the Euler factor of the unramified extension of degree
-$g$, that is, the power sum $p_g$, a single ribbon of length $g$. Ribbons of length $g$ may thus be the
-common language in which the archimedean progressions and the Frobenius elements of degree $g$ at the
-primes are treated alike. These are observations, not theorems.
+\emph{Gauss's formula: $g=\Delta$ at the infinite places, $g=r$ at the primitive place.} At the infinite
+places the hook number is a product of factorials along the progression of step $\Delta$, which Gauss's
+multiplication formula regroups as values of $\Gamma$ on a grid of spacing $1/\Delta$; this is the source of
+its Barnes structure. At the primitive finite place the same formula holds with $g=r$, and there it is a
+theorem rather than an analogy: the specialisation of the label character is
+\[
+\psi^T_r(\Xi_c)=\frac1{1-q^{-r}}=\zeta_w(r)=\prod_{\chi^r=1}\zeta_w(1,\chi)
+\]
+(\hrh{HookRH\.specializeT\_labelChar}), the Euler factor at $s=1$ of the unramified extension of degree
+$r$, whose multiplicative group is the torus of the label. At that place the label character, the
+ribbon of length $r$ and Gauss's formula of order $r$ are one object. The twists of the chain do not give
+a third value: the $m$-fold twists $\vartheta$ are tamely ramified at the places of $Q$, where their local
+$L$-factors are $1$, and the exact formula of Section~\ref{sec:gram} sees there only the Euler factors
+$\prod_{i=t+1}^{t+r}(1-q_w^{-i})$, which do not involve $\vartheta$.
+
+So the language of ribbons is common to the two sides, but the values of $g$ differ: $r$ at the finite
+places, where it is a degree, and $\Delta=2r^8$ at the infinite places, where it is a spacing chosen by the
+proof. Whether a tower whose gap is tied to $r$ or to the degrees of the labels would let both sides use
+the same $g$, or whether the mismatch is itself one of the asymmetries between the places, is open.
 
 \subsection*{A finer recursion, and the exponents}
 This suggests a finer notion of recursion, over $g$-cores and $g$-quotients rather than over boxes or
