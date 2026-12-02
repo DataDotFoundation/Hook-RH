@@ -518,6 +518,28 @@ $G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m}$, and for a hook it 
 $G(s_i+1,t_j)=\pm s_{(s_i\mid t_j)}$ with a sign depending only on $t_j$. This gives the identity up to a
 global sign, which is $+1$ because both sides have the same nonzero specialisation.
 
+\subsection*{The label characters of the proof: power sums}
+The characters $\Xi_c$ that the proof uses at the chosen places are class functions in the same
+Hall algebra, and their exact degree gives their specialisation: for a label $c$ of degree $r$,
+\[
+\psi_r(\Xi_c)\cdot|T_c|=(-1)^r,\qquad\text{that is}\qquad
+\psi_r(\Xi_c)=(-1)^r\prod_{P\mid c}\frac{1}{q^{\deg P}-1},
+\]
+the counterpart of $\psi(s_\nu)\,H_q(\nu)=q^{n(\nu)}$. This is the specialisation of a product of
+power sums, not of a Schur class. Define the power-sum classes through the hooks, by the
+Murnaghan--Nakayama rule for a single border strip,
+$p_n=\sum_{a+b+1=n}(-1)^b s_{(a\mid b)}$. The hook signs of the Giambelli reduction are $(-1)^b$,
+$s_{(a\mid b)}=(-1)^b G(a+1,b)$ (the column permutation of a hook is a rotation), and Cauchy's
+$q$-binomial theorem at $z=-q$ gives $\psi_n(p_n)=1/(1-q^n)$, as for $p_n(1,q,q^2,\dots)$. Hence
+\[
+\psi_r(\Xi_c)=(-1)^{r+\#\{P\mid c\}}\prod_{P\mid c}\psi(p_{\deg P})
+=\pm\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^b\,\psi\bigl(s_{(a\mid b)}\bigr):
+\]
+the identity coefficient that the proof bounds for its good-form idempotents is a product, over the
+irreducible factors of the labels, of alternating sums of reciprocal $q$-hook products of hooks.
+That $\Xi_c=\pm\prod_{P\mid c}p_{\deg P}$ as class functions (Green's characteristic map) is not
+formalized; only the specialisations are compared.
+
 \subsection*{What remains asymmetric}
 The frame is now the same at every place: one Gram determinant, a local bound at each place at its
 local twist, and one product formula. The local combinatorics is parallel too: at the infinite
@@ -525,10 +547,10 @@ places the hook numbers, at the chosen finite places the Schur classes, each wit
 and a Giambelli expression, related by the specialisation $\psi$ and by $R=\infty$ against $q$. The
 local computations of the proof are not yet parallel. At the archimedean places the bounds are
 exact formulas (Rallis' inner product formula, hook products); at the finite places they are
-inequalities (integrality, divisibility of derivatives, the prime sums), and the formalization does
-not connect them to the Schur classes: that $s_\nu$ is the unipotent character attached to $\nu$
-(Green's theorem), and how the idempotents of the good forms decompose on these characters, are not
-formalized. The archimedean scales themselves are already homogeneous for the fields of the proof
+inequalities (integrality, divisibility of derivatives, the prime sums). The label characters of
+the proof are tied to the hooks only through their specialisations; that $s_\nu$ is the unipotent
+character attached to $\nu$ and that $\Xi_c$ is a product of power sums (Green's theorem), and the
+full change of basis between power sums and Schur classes, are not formalized. The archimedean scales themselves are already homogeneous for the fields of the proof
 (Section~\ref{sec:context}).
 
 \section*{Formalization}

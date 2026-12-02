@@ -49,6 +49,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | §7 The Gram matrix of the lifts, place by place: local bounds, product formula (Proposition), the same pattern for one lift, the direction amount over the places of `ℚ`, hook numbers at `∞` | proved, standard axioms only (`GramPlaces.lean`, `LiftCostPlaces.lean`, `DirectionPlaces.lean`, `HeckeRatioPlaces.lean`, `OneRowHooks.lean`, `UpperBoundPlaces.lean`, `FrameConstant.lean`) |
 | §7 The finite-place counterpart: Green degrees, `q`-Jacobi–Trudi and `q`-Giambelli identities, the Hall-algebra specialisation | proved, standard axioms only (`GreenDegree.lean`, `Tableaux/QJacobiTrudi.lean`, `Tableaux/QGiambelli.lean`, `HallIdentity.lean`, `HallJacobiTrudi.lean`) |
 | §7 Schur classes: `q`-hook formula, unipotent degree, Giambelli's identity `s_ν = det[s_{(s_i\|t_j)}]` in the Hall algebra | proved, standard axioms only (`HallGiambelli.lean`, `Tableaux/GiambelliRing.lean`, `HallGiambelliIdentity.lean`) |
+| §7 The label characters of the proof: `ψ_r(Ξ_c)·\|T_c\| = (−1)^r`; power-sum classes through the hooks, `ψ(p_n) = 1/(1−q^n)`; `ψ(Ξ_c) = ±∏_P ψ(p_{deg P})` | proved, standard axioms only (`LabelSpecialize.lean`, `HallPowerSums.lean`) |
 | §7 `s_ν` is the unipotent character of `ν` (Green's theorem); the good-form idempotents in terms of Schur classes | not formalized |
 
 ## Layout
@@ -100,6 +101,8 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/HallIdentity.lean` | the Hall product at the identity: for `f` of degree `a`, `(f * h)(1_{a+b}) = [a+b choose a]_q · f(1_a) · h(1_b)` (`mul_apply_idClass`); the specialisation `ψ_n(f) = f(1_n)/(q;q)_n` is then exactly multiplicative (`specialize_mul`), the `q`-analogue of the exponential specialisation `s_λ ↦ f^λ/n! = 1/H(λ)`, and sends the trivial characters `h_n` of `GL_n(𝔽_q)` to `1/(q;q)_n` (`specialize_triv`, `specialize_triv_mul_triv`), as `h_n ↦ 1/n!`. Products of homogeneous class functions are homogeneous (`isHomog_mul`) and specialise factor by factor (`specialize_prod`), so the Jacobi–Trudi determinant `det[h_{ℓ_i−c}]` of trivial characters, a class function in GRH's Hall algebra, specialises to the numeric determinant `det[1/(q;q)_{ℓ_i−c}]` (`specialize_det_jtMatrix`). That determinant is, up to reversing the rows and explicit signs and powers of `q` on rows and columns, the one evaluated in `Tableaux/QJacobiTrudi.lean`; `HallJacobiTrudi.lean` joins the two. That `det[h_{ℓ_i−c}]` is the unipotent character of `GL_n(𝔽_q)` attached to the diagram is Green's theorem and is not formalised here |
 | `HookRH/HallJacobiTrudi.lean` | the Jacobi–Trudi determinant of trivial characters, evaluated: the entries of the `q`-Jacobi–Trudi matrix are those of `[1/(q;q)_{ℓ_i−c}]` up to signs and `q^{c(c−1)/2}` (`qJacobiTrudi_entry`), so `ψ_n(det[h_{ℓ_i−c}]) · H'_q(ν) · (−1)^{∑ℓ_i} · q^{∑_c c(c−1)/2} = q^E` (`specialize_det_jtMatrix_mul'`, with the sign of the reversal of `Fin N` computed as `(−1)^{∑_c c}` in `sign_revPerm`), joining the Hall-algebra bridge to the numeric identity |
 | `HookRH/HallGiambelli.lean` | Schur classes and the Giambelli bridge in the Hall algebra: the Schur class `s_ν = sign(rev)·det[h_{ℓ_i−c}]` (`schur`) is homogeneous of degree `|ν|` (`isHomog_schur`) and satisfies the `q`-hook formula `ψ_{|ν|}(s_ν) · ∏_□(1−q^{h(□)}) = q^{n(ν)}`, `n(ν) = ∑ i ν_i` (`specialize_schur_mul_hookProd`, via `∑_{i<j} ℓ'_i = n(ν) + ∑_c c(c−1)/2`, `sum_Ioi_ell_rev`); at the identity, `s_ν(1_n) · ∏_□(1−q^{h(□)}) = q^{n(ν)} (q;q)_n`, Green's degree formula for unipotent characters (`schur_apply_one_mul_hookProd`; that `s_ν` *is* the unipotent character is not formalised). The hook classes `s_{(a\|b)}` (`hookChar`) specialise to the `q`-Giambelli entries, `ψ(s_{(a\|b)}) · (q;q)_a (q;q)_b (1−q^{1+a+b}) = q^{b(b+1)/2}` (`specialize_hookChar`, from the `q`-Giambelli identity in Durfee rank one, `hookProdWith_hookShape`); a determinant of homogeneous entries specialises entrywise (`specialize_det_of_isHomog`); so `ψ(det[s_{(s_i\|t_j)}]) · H_q(ν) = q^{∑_j t_j(t_j+1)/2} · q^{∑_{i<j}(s_j+t_j+1)}` (`specialize_det_giambelli_mul`). With `|ν| = ∑s_i + ∑(t_j+1)` (`sum_eq_frobenius`) and `n(ν) = ∑_j t_j(t_j+1)/2 + ∑_{i<j}(s_j+t_j+1)` (`sum_mul_eq_frobenius`), both by double counting the boxes below the Durfee square (`sum_leg_rows`), this gives the specialised Giambelli identity `ψ_{|ν|}(det[s_{(s_i\|t_j)}]) = ψ_{|ν|}(s_ν)` (`specialize_det_giambelli_eq`) |
+| `HookRH/LabelSpecialize.lean` | the label characters `Ξ_c` of the GRH proof under the specialisation: `\|GL_r(𝔽_q)\| = q^{r(r−1)/2} (−1)^r (q;q)_r` (`card_GL_eq`), so the exact degree gives `ψ_r(Ξ_c) · \|T_c\| = (−1)^r` (`specialize_labelChar_mul_torusOrder`) and `ψ_r(Ξ_c) = (−1)^r ∏_{P\|c} 1/(q^{deg P} − 1)` (`specialize_labelChar`) |
+| `HookRH/HallPowerSums.lean` | power-sum classes through the hooks: the hook signs of the Giambelli reduction are `(−1)^b` (`hookSign_eq`, the column permutation of a hook being a rotation, `frobeniusPerm_hookShape_zero`), so `s_{(a\|b)} = (−1)^b G(a+1, b)` (`hookChar_eq_neg_one_pow`); `p_n = ∑_{a+b+1=n} (−1)^b s_{(a\|b)}` (`powerSum`) has `ψ_n(p_n) = 1/(1 − q^n)` (`specialize_powerSum`, from Cauchy's `q`-binomial theorem at `z = −q`, `sum_qbinomial_neg`); and the label characters specialise like products of power sums, `ψ_r(Ξ_c) = (−1)^{r+#P} ∏_P ψ(p_{deg P})` (`specialize_labelChar_eq_prod_powerSum`). That `Ξ_c = ±∏ p_{deg P}` as class functions is Green's theorem, not formalised |
 | `HookRH/HallGiambelliIdentity.lean` | **Giambelli's identity in the Hall algebra**: `s_ν = det[s_{(s_i\|t_j)}]_{i,j<d}` as class functions (`schur_eq_det_giambelliMatrix`). By `Tableaux/GiambelliRing.lean`, `s_ν = ±det[G(s_i+1, t_j)]` (`schur_eq_units_smul_det`); for a hook this is one entry, `s_{(a\|b)} = κ_b · G(a+1, b)` with a sign depending only on the leg (`hookChar_eq`, `frobeniusPerm_hookShape`); so `s_ν = z · det[s_{(s_i\|t_j)}]` with `z = ±1`, and `z = 1` because both sides have the same nonzero specialisation (`specialize_det_giambelli_eq`, `specialize_schur_mul_hookProd`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
@@ -297,8 +300,17 @@ the same determinantal shape at every place.
 Still to do in this direction: the local factors themselves, at the archimedean places the Rallis
 products whose normalisation is the hook numbers (`New/Determinant/Chain/NormOfChain.lean`), at the
 finite places the valuations controlled by the prime sums, and the link between the two finite-place
-pictures: that `s_ν` is the unipotent character of `ν` (Green's theorem), and how the idempotents of
-the good forms decompose on these characters.
+pictures beyond the specialisation: that `s_ν` is the unipotent character of `ν` and `Ξ_c` a product of
+power sums (Green's theorem), and the full change of basis between power sums and Schur classes
+(Murnaghan–Nakayama for all border strips).
+
+The label characters `Ξ_c` of the proof sit on the power-sum side. Their exact degree gives
+`ψ_r(Ξ_c) · |T_c| = (−1)^r`, i.e. `ψ_r(Ξ_c) = (−1)^r ∏_{P|c} 1/(q^{deg P} − 1)`
+(`HookRH/LabelSpecialize.lean`). The power-sum classes, defined through the hooks by
+`p_n = ∑_{a+b+1=n} (−1)^b s_{(a|b)}`, specialise to `ψ(p_n) = 1/(1 − q^n)` (Cauchy's `q`-binomial
+theorem; the hook signs are `(−1)^b`), so `ψ_r(Ξ_c) = (−1)^{r+#P} ∏_P ψ(p_{deg P})`
+(`HookRH/HallPowerSums.lean`): the identity coefficient of the good-form idempotents is a product
+of alternating sums of `ψ`-values of hook classes.
 
 ## Axioms
 
@@ -307,7 +319,8 @@ the standard axioms `propext`, `Classical.choice` and `Quot.sound`. There is no 
 added axiom. What remains unformalized is listed in the table above: the relative moment identity
 (stated as a proposition), the tableaux corollary and the readings that need tableaux, Gaussian
 measures or representation theory, the consequences of §6, and the identification of the Schur
-classes with unipotent characters (Green's theorem).
+classes with unipotent characters and of the label characters with products of power sums (Green's
+theorem).
 
 ## Building
 

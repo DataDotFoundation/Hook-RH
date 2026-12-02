@@ -1,6 +1,7 @@
 import HookRH.HallJacobiTrudi
 import HookRH.HallGiambelli
 import HookRH.HallGiambelliIdentity
+import HookRH.HallPowerSums
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -173,3 +174,10 @@ import HookRH.Radial
 #print axioms HookRH.det_jtR_eq
 #print axioms HookRH.hookChar_eq
 #print axioms HookRH.schur_eq_det_giambelliMatrix
+#print axioms HookRH.GreenDegree.card_GL_eq
+#print axioms HookRH.GreenDegree.specialize_labelChar_mul_torusOrder
+#print axioms HookRH.GreenDegree.specialize_labelChar
+#print axioms HookRH.hookSign_eq
+#print axioms HookRH.hookChar_eq_neg_one_pow
+#print axioms HookRH.specialize_powerSum
+#print axioms HookRH.specialize_labelChar_eq_prod_powerSum

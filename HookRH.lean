@@ -45,3 +45,5 @@ import HookRH.HallJacobiTrudi
 import HookRH.HallGiambelli
 import HookRH.Tableaux.GiambelliRing
 import HookRH.HallGiambelliIdentity
+import HookRH.LabelSpecialize
+import HookRH.HallPowerSums
