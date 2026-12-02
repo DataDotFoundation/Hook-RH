@@ -1,3 +1,4 @@
+import HookRH.GreenDegree
 import HookRH.Tableaux.QHooks
 import HookRH.Tableaux.JacobiTrudi
 import HookRH.FrameConstant
@@ -123,3 +124,5 @@ import HookRH.Radial
 #print axioms HookRH.hookProdWith_mul_prod
 #print axioms HookRH.qHookProd_mul_prod
 #print axioms HookRH.qHookProd_neg_mul_prod
+#print axioms HookRH.GreenDegree.torusOrder_mul
+#print axioms HookRH.GreenDegree.labelChar_one_mul_eq_card
