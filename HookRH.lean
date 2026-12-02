@@ -42,3 +42,4 @@ import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.HookBounds
 import HookRH.Tableaux.QGiambelli
 import HookRH.HallJacobiTrudi
+import HookRH.HallGiambelli

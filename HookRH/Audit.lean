@@ -1,4 +1,5 @@
 import HookRH.HallJacobiTrudi
+import HookRH.HallGiambelli
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -154,3 +155,11 @@ import HookRH.Radial
 #print axioms HookRH.specialize_det_jtMatrix_mul
 #print axioms HookRH.sign_revPerm
 #print axioms HookRH.specialize_det_jtMatrix_mul'
+#print axioms HookRH.HallIdentity.specialize_det_of_isHomog
+#print axioms HookRH.isHomog_schur
+#print axioms HookRH.sum_Ioi_ell_rev
+#print axioms HookRH.specialize_schur_mul_hookProd
+#print axioms HookRH.schur_apply_one_mul_hookProd
+#print axioms HookRH.hookProdWith_hookShape
+#print axioms HookRH.specialize_hookChar
+#print axioms HookRH.specialize_det_giambelli_mul

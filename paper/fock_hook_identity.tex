@@ -472,8 +472,30 @@ $\psi_n(f)=f(1_n)/(q;q)_n$ is multiplicative on homogeneous class functions and 
 character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, so it sends the Jacobi--Trudi determinant
 $\det[h_{\ell_i-c}]$ in the Hall algebra to $\det[1/(q;q)_{\ell_i-c}]$, which the $q$-Jacobi--Trudi
 identity evaluates: up to an explicit sign and power of $q$, the value at the identity of this class
-function is $(q;q)_n/\prod_\square(q^{h(\square)}-1)$. By Green's theory that class function is the unipotent character attached to
-the diagram; this identification is not formalized here.
+function is $(q;q)_n/\prod_\square(q^{h(\square)}-1)$. With the columns in the standard order this
+determinant is the Schur class $s_\nu$, homogeneous of degree $|\nu|$, and the sign and the power of
+$q$ come out exactly: with $H_q(\nu)=\prod_\square(1-q^{h(\square)})$ and $n(\nu)=\sum_i i\,\nu_i$,
+\[
+\psi_{|\nu|}(s_\nu)\cdot H_q(\nu)=q^{n(\nu)},\qquad\text{that is}\qquad
+s_\nu(1_n)=q^{n(\nu)}\,\frac{\prod_{m\le n}(q^m-1)}{\prod_\square(q^{h(\square)}-1)},
+\]
+the principal specialisation $s_\nu(1,q,q^2,\dots)$ of the classical theory, and Green's degree
+formula for the unipotent character of $GL_n(\mathbb F_q)$ attached to $\nu$. That $s_\nu$ is that
+character (up to sign) is Green's theorem, which is not formalized here; its degree is.
+
+The Giambelli form lifts to the Hall algebra in the same way. The hook classes
+$s_{(a\mid b)}=s_{(a+1,1^b)}$ specialise to the entries of the $q$-Giambelli matrix up to a column
+factor, $\psi(s_{(a\mid b)})\,(q;q)_a(q;q)_b(1-q^{1+a+b})=q^{b(b+1)/2}$ (the $q$-Giambelli identity
+in Durfee rank one computes the $q$-hook product of a hook), and the specialisation of a
+determinant of homogeneous entries of degrees $a_i+b_j$ is the determinant of the specialisations.
+So for $\nu$ of Durfee rank $d$ with Frobenius coordinates $(s\mid t)$,
+\[
+\psi\bigl(\det[s_{(s_i\mid t_j)}]_{i,j<d}\bigr)\cdot H_q(\nu)
+=q^{\sum_j t_j(t_j+1)/2}\;q^{\sum_{i<j}(s_j+t_j+1)}:
+\]
+at the chosen finite places, the Giambelli determinant of class functions has the same shape as the
+Giambelli expression of the hook numbers at the infinite places, with the multiplicative Cauchy
+kernel in place of the additive one.
 
 \subsection*{What remains asymmetric}
 The frame is now the same at every place: one Gram determinant, a local bound at each place at its
