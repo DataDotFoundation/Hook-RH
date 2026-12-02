@@ -50,3 +50,10 @@ import HookRH.HallPowerSums
 import HookRH.TateNormalization
 import HookRH.TateGaussian
 import HookRH.ExactChain
+import HookRH.IndexExponent
+import HookRH.ExactExponent
+import HookRH.NormPow
+import HookRH.ExactExchange
+import HookRH.ExactTriangle
+import HookRH.ExactE
+import HookRH.ExactFinal

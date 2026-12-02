@@ -5,6 +5,7 @@ import HookRH.HallPowerSums
 import HookRH.TateNormalization
 import HookRH.TateGaussian
 import HookRH.ExactChain
+import HookRH.ExactFinal
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -200,3 +201,14 @@ import HookRH.Radial
 #print axioms HookRH.ExactChain.liftDeterminant_div_one
 #print axioms HookRH.ExactChain.twistFactor_one
 #print axioms HookRH.ExactChain.chainDeterminant_div_one_eq
+#print axioms HookRH.IndexExponent.card_increasingPairs
+#print axioms HookRH.IndexExponent.card_parabolic_blockNumber
+#print axioms HookRH.ExactExponent.exists_stdLevelIndex_lastLevel_eq_explicit
+#print axioms HookRH.ExactExchange.adjExp_eq
+#print axioms HookRH.ExactExchange.exists_triangleTransposedLift_adjoint_comm
+#print axioms HookRH.ExactExchange.exists_triangleLift_triangleTransposedLift_comm
+#print axioms HookRH.ExactTriangle.exists_isTriangle
+#print axioms HookRH.ExactTriangle.exists_inner_weightedChain_eq
+#print axioms HookRH.ExactE.div_chainDeterminant_one_eq
+#print axioms HookRH.ExactFinal.twistFactor_eq
+#print axioms HookRH.ExactFinal.chainDeterminant_div_one_eq_euler
