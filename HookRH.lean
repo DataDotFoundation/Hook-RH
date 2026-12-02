@@ -1,18 +1,17 @@
-import HookRH.Fock.Basic
-import HookRH.Fock.Cayley
-import HookRH.Fock.CayleyConst
-import HookRH.Fock.HookIdentity
-import HookRH.Tableaux.Hooks
-import HookRH.ColourSplit
-import HookRH.Bridge
-import HookRH.RelativeFock
-import HookRH.RelativeFockBridge
-import HookRH.Places
-import HookRH.Radial
-import HookRH.CentredScaling
-import HookRH.CentredAdelicSum
-import HookRH.CentredFock
-import HookRH.CentredWeil
-import HookRH.CentredJets
-import HookRH.CentredWeights
-import HookRH.StaircaseColumns
+import HookRH.Layers
+import HookRH.Rewrite
+import HookRH.Appendix
+import HookRH.Complements
+
+/-!
+# Hook-RH
+
+The Lean companion of *Symmetries across places in the Lean proof of GRH*, organised as the paper:
+
+* `HookRH.Layers` — §2, two layers of normalisation (across places; recursion);
+* `HookRH.Rewrite` — §4, the formalized rewrite of parts of the condensed proof;
+* `HookRH.Appendix` — the appendices;
+* `HookRH.Complements` — the complements (`paper/complements.tex`).
+
+`HookRH.Audit` prints the axioms of the main results.
+-/

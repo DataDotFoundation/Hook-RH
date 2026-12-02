@@ -1,0 +1,285 @@
+% Draft. Compile with xelatex or lualatex.
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[no-math]{fontspec}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}[2]{\langle #1,#2\rangle_{F}}
+\newcommand{\lean}[1]{{\ttfamily\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\crh}[1]{\lean{condensed-rh:\allowbreak #1}}
+\newcommand{\hrh}[1]{\lean{hook-rh:\allowbreak #1}}
+\newcommand{\ml}[1]{\lean{mathlib:\allowbreak #1}}
+\newcommand{\tc}[1]{\lean{tauceti:\allowbreak #1}}
+\newcommand{\core}[1]{\lean{lean:\allowbreak #1}}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{3em}
+
+\title[Complements]{Complements to ``Symmetries across places in the Lean proof of GRH''}
+\author{Paul-Olivier Dehaye}
+\address{Université de Genève}
+\email{paul-olivier.dehaye@unige.ch}
+\author{Marcel Fröhlich}
+\email{mail@marcel-froehlich.de}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Material removed from the paper as less directly relevant to its argument: a conjectural relative Fock
+space normalized across the infinite places, further readings of the hook number, a conjectural local
+moment formula with the same shape at every place, the $q$-Jacobi--Trudi identity, and the statements of
+the paper in the normalization used by the formalization. Notation and references
+(\crh{$\langle$name$\rangle$}, \hrh{$\langle$name$\rangle$}) are those of the paper.
+\end{abstract}
+
+\maketitle
+
+Throughout, $\mathrm{hk}(\kappa,N)$ is the Fischer norm of the highest-weight polynomial $P_\kappa$, and
+$\mu_T=e^{-2\pi|z|^2}\,2\,dx\,dy$ is Tate's Gaussian; we recall the main result of the paper.
+
+\begin{theorem}[Fock hook identity; Lean]\label{thm:hook}
+$\mathrm{hk}(\kappa,N)=\prod_{\tau}H(\lambda_\tau)$, the product over the places of the hook products of
+the diagrams $\lambda_\tau$ encoded by $\kappa$.
+\end{theorem}
+
+\section{The relative Fock space}\label{app:relative}
+On the stage-$q$ staircase of the proof, $q=m-j$, the local highest-weight polynomial is
+\[
+P_q(Z)=\Delta_q(Z)^{B}\prod_{1\le h<q}\Delta_h(Z)^{g-1},\qquad g=\mathrm{gap},\quad
+B=\mathrm{halfGap}-t/2-1,
+\]
+whose beta-numbers form the progression $B+g u$, $u<q$. At each complex place take a matrix $Z_v$ with
+independent entries of Tate's Gaussian law $\mu_T$, and weight the product measure by
+$\prod_v|P_q(Z_v)|^2$. The radial coordinates are the squared diagonal entries $r_{u,v}$ of the $QR$
+factor of $Z_v$; their logarithms are centred across places, not across $u$. The proposal is that, for
+the weighted measure and with $a_u=B+1+g u$,
+\[
+\frac{\displaystyle\int\prod_v|P_q(Z_v)|^2\;\exp\Bigl(\sum_{u,v}\tilde\eta_{u,v}\log r_{u,v}\Bigr)d\mu}
+{\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
+=\prod_{u<q}\prod_v\frac{\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})}{\zeta_{\mathbb C}(a_u)} .
+\]
+The right-hand side does not see the normalization of the Gaussian: the factors $(2\pi)^{-\tilde\eta}$
+cancel since the exponents are centred, so it is also $\prod\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. In
+the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage $q+1$
+multiplies stage $q$ by the factor at $u=q$.
+
+The proposal is not proved. Two algebraic links hold. The Fock space of all places is the product of
+identical one-place Fock spaces,
+$\langle\prod_\tau p_\tau,\prod_\tau q_\tau\rangle=\prod_\tau\langle p_\tau,q_\tau\rangle$; and per place
+$\mathrm{hk}=\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$, a radial part over an angular part, so that
+for place-dependent integer shifts of the staircase, centred across the places, the ratio of radial
+parts is exactly the product of Gamma ratios above. At integer points the relative moments are ratios
+of hook numbers of place-dependent diagrams, corrected by their angular parts, and the denominator is
+the hook number itself: $(2\pi)^{|\mu^-_j|}\int\prod_v|P_q(Z_v)|^2d\mu_T=\mathrm{hk}(\mu^-_j)$, which
+the Fock hook identity (Theorem~\ref{thm:hook}) evaluates.
+
+Every quantity is then a product of local zeta values along arithmetic progressions of step $g$, and
+those are Barnes functions: normalizing $\Gamma_2(\cdot\mid1,g)$ by $\Gamma_2(z+g)=\Gamma_2(z)/\Gamma(z)$,
+$\prod_{u<q}\Gamma(z+gu)=\Gamma_2(z\mid1,g)/\Gamma_2(z+qg\mid1,g)$; since $g$ is an integer, Gauss
+multiplication rewrites this as Barnes $G$ values on a grid of spacing $1/g$; and over the chain of
+lifts the stages nest, so the product over $j$ is a triple gamma $\Gamma_3(\cdot\mid 1,g,g)$. One local
+zeta value per box, a $G$ per diagram, a $\Gamma_3$ per chain. Tate's normalization does not simplify
+these functions: $\prod_{u<q}\zeta_{\mathbb C}(z+gu)=(2\pi)^{q(1-z)-gq(q-1)/2}\prod_{u<q}\Gamma(z+gu)$, and
+the powers of $2\pi$ cancel in the relative moments. What it gives is a finite-place counterpart of the
+same shape: $\prod_{u<q}\zeta_p(z+gu)=1/(p^{-z};p^{-g})_q$, a $q$-Pochhammer symbol in base $p^{-g}$, so
+that $\Gamma_2$ and $\Gamma_3$ correspond to finite and nested $q$-Pochhammer products; and Gauss's formula
+$\prod_{k<g}\zeta_{\mathbb C}(z+k/g)=(2\pi)^{g-1}g^{1/2-gz}\zeta_{\mathbb C}(gz)$ corresponds to
+$\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$ over the unramified characters of order dividing $g$.
+
+The normalization does not make the estimates of the GRH proof sharper:
+\begin{itemize}
+\item \emph{Product one is free.} For a nonzero algebraic number the product of its absolute values
+over all places is already $1$. The proof's height budget (\tc{TauCeti\.PrimePadicIso\.HeightLe}) is a sum of place-by-place
+excesses, and it already optimises over a free scalar normalization. Rescalings that do not depend on
+the twist cancel in the ratios the proof uses.
+\item \emph{Unit-modulus phases are invisible.} Every quantity bounded is a Gram determinant or a
+squared absolute value, so a phase on rows or columns of the frame matrices changes no term; a
+transcendental phase, such as Hardy's $e^{i\theta(t)}$ itself, would moreover destroy the $\ell$-adic
+height bounds. What carries over from the Hardy phase is the constraint of norm one, not the phase.
+\item \emph{The fluctuations are negligible at the actual parameters.} With $a_u\approx g(u+\tfrac12)$ the
+variance of the relative radial coordinates is of order $(\log q)/g$, astronomically small. The content
+is in the main term, which is linear in $g$ and Barnes-exact.
+\end{itemize}
+
+\section{Readings of the hook number}\label{app:readings}
+Theorem~\ref{thm:hook} gives at once:
+\begin{corollary}
+$f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
+\end{corollary}
+
+\subsection*{Several readings}
+The same integer $\mathrm{hk}(\lambda)=\|v_\lambda\|^2$ has the following equivalent descriptions.
+
+\medskip
+\noindent\begin{tabular}{@{}P{0.25\textwidth}P{0.7\textwidth}@{}}
+\hline
+Reading & $\mathrm{hk}(\lambda)$ equals\\\hline
+Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$\\
+Tate's Gaussian & $\displaystyle(2\pi)^{|\lambda|}\int|v_\lambda(Z)|^2d\mu_T$, $Z$ a matrix of i.i.d.\ entries of law $\mu_T$\\
+Hook product & $\prod_{\square\in\lambda}h(\square)$\\
+Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$\\
+Giambelli & $1/\det\bigl[1/(s_i!\,t_j!\,(1+s_i+t_j))\bigr]_{i,j<d}$\\
+Tableaux & $|\lambda|!/f^\lambda$\\
+Representations & $\|s_\lambda(X)\|^2/\dim V_\lambda$: $v_\lambda$ is the highest-weight matrix coefficient of $V_\lambda$\\
+Cayley--Capelli & $\prod$ over columns of the eigenvalues $\prod_i(\mu_i+n-i)$ of $\det(\partial)\det X$ on highest-weight vectors\\
+\hline
+\end{tabular}
+
+\medskip
+\noindent On polynomials with real coefficients, homogeneous of degree $D$,
+$\F{p}{q}=(2\pi)^D\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,d\mu_T(z)$, since the monomials are orthogonal for
+both and $\int|z|^{2a}d\mu_T=a!/(2\pi)^a$ \cite{Ba,Fi,Ta}. So the Fock hook identity (Theorem~\ref{thm:hook}) is a moment identity
+for matrices with independent entries of Tate's law,
+\[
+\int\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}d\mu_T=\prod_{\square\in\lambda}\frac{h(\square)}{2\pi},
+\]
+whose case $\lambda=(1^n)$ is $\int|\det Z|^2d\mu_T=n!/(2\pi)^n$. In the proof the three readings play
+different roles: the adjunctions $x_v^*=\partial_v$ and $\det X^*=\det(\partial)$ are the Fischer reading,
+the uniqueness step is the representation-theoretic reading, and the constant is computed in the
+combinatorial reading.
+
+\begin{remark}
+The constant $\prod_r(\mu_r+n-r)$ is a Cayley--Capelli eigenvalue, cf.\ \cite{CSS,FK}; the count above
+avoids the Capelli identity. The step requires the new column to be the tallest one: adding a column of
+height $h<\ell(\mu)$ does not give a multiple of $v_\mu$ (exact arithmetic).
+\end{remark}
+
+
+\subsection*{Arithmetic}
+Only the primes up to the largest hook length divide $\mathrm{hk}$, hence only those primes occur in the
+denominators of the dual bases of \crh{src\slash{}Lib\slash{}GLn\slash{}Dual.lean}.
+
+
+\section{A local moment formula at every place}
+In Tate's normalization the archimedean Fock moment has a counterpart at a finite place of the same
+form. For a place $v$, let $\mu_v$ be the standard self-dual vector on $M_N(F_v)$: Tate's Gaussian on
+each entry at a complex place, the indicator of $M_N(\mathcal O_v)$ with $\mathrm{vol}\,M_N(\mathcal O_v)=1$
+at a finite place. Let $\zeta_v$ be Tate's local factor, $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ and
+$\zeta_v(s)=(1-q_v^{-s})^{-1}$, and $\beta_i=\lambda_i+N-1-i$ the beta-numbers of $\lambda$.
+
+\begin{conjecture}\label{conj:local}
+For every place $v$,
+\[
+\int_{M_N(F_v)}\prod_h|\Delta_h(X)|_v^{\kappa(h)}\,d\mu_v
+=\prod_{i}\frac{\zeta_v(\beta_i+1)}{\zeta_v(1)}\prod_{i<j}\frac{\zeta_v(\beta_i-\beta_j)}{\zeta_v(\beta_i-\beta_j+1)} .
+\]
+\end{conjecture}
+
+At a complex place, where $|\cdot|_{\mathbb C}=|\cdot|^2$, $\zeta_{\mathbb C}(1)=1$ and
+$\zeta_{\mathbb C}(m)/\zeta_{\mathbb C}(m+1)=2\pi/m$, this is the Fock hook identity (Theorem~\ref{thm:hook}) in Tate's normalization.
+For the powers of $\det$, $\lambda=(k^N)$, the right side telescopes to $\prod_{m\le N}\zeta_v(k+m)/\zeta_v(m)$,
+the local zeta integral of Godement and Jacquet of the standard vector, at every place. At a finite
+place we have checked the formula in exact arithmetic (counting modulo $p^K$) for $N=2$ at $p=2,3,5$, and
+by Monte Carlo for $N=3$ at $p=2,3$. The second product is the Gindikin--Karpelevich $c$-function at
+$\beta=\lambda+\rho$, and the first is of Godement--Jacquet type, so the radial and angular parts of the
+hook number are, at every place, the two classical local factors of Langlands' normalization. The
+specializations of class functions above are the depth-zero shadow of this formula: they match the
+infinite places in shape (Giambelli, Cauchy kernel), not as the same formula.
+
+\section{The $q$-Jacobi--Trudi identity}
+With $H_x(\nu)=\prod_\square(1-x^{h(\square)})$ and $\ell'_i=\ell_{N-1-i}$ the reversed beta-numbers,
+\[
+H_x(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(x^{\ell'_i}-x^j)}{\prod_{m\le\ell'_i}(x^m-1)}\Bigr]_{i,k<N}=(-1)^{|\nu|}x^{E},\qquad
+E=\sum_{i<j}\ell'_i,
+\]
+the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, by the same proof from the
+$q$-analogue of Frobenius's identity (Lean).
+
+\section{The formalized normalization}\label{app:formal}
+
+The formalization works in the normalization in which the algebra is exact; the statements of the main
+text in Tate's normalization of the paper follow from these by characters of the degree,
+\begin{gather*}
+\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P},\\
+\psi^T_n=(-q)^n\psi_n,\qquad \zeta_{\mathbb C}(a+1)=a!/(2\pi)^a .
+\end{gather*}
+
+\subsection*{At the archimedean places}
+On polynomials with real coefficients,
+$\F{p}{q}=\pi^{-d}\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,e^{-|z|^2}\,dz$, since the monomials are
+orthogonal for both and $\pi^{-1}\int|z|^{2a}e^{-|z|^2}dz=a!$ \cite{Ba,Fi}. So the Fock hook identity (Theorem~\ref{thm:hook}) is
+a moment identity for the complex Ginibre ensemble,
+\[
+\mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
+\]
+whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$, and the relative moments of
+Section~\ref{app:relative} are the ratios $\prod_{u,v}\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. The archimedean
+term of the direction amount is, as in the GRH formalization,
+\begin{align*}
+\delta_\infty&=\sum_\tau\bigl(\log\kappa_\tau!+\kappa_\tau\log(M/\Omega)\bigr)\\
+&=f\bigl(\log\Gamma(\bar\kappa+1)+\bar\kappa\log(M/\Omega)\bigr)
++\sum_\tau\log\frac{\Gamma(\bar\kappa+1+\tilde\kappa_\tau)}{\Gamma(\bar\kappa+1)} .
+\end{align*}
+
+\subsection*{At the finite places}
+Since the value at the identity of a product of class functions of degrees $a$ and $b$ is
+$\binom{a+b}{a}_q$ times the product of their values, $f\mapsto f(1_n)/|GL_n(\mathbb F_q)|$ is
+multiplicative only up to $q^{ab}$. Dividing instead by $(q;q)_n=\prod_{m\le n}(1-q^m)$, the prime-to-$p$
+part of $|GL_n(\mathbb F_q)|$ up to sign, makes $\psi_n(f)=f(1_n)/(q;q)_n$ exactly multiplicative, in base
+$q$; Tate's $\psi^T_n=(-q)^n\psi_n$ is the same up to a character of the degree. In this base, with
+$H'_q(\nu)=\prod_\square(q^{h(\square)}-1)$ and $H_q(\nu)=\prod_\square(1-q^{h(\square)})$,
+\begin{gather*}
+H'_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(q^m-1)}\Bigr]_{i,k<N}=q^{E},\\
+H_q(\nu)\cdot\det\Bigl[\frac{1}{(q;q)_{s_i}\,(q;q)_{t_j}\,(1-q^{1+s_i+t_j})}\Bigr]_{i,j<d}
+=q^{\sum_{i<j}(s_j+t_j+1)}.
+\end{gather*}
+The specialization $\psi_n$ sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, and
+\[
+\psi_{|\nu|}(s_\nu)\cdot H_q(\nu)=q^{n(\nu)},\qquad\text{that is}\qquad
+s_\nu(1_n)=q^{n(\nu)}\,\frac{\prod_{m\le n}(q^m-1)}{\prod_\square(q^{h(\square)}-1)},
+\]
+the principal specialization $s_\nu(1,q,q^2,\dots)$ of the classical theory. The hook classes specialize to
+the entries of the $q$-Giambelli matrix up to a column factor,
+$\psi(s_{(a\mid b)})\,(q;q)_a(q;q)_b(1-q^{1+a+b})=q^{b(b+1)/2}$, so that
+\[
+\psi\bigl(\det[s_{(s_i\mid t_j)}]_{i,j<d}\bigr)\cdot H_q(\nu)
+=q^{\sum_j t_j(t_j+1)/2}\;q^{\sum_{i<j}(s_j+t_j+1)},
+\]
+and since $n(\nu)=\sum_j t_j(t_j+1)/2+\sum_{i<j}(s_j+t_j+1)$ the two evaluations agree, which fixes the
+sign in the Giambelli identity. (The column factor, where Tate's normalization has a row factor, is the
+transposition.) For the label characters, $\psi_r(\Xi_c)\cdot|T_c|=(-1)^r$, and with
+$\psi_n(p_n)=1/(1-q^n)$,
+\[
+\psi_r(\Xi_c)=(-1)^{r+\#\{P\mid c\}}\prod_{P\mid c}\psi(p_{\deg P})
+=\pm\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^b\,\psi\bigl(s_{(a\mid b)}\bigr).
+\]
+
+\begin{thebibliography}{9}
+\bibitem{Ba} V.~Bargmann, \emph{On a Hilbert space of analytic functions and an associated integral
+transform}, Comm.\ Pure Appl.\ Math.\ 14 (1961).
+\bibitem{Fi} E.~Fischer, \emph{Über die Differentiationsprozesse der Algebra}, J.\ reine angew.\
+Math.\ 148 (1918).
+\bibitem{BG} D.~Bump, A.~Gamburd, \emph{On the averages of characteristic polynomials from classical
+groups}, Comm.\ Math.\ Phys.\ 265 (2006), 227--274.
+\bibitem{CSS} S.~Caracciolo, A.~D.~Sokal, A.~Sportiello, \emph{Algebraic/combinatorial proofs of
+Cayley-type identities for derivatives of determinants and pfaffians}, Adv.\ Appl.\ Math.\ 50 (2013).
+\bibitem{Ar} S.~J.~Arakelov, \emph{Intersection theory of divisors on an arithmetic surface}, Izv.\
+Akad.\ Nauk SSSR Ser.\ Mat.\ 38 (1974), 1179--1192.
+\bibitem{CS} D.~Clausen, P.~Scholze, \emph{Lectures on condensed mathematics}, 2019.
+\bibitem{De} P.-O.~Dehaye, \emph{Joint moments of derivatives of characteristic polynomials},
+Algebra Number Theory 2 (2008), no.~1, 31--68. \href{https://doi.org/10.2140/ant.2008.2.31}{doi:10.2140/ant.2008.2.31},
+\href{https://arxiv.org/abs/math/0703440}{arXiv:math/0703440}.
+\bibitem{DeL} P.-O.~Dehaye, \emph{Combinatorics of lower order terms in the moment conjectures for
+the Riemann zeta function}, preprint, 2012, \href{https://arxiv.org/abs/1201.4478}{arXiv:1201.4478}.
+\bibitem{FK} J.~Faraut, A.~Korányi, \emph{Analysis on Symmetric Cones}, Oxford, 1994.
+\bibitem{FRT} J.~S.~Frame, G.~de~B.~Robinson, R.~M.~Thrall, \emph{The hook graphs of the symmetric
+group}, Canad.\ J.\ Math.\ 6 (1954).
+\bibitem{Fu} W.~Fulton, \emph{Young Tableaux}, London Math.\ Soc.\ Student Texts 35, Cambridge, 1997.
+\bibitem{GW} R.~Goodman, N.~R.~Wallach, \emph{Symmetry, Representations, and Invariants}, Springer, 2009.
+\bibitem{Ta} J.~T.~Tate, \emph{Fourier analysis in number fields, and Hecke's zeta-functions}, in
+J.~W.~S.~Cassels, A.~Fröhlich (eds.), \emph{Algebraic Number Theory}, Academic Press, 1967, 305--347.
+\bibitem{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford, 1995.
+\end{thebibliography}
+
+\end{document}

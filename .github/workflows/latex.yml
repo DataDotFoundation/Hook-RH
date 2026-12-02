@@ -20,7 +20,9 @@ jobs:
       - name: Compile paper (XeLaTeX)
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: fock_hook_identity.tex
+          root_file: |
+            fock_hook_identity.tex
+            complements.tex
           working_directory: paper
           latexmk_use_xelatex: true
           extra_system_packages: font-dejavu
@@ -29,4 +31,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fock_hook_identity
-          path: paper/fock_hook_identity.pdf
+          path: |
+            paper/fock_hook_identity.pdf
+            paper/complements.pdf

@@ -1,129 +1,168 @@
 # Hook-RH
 
-A partial Lean formalization accompanying the paper *Formal proof of the Riemann Hypothesis: homogeneous
-structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
+The Lean companion of the paper *Normalizations and recursions in the Lean proof of GRH*
+(P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex),
+complements in [`paper/complements.tex`](paper/complements.tex)).
 
-The hook numbers of the Lean formalisation of GRH for Dirichlet L-functions
-([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
-commit [`5621350`](https://github.com/leanprover-community/riemann-hypothesis/commit/56213504fa5f5b758a85fd6d8aa19df1db58ce1b))
-are products of hook lengths.
+In studies of the moment conjectures for the Riemann zeta function, the conjectures take a simpler form
+with the Hardy phase, a normalization at the infinite places respectful of a global norm equal to 1, and
+lower order terms come out of Giambelli identities, which rest on a recursion on partitions by Durfee
+rank, arms and legs, and interleave factors at the infinite and the finite places. Aided by Lean, the
+paper explores how some of the most mysterious parts of the Lean proof of GRH for Dirichlet
+L-functions can be rewritten respecting those symmetries, with a more precise accounting of some of the
+bounds involved. The results are partial and preliminary. The aim is also to start a conversation with
+the mathematical community on tools that support the exploration of proof structures, now that formal
+proofs, many of them AI-assisted, are becoming abundant.
 
-`New.hookNumber κ N` is the Fock (Fischer) norm over ℤ of a product of leading principal minors,
-`P_κ = ∏_τ ∏_{h < N_τ} Δ_{τ,h}^{κ_τ(h)}`. The GRH proof uses it only through `hookNumber_pos` and
-`hookNumber_le`. This repository proves its value (the paper's Theorem 1, the *Fock hook identity*):
+This is not a new proof of anything. Hook-RH works on top of the condensed proof, which it does not
+modify.
 
-```lean
-theorem HookRH.hookNumber_eq_prod_hookProd (κ : Φ → ℕ → ℕ) (N : Φ → ℕ) :
-    New.hookNumber κ N = ∏ τ, (HookRH.hookProd (rowLen (κ τ) (N τ)) : ℤ)
+## Structure
 
-theorem HookRH.fockHookStatement : FockHookStatement
--- hookNumber κ N * ∏_τ ∏_{i<j} (β_i − β_j) = ∏_τ ∏_i β_i!,  β_i = λ_τ(i) + N_τ − 1 − i
+| module | paper |
+|---|---|
+| `HookRH.Layers.Places` | §2.1, the mathematical layer: normalization across places |
+| `HookRH.Layers.Recursion`, `HookRH.Layers.RecursionTheorems` | §2.2, the computational layer: recursion |
+| `HookRH.Rewrite.Skeleton` | §4.1, the skeleton of the lower bound, place by place |
+| `HookRH.Rewrite.InfinitePlaces` | §4.2, local factors at the infinite places: hook numbers |
+| `HookRH.Rewrite.FinitePlaces` | §4.3, local factors at the finite places: the Hall algebra |
+| `HookRH.Rewrite.Bounds` | §4.5, accounting of the bounds |
+| `HookRH.Appendix` | the appendices |
+| `HookRH.Complements` | the complements |
+
+Each folder has an umbrella module (`HookRH/Layers.lean`, `HookRH/Rewrite.lean`, …) whose docstring maps
+its files to the paper. Sections 3, 4.4 and 5 have no Lean of their own.
+
+## Referring to declarations
+
+The paper writes `condensed-rh:<name>` for a fully qualified declaration (or `condensed-rh:src/...` for a
+file) in the pinned condensed proof, `leanprover-community/riemann-hypothesis` at commit `c5a6c91`, and
+`hook-rh:<name>` for declarations of this repository; dependencies are `mathlib:`, `tauceti:` and
+`lean:` (core), at the versions in `lake-manifest.json`. An explicit commit can be added after the
+prefix, as in `condensed-rh@c5a6c91:New.Rows.hookNumberMinus_le`.
+
+## Reproducing
+
+```bash
+lake exe mathlib/cache get        # Mathlib's cache only
+lake build                        # builds the condensed proof's imported modules from source, then Hook-RH
+lake env lean HookRH/Audit.lean   # axioms of the main results
+lake build New Main               # the whole condensed proof, from source (needed by the audit script)
+scripts/scale_audit.sh 290        # x^1000 ≤ x₁ weakened to x^290 ≤ x₁ (and 999 → 49): the proof builds
+scripts/scale_audit.sh 280        # fails only in New.Spanning.Bessel.FillingData
+GAP=1 scripts/scale_audit.sh 1000 # halfGap r^8 → r^6 m^9 (threshold r^7 → r^6 m^8): the proof builds
 ```
 
-## The paper and what is formalized
+The audit script builds a private copy of the condensed proof in a temporary directory; nothing
+upstream is modified. The condensed proof's own build cache is not used here: it contains unverified
+third-party builds.
 
-The paper does not describe the formalization; it links here. This table maps it to the code.
+## Files
 
-| paper | status here |
-|---|---|
-| §1 Context: centring across the infinite places, product one, nesting of stages | proved (`RelativeFock.lean`) |
-| §1 Context: the relative moment identity for the weighted Gaussian Fock space | stated only (`ArchimedeanMellinBridge`), not proved |
-| §1 Context, Status: multiplicativity over places; radial ratio at integer shifts | proved (`Places.lean`, `Radial.lean`) |
-| §2 The object: `hk(κ, N)` | the GRH formalisation's `New.hookNumber` |
-| §3 Theorem 1 (hook product and beta-number forms) | proved, standard axioms only (`fockHookStatement`, `hookNumber_eq_prod_hookProd`) |
-| §3 Corollary `f^λ · ‖v_λ‖² = \|λ\|!` | not formalized (standard tableaux are not defined here) |
-| §4 Readings: Fischer, hook product, Frobenius, Cayley–Capelli, evaluation at `I` | proved (`fischer`, `fischer_hwv_eq_hookProd`, `frobenius`, `cayleyConst`, `evalI_detD_hwv_mul_det`) |
-| §4 Readings: Bargmann–Fock (Ginibre), tableaux, representation-theoretic | not formalized |
-| §5 Proof: reductions, adjunction, raising operators, the constant as a count | proved, standard axioms only |
-| §5 Proof: uniqueness (`hwv_unique`) | proved, by Gaussian elimination (no analysis needed) |
-| §6 Consequences for the GRH proof (explicit `hk(μ⁻_j)`, sharper bound, primes) | not formalized |
+**§2 Two layers of normalization** (`HookRH/Layers`)
 
-## Layout
+- `Places/CentredScaling.lean` — Centred scalings: a common scale times a part of product one
+- `Places/CentredTwists.lean` — The determinant twists of the real Weil representations: a common part
+- `Places/CentredWeights.lean` — The lift weights along the tower: a common part and a centred part
+- `Places/ColourSplit.lean` — The Fock norm is multiplicative over colours
+- `Places/Places.lean` — One Fock space per place
+- `Places/TateGaussian.lean` — Tate's Gaussian on `ℂ`: moments and local zeta integral
+- `Places/TateNormalization.lean` — Tate's normalisation at the finite places
+- `Recursion.lean` — Two recursions on partitions
+- `RecursionTheorems.lean` — The two recursions agree, and the recursion on hooks is symmetric
 
-| file | content |
-|---|---|
-| `HookRH/Fock/Basic.lean` | the Fischer pairing, adjunctions, row operators, derivations of determinants |
-| `HookRH/Fock/Cayley.lean` | the column step: `det(∂)` adjoint to `det X`, raising operators, uniqueness of highest-weight vectors (raising operators integrated to row and column operations, Gaussian elimination, a vanishing argument) |
-| `HookRH/Fock/CayleyConst.lean` | the Cayley constant `∏_i (μ_i + n − i)`, as a count |
-| `HookRH/Fock/HookIdentity.lean` | the Fock hook identity for one matrix (`HookRH.Fock.fischer_hwv_eq_hookProd`) |
-| `HookRH/Tableaux/Hooks.lean` | hook products and Frobenius's identity |
-| `HookRH/ColourSplit.lean` | the Fock norm is multiplicative over places |
-| `HookRH/Bridge.lean` | the bookkeeping to `New.hookNumber`: pairings over ℤ and ℚ, one place, the places, the beta-number form |
-| `HookRH/RelativeFock.lean` | relative coordinates across the infinite places: centring, product one, relative Mellin moments, their nesting |
-| `HookRH/RelativeFockBridge.lean` | the proposed moment identity for the polynomial-weighted Gaussian Fock space (`ArchimedeanMellinBridge`), stated as a proposition, not proved |
-| `HookRH/Places.lean` | one Fock space per place: `⟨∏_τ p_τ, ∏_τ q_τ⟩ = ∏_τ ⟨p_τ, q_τ⟩` for the GRH formalisation's `fockPairing` (`fockPairing_prod_places`) |
-| `HookRH/Radial.lean` | the radial/angular split `‖P‖² = ∏β_i! / ∏(β_i − β_j)` per place, and at integer centred shifts the radial ratio equals `RelativeFock.towerMellin` (`radial_ratio_eq_towerMellin`, `hookNumber_ratio_eq_towerMellin`) |
-| `HookRH/CentredScaling.lean` | a positive vector over the places as a common scale times a part of product one (`geomMean`, `rel`, `prod_rel`, `rel_smul`, `rel_eq_one_iff`) |
-| `HookRH/CentredAdelicSum.lean` | the scaling idele of the GRH formalisation's `New.adelicSum` in centred form: `κ_w = κ̄ · ρ_w` with `∏_w ρ_w = 1` (`adelicSum_equiv_fst`, `prod_relScale`, `relScale_eq`, `relScale_eq_one_iff`) |
-| `HookRH/CentredFock.lean` | the place-homogeneous identification: pull-back of a Heisenberg datum and its vacuum (`isVacuum_comap`); `centredSum`, an orthogonal sum for the adelic datum that is multiplication by `κ̄` at every infinite place (`centredSum_equiv_fst`), with the relative scales moved into the real datum (`relHeisenberg`, `relVac_apply`); and the isomorphism of the archimedean models (`modelEquiv`, `measurePreserving_relInv`) |
-| `HookRH/CentredWeil.lean` | the adelic Weil representation in the homogeneous coordinates: tensor products agree (`tmul_modelEquiv`), `modelEquiv` intertwines the Heisenberg operators (`modelEquiv_heisenbergOp`), the adelic unitary group acts by the same block-diagonal matrices (`adeleMatrix_mulVec_centredSum`), `ω(g)` splits as the transported real Weil operator `relWeil` tensored with the finite one (`omega_tmul`), and the theta functional takes the same values (`theta_tmul_modelEquiv`) |
-| `HookRH/CentredJets.lean` | two results of the GRH formalisation's `ThetaJets` restated in the homogeneous coordinates: rational vectors (`vecAtPoint_eq_centredSum`, with `centredImage γ = κ̄⁻¹ · τ(γ)`, the same scale at every place) and the translation law for theta functions (`centredTheta_translate_finiteImage`, with the relative scales moved into the form `B_D = ∑ ρ_τ⁻² l̄ z`), plus the product formula on rational vectors (`beta_centredImage_mul_finite_eq_one`) |
-| `HookRH/CentredWeights.lean` | the lift weights `κ_j(σ) = κ(σ) + (j + 1/2)Δ` of the GRH formalisation split into a mean, moved by the tower (`mean_liftWeight`), and a centred part, the same at every stage `j` (`centre_liftWeight`, `liftWeight_eq_mean_add_centre`) |
-| `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
-| `HookRH/Audit.lean` | `#print axioms` for the main results |
-| `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
+**§4.1 The skeleton of the lower bound** (`HookRH/Rewrite/Skeleton`)
 
-The only dependency is the GRH formalisation (which brings Mathlib and Tau Ceti).
+- `ExactChain.lean` — The chain determinant of the GRH proof, exactly
+- `ExactE.lean` — The exponent `e` of the chain determinant
+- `ExactExchange.lean` — The exchange constants of the triangle of lifts, with their exponents
+- `ExactExponent.lean` — The index of the last level, with its exponent
+- `ExactFinal.lean` — The chain determinant of the GRH proof, with no unknown exponent
+- `ExactTriangle.lean` — The triangle of lifts, with the exponents of its constants
+- `GramPlaces.lean` — The Gram determinant of the lifts, place by place
+- `IndexExponent.lean` — The order of the block triangular groups of the chain, explicitly
+- `LiftCostPlaces.lean` — The cost of one lift, place by place
+- `NormPow.lean` — Absolute values up to a norm power, with the exponent
 
-## Towards a place-homogeneous Fock space
+**§4.2 Local factors at the infinite places** (`HookRH/Rewrite/InfinitePlaces`)
 
-In the GRH formalisation the Fock space attached to a hermitian space is the adelic model
-`New.𝒮 V`. `New.adelicSum` identifies it with a product of real Fock models that are the same at
-every infinite place (`New.realSigns` ignores the place) and a finite one. The identification is
-multiplication by `New.WeilData.scaleIdele`, whose infinite components
-`κ_w = (2π Im Φ_w(ȷ))^{-1/2}` depend on the place. The place weights `γ_w` of the Weil
-representation are a second source of place dependence, not yet treated.
+- `Bridge.lean` — `FockHookStatement`: the hook numbers of the GRH formalisation are hook products
+- `Cauchy.lean` — The Cauchy determinant
+- `Durfee.lean` — The Durfee decomposition of the hook product
+- `Fock/Basic.lean` — The Fischer pairing
+- `Fock/Cayley.lean` — The column step of the Fock hook identity
+- `Fock/CayleyConst.lean` — The Cayley constant
+- `Fock/HookIdentity.lean` — The Fock hook identity
+- `FrameConstant.lean` — The frame constant of the comparison operator, place by place
+- `Giambelli.lean` — The Giambelli expression of the hook number
+- `HookBounds.lean` — Crude bounds for the hook product from its exact value
+- `Hooks.lean` — Frobenius's hook identity
+- `JacobiTrudi.lean` — The hook product as a determinant (Jacobi–Trudi form)
+- `OneRowHooks.lean` — One-row diagrams: the hook numbers inside the archimedean local term
+- `StaircaseColumns.lean` — The diagram `μ⁻_j` is the same staircase at every place
 
-Done so far:
+**§4.3 Local factors at the finite places** (`HookRH/Rewrite/FinitePlaces`)
 
-1. `HookRH/CentredAdelicSum.lean` splits `κ_w = κ̄ · ρ_w`, a common scale times a relative scale
-   of product one, and rewrites `New.adelicSum` that way. The relative scale depends only on the
-   ratios of the `Im Φ_w(ȷ)` and is trivial exactly when they are all equal.
-2. `HookRH/CentredFock.lean` builds the homogeneous identification `centredSum = adelicSum ∘ (D × id)`,
-   `D` the relative scaling by `ρ_w⁻¹`. It is an orthogonal sum for the adelic datum and, at every
-   infinite place, multiplication by `κ̄` alone. The relative scales now sit in the real datum
-   `relHeisenberg` (the standard one pulled back along `D`; its Gaussian has width `ρ_w` at
-   place `w`), and transport along `D` is an isomorphism `modelEquiv` between the GRH
-   formalisation's archimedean Fock model and the model of `relHeisenberg`.
+- `GiambelliRing.lean` — Jacobi–Trudi to Giambelli over any commutative ring
+- `GreenDegree.lean` — The exact degree of Green's characters attached to labels
+- `HallGiambelli.lean` — Schur classes, the `q`-hook formula and the Giambelli bridge in the Hall algebra
+- `HallGiambelliIdentity.lean` — Giambelli's identity in the Hall algebra
+- `HallIdentity.lean` — The Hall product at the identity: the `q`-exponential specialisation
+- `HallJacobiTrudi.lean` — The Jacobi–Trudi determinant of class functions, evaluated
+- `HallPowerSums.lean` — Power-sum classes: from the label characters to the hook classes
+- `LabelSpecialize.lean` — The label characters of the GRH proof under the specialisation
+- `QGiambelli.lean` — The `q`-analogue of the Giambelli expression
+- `QHooks.lean` — Weighted hook identities: the `q`-analogue of Frobenius's identity
+- `QJacobiTrudi.lean` — The `q`-analogue of the Jacobi–Trudi determinant of the hook product
 
-3. `HookRH/CentredWeil.lean` shows that nothing of the adelic Weil representation changes in
-   these coordinates. Product vectors of `𝒮 V` agree (`tmul_modelEquiv`); `modelEquiv` intertwines
-   the Heisenberg operators; the adelic unitary group acts by the same block-diagonal matrices,
-   since `D` is a scalar on the block of each place; `ω(g)` acts on a product vector as
-   `relWeil(blockU g_∞) ⊗ ω_f(g_f)`, with `relWeil` the real Weil representation transported
-   along `D` (`omega_tmul`); and the theta functional takes the same values.
+**§4.5 Accounting of the bounds** (`HookRH/Rewrite/Bounds`)
 
-4. `HookRH/CentredJets.lean` restates two results of `Lib/Weil/Construction/ThetaJets` in these
-   coordinates. A rational vector `γ` now has real image `κ̄⁻¹ · τ(γ_i)`, the Minkowski embedding
-   with one scale for all places, instead of `κ_τ⁻¹ · τ(γ_i)` (`vecAtPoint_eq_centredSum`). The
-   translation law `New.entireTheta_translate_finiteImage` becomes the twisted translation by this
-   homogeneous vector for the pulled-back form `B_D(l, z) = ∑ ρ_τ⁻² l̄ z`
-   (`centredTheta_translate_finiteImage`): the relative scales leave the lattice and enter the
-   form.
+- `DurfeeBounds.lean` — Bounds by the Durfee rank and the first arm and leg
+- `DurfeeStaircase.lean` — The hook number of `μ⁻_j` by its Durfee rank and its first arm and leg
+- `ExactBoxes.lean` — The size of the diagram `μ⁻_j`, exactly
+- `ExplicitExponents.lean` — The three uses of `x^999`, with explicit exponents
+- `KernelSize.lean` — The size of the definite theta kernels, by the short side
+- `OtherExponents.lean` — The exponents `2000` and `4000`, made explicit
 
-Still to do: treat the place weights `γ_w`, and restate the other files that use `New.adelicSum`. The GRH formalisation itself is not modified.
+**Appendices** (`HookRH/Appendix`)
 
-Building these two files compiles about 50 modules of the GRH formalisation (none from `New`) and
-their TauCeti dependencies, which have no prebuilt cache.
+- `DirectionPlaces.lean` — The direction amount as a sum over the places of `ℚ`
+- `HeckeRatioPlaces.lean` — The ratio of Hecke values, place by place
+- `UpperBoundPlaces.lean` — The upper bound, place by place
+
+**Complements (`paper/complements.tex`)** (`HookRH/Complements`)
+
+- `CentredAdelicSum.lean` — The centred scaling of `New.adelicSum`
+- `CentredEstimates.lean` — The lattice estimates of the theta kernel in the homogeneous coordinates
+- `CentredFock.lean` — A place-homogeneous identification of the adelic Fock model
+- `CentredGRHData.lean` — For the fields of the GRH proof the scales are already homogeneous
+- `CentredIntegrated.lean` — The integrated action `v ⊗ f` in the homogeneous coordinates
+- `CentredJets.lean` — Rational vectors in the homogeneous coordinates (`New.vecAtPoint_eq_adelicSum`, centred)
+- `CentredKernel.lean` — The theta-kernel coefficient in the homogeneous coordinates
+- `CentredThetaSum.lean` — The sparse theta sum in the homogeneous coordinates
+- `CentredWeil.lean` — The Weil action and the theta functional in the homogeneous coordinates
+- `Radial.lean` — The radial/angular split of the Fock norm, and the relative Mellin moments
+- `RelativeDirection.lean` — The archimedean local term in the relative Fock language
+- `RelativeFock.lean` — Relative coordinates across the infinite places
+- `RelativeFockBridge.lean` — Proposed bridge to the RH archimedean Fock construction
+- `RelativeLift.lean` — Conjugates of the squared norm of a lift, in the relative Fock language
 
 ## Axioms
 
-Every result in `HookRH/Audit.lean`, including `fockHookStatement` and `hwv_unique`, depends only on
-the standard axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no
-added axiom. What remains unformalized is listed in the table above: the relative moment identity
-(stated as a proposition), the tableaux corollary and the readings that need tableaux, Gaussian
-measures or representation theory, and the consequences of §6.
+Every result in `HookRH/Audit.lean` depends only on the standard axioms `propext`, `Classical.choice`
+and `Quot.sound`; there is no `sorry` and no added axiom.
 
-## Building
+## Pins
 
-The GRH formalisation is pinned at commit `56213504fa5f5b758a85fd6d8aa19df1db58ce1b` (`lakefile.toml`). Lean `v4.37.0-rc1` and
-Mathlib `31ce06ea` are its pins.
+The condensed proof is pinned at commit `c5a6c91c7753bcd3e11563c6637b538ecf31b89c` (2 December 2026,
+`lakefile.toml`), with Lean `v4.37.0-rc1`, Mathlib `31ce06ea` and TauCeti `2a9233e5`. All results and
+audits were rechecked at this commit, built from source.
 
-```bash
-lake exe cache get
-lake build
-lake env lean HookRH/Audit.lean
-```
+## Use of AI
+
+The Lean files, the audits and much of the paper were produced with Claude (Anthropic) in Claude Code,
+under the direction of the authors. What Lean checks is marked by `hook-rh:` anchors in the paper; see
+its section *Use of AI*.
 
 ## Claude Code environment
 
