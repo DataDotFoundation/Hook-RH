@@ -55,16 +55,21 @@ of the results is available at \url{https://github.com/DataDotFoundation/Hook-RH
 \section{Introduction}\label{sec:intro}
 
 \subsection*{Two lessons from the moment conjectures}
-\emph{The Hardy phase.} For the Riemann zeta function, the moment conjectures take their simplest
+\emph{Hardy and Tate.} For the Riemann zeta function, the moment conjectures take their simplest
 form once the phase is removed: Hardy's function $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$ is real on the
-critical line. The phase $e^{i\theta(t)}$ is that of the archimedean factor $\pi^{-s/2}\Gamma(s/2)$ at
-$s=\frac12+it$: multiplying by it changes no absolute value, and it puts the infinite place in the
-position that the functional equation, a global constraint of norm one, dictates. Its random-matrix
-model is the characteristic polynomial of a unitary matrix rotated in the same way, so that it is real
-on the unit circle. The same normalisation simplifies the joint moment conjectures for $Z$ and its
-derivative $Z'$: in the unitary model these joint moments reduce to sums over partitions of explicit
-combinatorial weights, hook-type products, with Barnes $G$ values as the normalising factor \cite{De}.
-A normalisation that treats all the pieces alike brings hidden combinatorial structure to the surface.
+critical line. Its random-matrix model is the characteristic polynomial of a unitary matrix rotated in
+the same way, so that it is real on the unit circle, and the same normalisation simplifies the joint
+moment conjectures for $Z$ and its derivative $Z'$: in the unitary model these joint moments reduce to
+sums over partitions of explicit combinatorial weights, hook-type products, with Barnes $G$ values as
+the normalising factor \cite{De}. The Hardy phase is one half of a normalisation whose other half is
+Tate's \cite{Ta}. Tate fixes the local measures by self-duality, and with them the local factors, so
+that the functional equation $\zeta(s)=\chi(s)\zeta(1-s)$ comes out as a product of local functional
+equations; for $\zeta$ only the real place contributes, and $\chi=\gamma_{\mathbb R}$ is Tate's local
+$\gamma$-factor there. Hardy's phase is its square root on the critical line,
+$e^{i\theta(t)}=\gamma_{\mathbb R}(\tfrac12+it)^{-1/2}$. Tate normalises the absolute values; Hardy
+splits the remaining unimodular factor, $|\gamma_{\mathbb R}(\frac12+it)|=1$, symmetrically between $s$
+and $1-s$. Both express one global constraint of norm one, and both treat all the pieces alike, which is
+what brings hidden combinatorial structure to the surface (Section~\ref{sec:norm}).
 
 \emph{Giambelli identities.} In \cite{DeL} the lower order terms of the moment conjectures, in the
 recipe of Conrey, Farmer, Keating, Rubinstein and Snaith, are computed with symmetric functions, and
@@ -78,6 +83,20 @@ factors at the primes, and an overall integral that matches the factors accordin
 weight. The Giambelli determinants are the interface at which the factors at the infinite and at the
 finite places are interleaved.
 
+We read the Giambelli formula as what allows the symmetry across places to re-emerge. The random-matrix
+conjectures are usually expressed as a limit $N\to\infty$ of averages over $U(N)$, expanded in Schur
+functions $s_\lambda(x_1,\dots,x_N)$, which vanish as soon as $\lambda$ has more than $N$ rows: a hard
+wall, which singles out the archimedean place, has no counterpart in the local factors at the primes,
+and breaks the symmetry between the rows and the columns of the partitions. The $2k$-th moment itself is
+a Schur function of a rectangle, $\mathbb E_{U(N)}|\Lambda_A(1)|^{2k}=s_{\langle N^k\rangle}(1^{2k})$
+\cite{BG}, $k$ rows of length $N$; for $N\ge k$ its Durfee rank is $k$, so the Giambelli formula writes it as a
+$k\times k$ determinant of hook Schur functions, in which $N$ enters only through the arm lengths and
+arms and legs play symmetric parts. The wall disappears from the expression, the size of the
+determinant is set by the moment rather than by the rank of the group, and the archimedean factor can
+be matched with the local factors at the primes. The same happens for the hook numbers of the GRH proof
+(Corollary~\ref{cor:giambelli}): the Giambelli form has the size of the Durfee square, not of the number
+of rows of the matrices.
+
 \subsection*{What we do}
 The Lean formalization of the generalized Riemann hypothesis for Dirichlet $L$-functions
 (\texttt{leanprover-community/riemann-hypothesis}, commit \texttt{1bdf7c8}) is long, and several of its
@@ -90,7 +109,8 @@ Every statement marked ``Lean'' is formalized in the repository, with the standa
 \begin{itemize}
 \item \emph{Normalisation across places} (Section~\ref{sec:norm}). We use Tate's self-dual
 normalisation of the local measures throughout, and isolate what is global in constraints of product
-one, the counterpart for the proof of the Hardy phase.
+one, the half of the Tate--Hardy normalisation that the proof can see; we note where the conventions
+of Lean resist this symmetry.
 \item \emph{The skeleton of the lower bound, place by place} (Section~\ref{sec:gram}). One Gram
 determinant, a local bound at each place at its local twist, one product formula. The ratio of chain
 determinants whose height the proof bounds is assembled into one exact formula, with the exponent of
@@ -151,9 +171,33 @@ $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ is Tate's local zeta integral of th
 place $w$ with residue field $\mathbb F_q$ the self-dual measure gives $\mathcal O_w$ volume $1$, so
 $\mathrm{vol}\,GL_n(\mathcal O_w)=(q^{-1};q^{-1})_n$, and the local factors are power series in $q^{-1}$.
 In the spirit of Tate's thesis, every place is treated by the same local recipe, global objects are
-products of local ones, and what is genuinely global is isolated in constraints of product one. This is
-the counterpart, for the proof, of the Hardy phase: a normalisation at each place that respects the
-global norm one.
+products of local ones, and what is genuinely global is isolated in constraints of product one.
+
+\subsection*{Tate and Hardy}
+The two normalisations are two halves of one self-duality. Write $\zeta(s)=\chi(s)\zeta(1-s)$. In Tate's
+normalisation, with the self-dual measure $dx$ for the character $e^{2\pi ix}$ and the Gaussian
+$e^{-\pi x^2}$, $\chi$ is exactly the local $\gamma$-factor at the real place,
+$\gamma_{\mathbb R}(s)=\zeta_{\mathbb R}(1-s)/\zeta_{\mathbb R}(s)$ with $\zeta_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$
+and root number $1$; for $\zeta$ the finite places contribute $\gamma$-factor $1$. Hardy's phase is then
+\[
+e^{i\theta(t)}=\gamma_{\mathbb R}(\tfrac12+it)^{-1/2},
+\]
+the square root of Tate's archimedean $\gamma$-factor on the critical line. Tate fixes the moduli
+(measures, local factors, product one); Hardy takes the leftover unimodular part,
+$|\gamma_{\mathbb R}(\frac12+it)|=1$, and splits it symmetrically so that $Z$ is real. Both express one
+global constraint of norm one, Tate in the absolute values and Hardy in the phase. The parallel extends
+to what each normalisation is invisible to. Hardy's phase does not change $|\zeta|$, so the moments of
+$|\zeta|$ are unchanged, but it changes derivatives, which is why the joint moments of $Z$ and $Z'$ are
+simpler than those of $\zeta$ and $\zeta'$. Tate's normalisation differs from that of the formalization
+by characters of the degree such as $(2\pi)^{-\deg P}$, which cancel in every quantity centred across the
+places, but it changes the individual local terms, into the form $\zeta_{\mathbb C}(a+1)=a!/(2\pi)^a$ in
+which the same pattern appears at every place. Only the Tate half carries over to the GRH proof: every
+quantity it bounds is a Gram determinant or a squared absolute value, blind to phases, and a
+transcendental phase such as $e^{i\theta(t)}$ would break its $\ell$-adic height bounds. What carries
+over from Hardy is the constraint of norm one, and the choice of normalisations in which the local
+pieces look the same at every place.
+
+\subsection*{The normalisation in the formalization}
 
 The formalization uses the normalisation in which the algebra is exact: the Fischer pairing, which is
 the Gaussian $\pi^{-1}e^{-|z|^2}dx\,dy$ with moments $a!$, and at the finite places the specialisation
@@ -166,12 +210,30 @@ constants of Tate's normalisation (the mass, the moments $\zeta_{\mathbb C}(a+1)
 integral $(2\pi)^{1-s}\Gamma(s)$ and the monomial moments $\alpha!/(2\pi)^{|\alpha|}$) are formalized with
 Mathlib's Lebesgue measure on $\mathbb C$ (Lean).
 
-\subsection*{The normalisations of the formalization}
+
 The formalization of the GRH proof fixes neither the measures nor this normalisation of the places:
 its Haar measures are Mathlib's \lean{haar}, normalised by an arbitrary compact set, so that the
 constants of its constant terms are only known to be positive, and its heights (\lean{HeightLe}) are
 suprema over the conjugates rather than products over the places. Appendix~\ref{app:places} compares
 these conventions with Tate's.
+
+\begin{remark}[Inertia of the Lean conventions]
+The conventions of Mathlib work against a symmetric treatment of the places, and the size of the library
+and of the proof makes them costly to change. The clearest instance is the unit group
+(\lean{NumberField.Units}), although the part of the proof studied here does not use it. By the product
+formula the units lie in the hyperplane $\sum_w\mathrm{mult}(w)\log w(x)=0$ of $\mathbb R^{\{w\mid\infty\}}$,
+which is the symmetric home of the unit lattice and is the centring of the next subsection. Mathlib
+instead projects to the coordinate space $\{w\ne w_0\}\to\mathbb R$ (\lean{logSpace}), dropping a
+distinguished place $w_0$ chosen arbitrarily (\lean{w}$_0$, chosen by \lean{Nonempty.some}), and
+defines the regulator as the covolume of the unit lattice there (\lean{regulator}). The symmetric form
+comes back only through \lean{finrank\_mul\_regulator\_eq\_det}, which restores the missing place by
+adding the column $(\mathrm{mult}(w))_w$, the direction of the common scale, at the cost of a factor
+$[K:\mathbb Q]$. The GRH formalization uses exactly this lemma in another part of the proof, for the
+nonvanishing of the $S$-regulator in its Selmer levels (\lean{SelmerLevels.lean}). Every lemma downstream
+inherits the choice of $w_0$, so moving to the symmetric hyperplane would mean rebuilding the interface of
+Dirichlet's unit theorem; we work around it, as we do for the measures, by stating the symmetric
+versions alongside.
+\end{remark}
 
 \subsection*{Product one at the infinite places}
 Let $f$ be the number of infinite places $v$, and let $x=(x_v)_v$ be logarithmic sizes, one per place.
@@ -199,8 +261,8 @@ places.
 \subsection*{What the normalisation does and does not do}
 It does not improve the arithmetic estimates: product one is free for algebraic numbers, rescalings
 that do not depend on the twist cancel in the ratios the proof uses, and every quantity bounded is a
-Gram determinant or a squared absolute value, blind to unit-modulus phases. What carries over from the
-Hardy phase is the constraint of norm one, not the phase. What the normalisation does is to make the
+Gram determinant or a squared absolute value, blind to unit-modulus phases (see \emph{Tate and Hardy}
+above). What the normalisation does is to make the
 structure of the proof visible: which quantities are local, which are global, and which local factors
 are the same at every place. A conjectural relative Fock space built on it, in which every quantity is
 a product of local zeta values along arithmetic progressions, is described in
@@ -955,6 +1017,8 @@ We thank Joel Reardon (University of Calgary) for access to computing resources 
 transform}, Comm.\ Pure Appl.\ Math.\ 14 (1961).
 \bibitem{Fi} E.~Fischer, \emph{Über die Differentiationsprozesse der Algebra}, J.\ reine angew.\
 Math.\ 148 (1918).
+\bibitem{BG} D.~Bump, A.~Gamburd, \emph{On the averages of characteristic polynomials from classical
+groups}, Comm.\ Math.\ Phys.\ 265 (2006), 227--274.
 \bibitem{CSS} S.~Caracciolo, A.~D.~Sokal, A.~Sportiello, \emph{Algebraic/combinatorial proofs of
 Cayley-type identities for derivatives of determinants and pfaffians}, Adv.\ Appl.\ Math.\ 50 (2013).
 \bibitem{De} P.-O.~Dehaye, \emph{Joint moments of derivatives of characteristic polynomials},
