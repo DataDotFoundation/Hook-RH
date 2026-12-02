@@ -84,10 +84,7 @@ Every statement marked ``Lean'' is formalized, with the standard axioms only; ``
 checked by computer on small cases. The appendices contain the conventions of the formalization
 (Appendix~\ref{app:places}), the proofs of the Fock hook identity and of the Giambelli identity in the
 Hall algebra (Appendices~\ref{app:fock} and~\ref{app:finite}), further pieces of the skeleton
-(Appendix~\ref{app:skeleton}), and the status of each quantity (Appendix~\ref{app:status}). Material that
-is less directly relevant to the argument, a conjectural relative Fock space, a conjectural local moment
-formula at every place, further readings of the hook number, and the statements in the normalisation of
-the formalization, is in the companion note of complements (\texttt{paper/complements.tex}).
+(Appendix~\ref{app:skeleton}), and the status of each quantity (Appendix~\ref{app:status}).
 
 \subsection*{Referring to declarations}
 We write \crh{$\langle$name$\rangle$} for the declaration $\langle$name$\rangle$, fully qualified, in the
@@ -162,8 +159,7 @@ the Gaussian $\pi^{-1}e^{-|z|^2}dx\,dy$ with moments $a!$, and at the finite pla
 $\psi_n(f)=f(1_n)/(q;q)_n$ in base $q$. The two differ by characters of the degree,
 $\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P}$ for homogeneous $P$ and $\psi^T_n=(-q)^n\psi_n$, so quantities
 of product one, centred across the places, are the same in both; the second also exchanges the roles of
-$h_n$ and $e_n$, so that at the finite places Tate's normalisation transposes the diagrams. The
-statements in the formalized normalisation are collected in the companion note of complements (\texttt{paper/complements.tex}); the archimedean
+$h_n$ and $e_n$, so that at the finite places Tate's normalisation transposes the diagrams. The archimedean
 constants of Tate's normalisation (the mass, the moments $\zeta_{\mathbb C}(a+1)$, the local zeta
 integral $(2\pi)^{1-s}\Gamma(s)$ and the monomial moments $\alpha!/(2\pi)^{|\alpha|}$) are formalized with
 Mathlib's Lebesgue measure on $\mathbb C$ (Lean).
@@ -234,8 +230,7 @@ that do not depend on the twist cancel in the ratios the proof uses, and every q
 Gram determinant or a squared absolute value, blind to unit-modulus phases (see \emph{Tate and Hardy}
 above). What the normalisation does is to make the
 structure of the proof visible: which quantities are local, which are global, and which local factors
-are the same at every place. A conjectural relative Fock space built on it, in which every quantity is
-a product of local zeta values along arithmetic progressions, is described in the companion note of complements (\texttt{paper/complements.tex}).
+are the same at every place.
 
 \subsection{The computational layer: recursion}\label{sec:recursion}
 
@@ -579,7 +574,7 @@ the latter two, and the Cauchy determinant. This is the archimedean side of the 
 its finite-place side is in Section~\ref{sec:finite}.
 
 The proof, by induction on the rows and the full columns with a Cayley--Capelli count, is in
-Appendix~\ref{app:fock}; other readings of $\mathrm{hk}$ are in the companion note of complements (\texttt{paper/complements.tex}).
+Appendix~\ref{app:fock}.
 
 \subsection{Local factors at the finite places: the Hall algebra}\label{sec:finite}
 \subsubsection*{The finite-place counterpart of the hook number}
@@ -669,8 +664,7 @@ functions (Green's characteristic map) is not formalized; only the specialisatio
 \subsubsection*{The same shape at every place}
 In Tate's normalisation the archimedean Fock moment has a conjectural counterpart at every finite place,
 whose radial and angular parts are the Godement--Jacquet and Gindikin--Karpelevich local factors
-(a conjecture checked in exact arithmetic for $N=2$ and by Monte Carlo for $N=3$, stated in
-the companion note of complements (\texttt{paper/complements.tex})); the specialisations above are its depth-zero
+(a conjecture, checked in exact arithmetic for $N=2$ and by Monte Carlo for $N=3$); the specialisations above are its depth-zero
 shadow, matching the infinite places in shape (Giambelli, Cauchy kernel).
 
 \subsection{Lower order terms}\label{sec:lower}
@@ -973,7 +967,7 @@ the exponent $999$ & three size conditions & $54$ (hook numbers, column fillings
 comparison determinant $\det(\mathrm{pr}\,U_1)$ & bound $e^{3dA}$ & --- & open\\
 constant term of a theta integral & a constant $C>0$ & archimedean part $\zeta_{\mathbb C}$ in Tate's normalisation & archimedean part Lean; rest open\\
 lower order terms & removed by the choice of data & located & open\\
-Fock moments at a finite place & not used & conjectural formula (complements) & exact arithmetic, Monte Carlo\\
+Fock moments at a finite place & not used & conjectural formula & exact arithmetic, Monte Carlo\\
 \hline
 \end{tabular}}
 \medskip
