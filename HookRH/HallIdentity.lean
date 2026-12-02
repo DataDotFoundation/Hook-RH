@@ -1,5 +1,6 @@
 import Lib.LocalGL.Green.HallAlgebra
 import TauCeti.LinearAlgebra.Submodule.CardFinrank
+import TauCeti.RingTheory.Polynomial.GaussianBinomial
 
 /-!
 # The Hall product at the identity: the `q`-exponential specialisation
@@ -39,11 +40,10 @@ theorem dim_idClass (d : ℕ) : (idClass k d).dim = d := by
 
 variable [Finite k]
 
-/-- **The Hall product at the identity.** If `f` vanishes off degree `a` and `h` off degree `b`, then
+/-- **The Hall product at the identity.** If `f` vanishes off degree `a`, then for every `h`
 `(f * h)(1_{a+b}) = [a+b choose a]_q · f(1_a) · h(1_b)`, the Gaussian binomial counting the
 `a`-dimensional subspaces of `𝔽_q^{a+b}`. -/
-theorem mul_apply_idClass {f h : Hall k} {a b : ℕ} (hf : ∀ c : SimClass k, c.dim ≠ a → f c = 0)
-    (hh : ∀ c : SimClass k, c.dim ≠ b → h c = 0) :
+theorem mul_apply_idClass {f h : Hall k} {a b : ℕ} (hf : ∀ c : SimClass k, c.dim ≠ a → f c = 0) :
     (f * h) (idClass k (a + b)) =
       ((TauCeti.gaussianBinomial (Nat.card k) (a + b) a : ℕ) : ℂ) * f (idClass k a) * h (idClass k b) := by
   classical
@@ -76,5 +76,68 @@ theorem mul_apply_idClass {f h : Hall k} {a b : ℕ} (hf : ∀ c : SimClass k, c
   rw [← h_card, Nat.card_eq_fintype_card, ← Fintype.card_subtype]
   refine congrArg _ (Fintype.card_congr ?_)
   exact Equiv.subtypeEquiv (Equiv.subtypeUnivEquiv fun W x hx => hx) fun _ => Iff.rfl
+
+/-! ## The exactly multiplicative specialisation -/
+
+/-- `(q;q)_n = ∏_{i<n} (1 - q^{i+1})`, with `q = |k|`: up to the sign `(-1)^n` the prime-to-`p` part
+`∏_{j ≤ n} (q^j - 1)` of `|GL_n(𝔽_q)|`. -/
+noncomputable def qFact (k : Type*) [Finite k] (n : ℕ) : ℂ :=
+  TauCeti.qPochhammer (Nat.card k : ℂ) (Nat.card k : ℂ) n
+
+theorem qFact_ne_zero (n : ℕ) : qFact k n ≠ 0 := by
+  have hq : (1 : ℝ) < Nat.card k := by exact_mod_cast Finite.one_lt_card
+  unfold qFact
+  rw [TauCeti.qPochhammer_def, Finset.prod_ne_zero_iff]
+  intro i _
+  rw [← pow_succ', sub_ne_zero]
+  intro h
+  have h' : ((1 : ℝ) : ℂ) = (((Nat.card k : ℝ) ^ (i + 1) : ℝ) : ℂ) := by push_cast; exact h
+  have := Complex.ofReal_injective h'
+  have : (1 : ℝ) < (Nat.card k : ℝ) ^ (i + 1) := one_lt_pow₀ hq (Nat.succ_ne_zero i)
+  linarith
+
+/-- The specialisation `ψ_n(f) = f(1_n) / (q;q)_n` of a class function on `GL_n(𝔽_q)`. -/
+noncomputable def specialize (n : ℕ) (f : Hall k) : ℂ := f (idClass k n) / qFact k n
+
+/-- **The specialisation is multiplicative.** For `f` of degree `a` and any `h`,
+`ψ_{a+b}(f * h) = ψ_a(f) ψ_b(h)`: the finite-place counterpart of the exponential specialisation
+`s_λ ↦ f^λ / n!`. -/
+theorem specialize_mul {f h : Hall k} {a b : ℕ} (hf : ∀ c : SimClass k, c.dim ≠ a → f c = 0) :
+    specialize (a + b) (f * h) = specialize a f * specialize b h := by
+  have h_binom := TauCeti.gaussianBinomial_mul_qPochhammer_mul_qPochhammer
+    (Nat.card k : ℂ) (Nat.le_add_right a b)
+  rw [Nat.add_sub_cancel_left] at h_binom
+  have h_cast : ((TauCeti.gaussianBinomial (Nat.card k) (a + b) a : ℕ) : ℂ) =
+      TauCeti.gaussianBinomial (Nat.card k : ℂ) (a + b) a := by
+    exact TauCeti.map_gaussianBinomial (Nat.castRingHom ℂ) (Nat.card k) (a + b) a
+  unfold specialize
+  rw [mul_apply_idClass (b := b) hf, h_cast]
+  have ha := qFact_ne_zero (k := k) a
+  have hb := qFact_ne_zero (k := k) b
+  have hab := qFact_ne_zero (k := k) (a + b)
+  unfold qFact at ha hb hab ⊢
+  have hg : TauCeti.gaussianBinomial (Nat.card k : ℂ) (a + b) a ≠ 0 :=
+    left_ne_zero_of_mul (left_ne_zero_of_mul (h_binom ▸ hab))
+  rw [← h_binom]
+  field_simp
+
+/-- The trivial character `h_n` of `GL_n(𝔽_q)`, the counterpart of the complete symmetric function
+`h_n`. -/
+noncomputable def triv (n : ℕ) : Hall k := Hall.rankPart n Hall.constOne
+
+omit [Finite k] in
+theorem triv_eq_zero {n : ℕ} (c : SimClass k) (hc : c.dim ≠ n) : triv n c = 0 := by
+  simp [triv, Hall.rankPart, hc]
+
+/-- `ψ_n(h_n) = 1 / (q;q)_n`, the `q`-analogue of `h_n ↦ 1 / n!`. -/
+theorem specialize_triv (n : ℕ) : specialize n (triv (k := k) n) = 1 / qFact k n := by
+  simp [specialize, triv, Hall.rankPart, Hall.constOne, dim_idClass]
+
+/-- The specialisation of a product of trivial characters `h_a * h_b`, the character of the
+permutation action on the `a`-dimensional subspaces, is `1 / ((q;q)_a (q;q)_b)`. -/
+theorem specialize_triv_mul_triv (a b : ℕ) :
+    specialize (a + b) (triv (k := k) a * triv b) = 1 / qFact k a * (1 / qFact k b) := by
+  rw [specialize_mul (fun c hc => triv_eq_zero c hc),
+    specialize_triv, specialize_triv]
 
 end HookRH.HallIdentity

@@ -130,3 +130,6 @@ import HookRH.Radial
 #print axioms HookRH.GreenDegree.torusOrder_le_pow
 #print axioms HookRH.GreenDegree.labelChar_degree_bounds_of_exact
 #print axioms HookRH.HallIdentity.mul_apply_idClass
+#print axioms HookRH.HallIdentity.specialize_mul
+#print axioms HookRH.HallIdentity.specialize_triv
+#print axioms HookRH.HallIdentity.specialize_triv_mul_triv
