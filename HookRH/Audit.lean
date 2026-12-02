@@ -1,3 +1,4 @@
+import HookRH.FrameConstant
 import HookRH.RelativeLift
 import HookRH.RelativeDirection
 import HookRH.UpperBoundPlaces
@@ -114,3 +115,5 @@ import HookRH.Radial
 #print axioms HookRH.RelativeLift.meanR_comp_equiv
 #print axioms HookRH.RelativeLift.sum_jetSize_eq_mean_add_relative
 #print axioms HookRH.RelativeLift.exists_log_norm_map_norm_sq_trivialLift_relative
+#print axioms HookRH.FrameConstant.hookNumberMinus_eq_pow
+#print axioms HookRH.FrameConstant.hookProd_dvd_hookNumberMinus

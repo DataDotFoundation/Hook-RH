@@ -80,6 +80,7 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/UpperBoundPlaces.lean` | the upper bound place by place: the normalising factor `c_B = ∏ l^{-g_l}` of Theorem A satisfies the product formula `log c_B + ∑_l g_l log l = 0` (`log_invGainFactor_add_sum_eq_zero`), so trading divisibility for size moves budget between places without changing the total; and the family of Theorems A and B has local Gram bounds at every place, with the archimedean and finite budgets also bounded below by Theorem C (`exists_family_localGramLe`) |
 | `HookRH/RelativeDirection.lean` | the archimedean local term in the relative Fock language: with the weights split as `κ_τ = κ̄ + κ̃_τ`, `δ_∞ = f (log Γ(κ̄+1) + κ̄ log(M/Ω)) + ∑_τ log(Γ(κ̄+1+κ̃_τ)/Γ(κ̄+1))` (`localDirection_none_eq_mean_add_relative`), and the relative part is the one-row tower moment `RelativeFock.towerMellin κ̄ Δ 1 κ` (`localDirection_none_eq_towerMellin`) |
 | `HookRH/RelativeLift.lean` | the relative moment does not depend on the numbering of the places (`relPart_comp_equiv`), as a conjugate `σ` permutes them; for any weights, `∑_τ jetSize(w_τ)` is a mean term plus the relative moment (`sum_jetSize_eq_mean_add_relative`); and every conjugate `log \|σ ‖φ₁‖²\|` of the squared norm of an untwisted lift is, up to `c + r`, the mean term plus the relative moment of the row lengths (`exists_log_norm_map_norm_sq_trivialLift_relative`) |
+| `HookRH/FrameConstant.lean` | the frame constant `hk = hookNumberMinus j` of the comparison operator `U_ϑ = n_Aut hk² glue glue*` is a pure power of one local hook product, `hk(μ⁻_j) = H(λ)^f`, since `μ⁻_j` is the same staircase at every place (`hookNumberMinus_eq_pow`) |
 | `HookRH/StaircaseColumns.lean` | the diagram `μ⁻_j` whose hook number the GRH proof uses (`New.Data.descentPair`, `colsMinus`) is the staircase with `B = Δ/2 − t/2 − 1` columns of height `m − j` and `Δ − 1` of each smaller height (`colsMinus_eq`), the same at every place (`colsMinus_indep`): the place weight is a common translate of the target parameter and cancels |
 | `HookRH/Audit.lean` | `#print axioms` for the main results |
 | `paper/fock_hook_identity.tex` | the paper (draft; compile with `xelatex` or `lualatex`) |
@@ -243,6 +244,14 @@ every conjugate of the squared norm `‖φ₁‖²` of an untwisted lift, the ar
 Hecke ratio: `log |σ ‖φ₁‖²| = c + r + f (log Γ(ℓ̄+1) + ℓ̄ log(M/Ω)) + relPart ℓ` for the row lengths
 `ℓ`, and the relative moment is unchanged when `σ` permutes the places
 (`HookRH/RelativeLift.lean`).
+
+The second archimedean input, the bound `‖σ det(pr U_1)‖ ≤ e^{3dA}` for the comparison determinant,
+is different. The hook numbers enter it exactly, as the frame constant `hk²` of `U_ϑ`, and that
+constant is a pure power of one local hook product, `hk(μ⁻_j) = H(λ)^f`
+(`HookRH/FrameConstant.lean`). But it enters the bound only through `hk ≤ e^{x^999}`, negligible
+against `A = f m b log² b`; the budget `3A` is made of counts of classes and of denominators. So
+this bound is not a moment of the relative Fock space, and rewriting it in that language would
+only refine an error term.
 
 The upper bound has the same form (`HookRH/UpperBoundPlaces.lean`). Theorem A normalises its target
 forms by the rational number `c_B = ∏_l l^{-g_l}`, which adds `2 log c_B` to the size at the
