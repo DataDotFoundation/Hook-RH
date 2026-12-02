@@ -8,6 +8,7 @@ import HookRH.Rewrite.Skeleton.ExactChain
 import HookRH.Rewrite.Skeleton.ExactFinal
 import HookRH.Rewrite.Bounds.ExactBoxes
 import HookRH.Rewrite.Bounds.ExplicitExponents
+import HookRH.Rewrite.Bounds.KernelSize
 import HookRH.Rewrite.Bounds.DurfeeStaircase
 import HookRH.Rewrite.FinitePlaces.QGiambelli
 import HookRH.Rewrite.FinitePlaces.QJacobiTrudi
@@ -228,3 +229,6 @@ import HookRH.Complements.Radial
 #print axioms HookRH.hookProd_le_durfee
 #print axioms HookRH.DurfeeStaircase.hookNumberMinus_le_durfee
 #print axioms HookRH.DurfeeStaircase.hookNumberMinus_le_exp_x54_durfee
+#print axioms HookRH.KernelSize.M_pow_mul_card_mul_exp_le_x40
+#print axioms HookRH.KernelSize.card_added_le
+#print axioms HookRH.KernelSize.card_firstFactor_le

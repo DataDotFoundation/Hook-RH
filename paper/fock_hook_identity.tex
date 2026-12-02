@@ -82,7 +82,8 @@ bound place by place, with an exact formula for the ratio of chain determinants;
 the infinite places (hook numbers) and at the finite places (Schur classes in the Hall algebra), both
 with Giambelli expressions; the places where the proof removes the lower order terms; and a more precise
 accounting of its bounds, in which the exponent $999$ of its size conditions can be replaced by $54$ and
-the hierarchy $x^{1000}\le x_1$ by $x^{290}\le x_1$.
+the hierarchy $x^{1000}\le x_1$ by $x^{290}\le x_1$. Section~\ref{sec:further} describes further work, in particular a third
+type of recursion, by ribbons of a fixed length, which appears on both sides of the proof.
 
 A statement followed by an anchor \hrh{$\langle$name$\rangle$} is formalized as that declaration, with
 the standard axioms only; ``exact arithmetic'' means
@@ -858,9 +859,46 @@ $100$ & the same two, and \crh{New\.Selmer\.crystallineSizes\_data}: $h^3G\ll b$
 steps constrain $x_1$ directly, the size of the definite kernels (about $x^{185}$) and the crystalline
 bound (about $x^{121}$). The step that binds, the shape of the Bessel spanning, is a condition on $b$,
 $b\ge x^{28000}$ or so, which reaches $x_1$ only through $x_1^{100}\le b$; with that inequality
-strengthened instead, $x_1$ could be lowered to about $x^{200}$. The conclusion of the proof does not
-change; what changes is the range of parameters in which it runs, and our understanding of which of its
-estimates are tight.
+strengthened instead, $x_1$ could be lowered to about $x^{200}$.
+
+\subsubsection*{An ablation on the type of recursion}
+The results of this subsection can be read as an ablation on the type of recursion of
+Section~\ref{sec:recursion}. Each crude bound of the proof measures an object by its long side: the
+diagrams $\mu^-_j$ by their $t$ rows and their $\Delta$ columns of each height, the index sets of the
+definite kernels by $\Delta$. This is what a recursion on rows and columns sees. Replacing it by the
+short side, the Durfee rank, the first arm and leg, or the rank of the index sets, is what a recursion
+on hooks sees. We change one such bound at a time, keep the rest of the proof as it is, and record
+which size conditions move.
+
+\medskip
+\noindent{\small\begin{tabular}{@{}P{0.2\textwidth}P{0.22\textwidth}P{0.24\textwidth}P{0.26\textwidth}@{}}
+\hline
+step & by the long side (rows, columns) & by the short side (Durfee rank, arms, legs, rank) & effect on the hierarchy\\\hline
+hook number of $\mu^-_j$ & $(L^L)^3$, $3L^2\le x^{123}$ & $(q\Delta+q)^{fq^2\Delta}$, $\le e^{x^{54}}$ & none: absorbed by $A$\\
+column fillings of $\mu^-_j$ & $(t+1)^L$, $L(t+1)\le x^{67}$ & staircase count, $\le e^{x^{54}}$ & none: absorbed by $A$\\
+definite kernels & $|N|,|L|\le\Delta$: about $x^{185}\le x_1$ & $|N||L|\le 20rm$: $x^{40}\le x_1$ & removes one of the two direct constraints on $x_1$\\
+crystalline bound & $h^3G\ll b$: about $x^{121}\le x_1$ & --- (not a question about partitions) & unchanged\\
+Bessel spanning & $(200fk\,\mathrm{rd}_E)^{1000}\le b$ & --- (field arithmetic and rank) & unchanged; binds\\
+\hline
+\end{tabular}}
+\medskip
+
+\noindent The definite kernels are \hrh{HookRH\.KernelSize\.M\_pow\_mul\_card\_mul\_exp\_le\_x40}, with the
+four index sets at which the condensed proof uses the lemma bounded in
+\hrh{HookRH\.KernelSize\.card\_added\_le} and its neighbours. With the short side, the direct
+constraints on $x_1$ are the crystalline bound (about $x^{121}$), the twist errors ($x^{49}$) and the
+kernels ($x^{40}$); the hierarchy stays at $x^{290}$, because the binding step, the Bessel spanning, is
+not a question about partitions. The recursion on hooks thus clarifies which constraints are artefacts
+of measuring by the long side, and which are not.
+
+These results are very preliminary. The exponents are those that the proof's own size machinery
+(\crh{New\.Data\.le\_of\_hasLogBound}) can certify, with its rounding; only one inequality of the
+hierarchy, $x^{1000}\le x_1$, has been varied, the four others staying as they are; and each ablation
+changes one bound in a private copy of the condensed proof, which is not modified. We do not claim an
+improvement of the proof, whose conclusion does not change. The purpose is to explore the options that
+these tools afford, anchored references to declarations, private rebuilds of a pinned proof, and a
+decision procedure for its size conditions, for asking which of its estimates are tight and what each
+choice of recursion costs.
 
 \subsection{What remains}\label{sec:remains}
 The determinants $\det R_j$ of the series of Rallis' formula, which should factor through the Hecke
@@ -881,6 +919,51 @@ at the finite places they are inequalities (integrality, divisibility of derivat
 The label characters of the proof are tied to the hooks only through their specialisations; that $s_\nu$
 is the unipotent character attached to $\nu$ and that $\Xi_c$ is a product of power sums (Green's
 theorem), and the full change of basis between power sums and Schur classes, are not formalized.
+
+\section{Further work}\label{sec:further}
+
+\subsection*{Ribbons of a fixed length}
+The two types of recursion of Section~\ref{sec:recursion}, by rows and columns and by hooks, are not
+the only ones. A third organises partitions by ribbons (border strips) of a fixed length $g$: every
+partition is obtained from its $g$-core by adding ribbons of length $g$, and is determined by its
+$g$-core and its $g$-quotient, which records it on the $g$-abacus, one runner per residue of its
+beta-numbers modulo $g$. This recursion appears on both sides of the proof.
+
+At the finite places it is explicit. The label characters of the proof are products of power sums,
+$\Xi_c=\pm\prod_{P\mid c}p_{\deg P}$, and a power sum $p_n$ is, by the Murnaghan--Nakayama rule for a
+single border strip, the alternating sum of the hook classes of size $n$: a ribbon of length $n$ added
+to the empty partition. Expanding a product of power sums into Schur classes adds ribbons of lengths
+$\deg P$, one for each irreducible factor of the label, with signs; this is the change of basis that is
+not yet formalized (Section~\ref{sec:remains}).
+
+At the infinite places it appears by its absence. The beta-numbers of $\mu^-_j$ form the progression
+$B,B+\Delta,\dots,B+(q-1)\Delta$, so on the $\Delta$-abacus all its beads lie on one runner, at its
+lowest levels; since $B<\Delta$, no bead can move down. Hence $\mu^-_j$ is a $\Delta$-core, with empty
+$\Delta$-quotient: no hook length is divisible by $\Delta$ (checked in exact arithmetic), and the whole
+diagram is recorded by the number $q$ of beads on a single runner. The next stage of the chain adds one
+bead on the same runner.
+
+The two sides are matched by the formula of Gauss. The Barnes structure of $\mathrm{hk}(\mu^-_j)$ comes
+from products of local zeta values along progressions of step $g=\Delta$, which Gauss's multiplication
+formula regroups on a grid of spacing $1/g$; its finite-place counterpart,
+$\prod_{\chi^g=1}\zeta_p(s,\chi)=\zeta_p(gs)$, is the Euler factor of the unramified extension of degree
+$g$, that is, the power sum $p_g$, a single ribbon of length $g$. Ribbons of length $g$ may thus be the
+common language in which the archimedean progressions and the Frobenius elements of degree $g$ at the
+primes are treated alike. These are observations, not theorems.
+
+\subsection*{A finer recursion, and the exponents}
+This suggests a finer notion of recursion, over $g$-cores and $g$-quotients rather than over boxes or
+hooks, that might help to reduce the exponents of Section~\ref{sec:bounds}. The exact hook number is
+intrinsic, $\log\mathrm{hk}(\mu^-_j)\approx f\frac\Delta2q^2\log(q\Delta)$, and no recursion lowers it. But
+several estimates of the proof count objects box by box, with a size of order $\Delta q^2$, while in
+abacus coordinates the diagrams of the proof are described by $O(q)$ numbers, the charges of the runners
+and the (here empty) quotients. Estimates stated in these coordinates, for the column fillings, for the
+index sets and the denominators attached to the diagrams, and perhaps for the counts of the Bessel
+spanning that bind the hierarchy of scales, could depend on $q$ and on $\Delta$ separately rather than
+on their product. Whether this happens, and whether a recursion over $g$-quotients is also one that Lean
+can evaluate and that its libraries support, is open. Related directions are a Giambelli form of the
+Bump--Diaconis--Tracy--Widom limit (Section~\ref{sec:rmt}), an audit of the four other inequalities of
+the hierarchy of scales, and the factorisation of the Rallis determinants into local factors.
 
 \appendix
 \section{Normalisations in the formalization}\label{app:places}

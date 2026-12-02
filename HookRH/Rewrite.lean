@@ -37,6 +37,7 @@ import HookRH.Rewrite.Bounds.DurfeeBounds
 import HookRH.Rewrite.Bounds.DurfeeStaircase
 import HookRH.Rewrite.Bounds.ExactBoxes
 import HookRH.Rewrite.Bounds.ExplicitExponents
+import HookRH.Rewrite.Bounds.KernelSize
 
 /-!
 # Section 4 of the paper: a formalized rewrite of parts of the condensed proof
@@ -49,7 +50,7 @@ import HookRH.Rewrite.Bounds.ExplicitExponents
 * `HookRH.Rewrite.FinitePlaces` — §4.3, the Hall algebra: Schur classes, Jacobi–Trudi and Giambelli as
   class functions, power sums and the label characters, Green's degrees.
 * `HookRH.Rewrite.Bounds` — §4.5, accounting of the bounds: the size of `μ⁻_j`, the Durfee bounds, and
-  the exponent `999` replaced by `54`.
+  the exponent `999` replaced by `54`, and the definite kernels measured by the short side (`KernelSize`).
 
 §3 (insights from the random matrix conjectures) and §4.4 (lower order terms) have no Lean counterpart
 of their own; the Giambelli identities they rely on are in `InfinitePlaces` and `FinitePlaces`.
