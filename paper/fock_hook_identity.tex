@@ -81,7 +81,8 @@ insights and with Lean, the parts of the condensed proof where they apply: the s
 bound place by place, with an exact formula for the ratio of chain determinants; the local factors at
 the infinite places (hook numbers) and at the finite places (Schur classes in the Hall algebra), both
 with Giambelli expressions; the places where the proof removes the lower order terms; and a more precise
-accounting of its bounds, in which the exponent $999$ of its size conditions can be replaced by $54$.
+accounting of its bounds, in which the exponent $999$ of its size conditions can be replaced by $54$ and
+the hierarchy $x^{1000}\le x_1$ by $x^{290}\le x_1$.
 
 A statement followed by an anchor \hrh{$\langle$name$\rangle$} is formalized as that declaration, with
 the standard axioms only; ``exact arithmetic'' means
@@ -820,11 +821,46 @@ the twist ratios with $x^{49}\le x_1$ in place of $x^{999}\le x_1$
 these are the least exponents that the size estimates of the proof give ($53$ and $48$ fail). The budget
 $A=fmb\log^2b$ is so much larger, with $b\ge x_1^{100}\ge x^{10^5}$, that the first two uses never
 constrained the parameters; the third is the one place where the exponent meets the hierarchy of scales,
-through $x^{999}\le x_1$, and it needs only $x^{49}\le x_1$. Whether the condition $x^{1000}\le x_1$ can be
-weakened accordingly depends on its other uses, among them the denominator errors, negligible with the
-exponent $4000$, which are compared with the denominator budget and not with $x_1$. The conclusion of the
-proof does not change; what changes is the range of parameters in which it runs, and our understanding
-of which of its estimates are tight.
+through $x^{999}\le x_1$, and it needs only $x^{49}\le x_1$.
+
+\subsubsection*{The other exponents}
+The same search applies to the other negligible quantities of the proof. The valuations of the bound for
+odd Galois cohomology classes are negligible with the exponent $2000$
+(\crh{New\.Selmer\.isNegligible\_padicValNat\_oddClassBound}), and $298$ suffices ($297$ fails); the
+denominator errors are negligible with the exponent $4000$
+(\crh{New\.Selmer\.isNegligible\_denominatorError}), and $918$ suffices ($917$ fails), the constant being
+driven by $\mathrm{halfGap}^{22}\approx x^{880}$ and not by the odd class bound. Both are compared with the
+denominator budget, of the size of $b$, and not with $x_1$.
+
+\subsubsection*{The hierarchy of scales}
+The data of the proof come with five inequalities between their scales
+(\crh{New\.Data\.scale\_inequalities}), among them $x^{1000}\le x_1$ and $x_1^{100}\le b$, and every
+comparison of sizes in the proof is decided from them. To find which steps need $x^{1000}\le x_1$, we
+rebuilt a private copy of the condensed proof with this inequality weakened to $x^K\le x_1$, the exponent
+of the twist errors lowered to $49$ as above, and nothing else changed, and listed the proofs that fail
+(\hrh{scripts\slash{}scale\_audit.sh}).
+
+\medskip
+\noindent{\small\begin{tabular}{@{}P{0.1\textwidth}P{0.86\textwidth}@{}}
+\hline
+$K$ & proofs that fail\\\hline
+$1000$ & none (the proof as it stands)\\
+$290$ & none: the whole proof builds, including the final statement\\
+$280$, $250$ & \crh{src\slash{}New\slash{}Spanning\slash{}Bessel\slash{}FillingData.lean}: the shape of the Bessel spanning, $(200\,f\,k\,\mathrm{rd}_E)^{1000}\le b$\\
+$200$ & the same\\
+$175$, $150$ & the same, and \crh{src\slash{}New\slash{}UpperBound\slash{}Kernels\slash{}DefiniteKernelSize.lean}: $k\cdot 4\log M+e\le x_1$, with $k\approx x^{80}$ and $e$ a constant times $(q_1k)^2$\\
+$100$ & the same two, and \crh{New\.Selmer\.crystallineSizes\_data}: $h^3G\ll b$ with $G=a/x_1$, that is $99\,x\,h^3\lesssim x_1$\\
+\hline
+\end{tabular}}
+\medskip
+
+\noindent So the exponent $1000$ can be lowered to $290$ with no other change than $999\to49$. Only two
+steps constrain $x_1$ directly, the size of the definite kernels (about $x^{185}$) and the crystalline
+bound (about $x^{121}$). The step that binds, the shape of the Bessel spanning, is a condition on $b$,
+$b\ge x^{28000}$ or so, which reaches $x_1$ only through $x_1^{100}\le b$; with that inequality
+strengthened instead, $x_1$ could be lowered to about $x^{200}$. The conclusion of the proof does not
+change; what changes is the range of parameters in which it runs, and our understanding of which of its
+estimates are tight.
 
 \subsection{What remains}\label{sec:remains}
 The determinants $\det R_j$ of the series of Rallis' formula, which should factor through the Hecke
@@ -986,7 +1022,7 @@ quantity & use in the proof & exact form here & status\\\hline
 hook number $\mathrm{hk}(\kappa,N)$ & $\mathrm{hk}>0$, $\mathrm{hk}\le e^{x^{999}}$ & $\prod_\tau H(\lambda_\tau)$; for $\mu^-_j$ a pure power, a Barnes-type ratio, and a Giambelli form of the type of \cite{DeL}; $\mathrm{hk}\le e^{x^{54}}$ & \hrh{HookRH\.hookNumber\_eq\_prod\_hookProd}; the Giambelli form of $\mu^-_j$ in exact arithmetic\\
 degree of the label characters $\Xi_c$ & lower bound & $\Xi_c(1)q^{r(r-1)/2}|T_c|=|G|$; $\psi^T(\Xi_c)=\prod_{P\mid c}(1-q^{-\deg P})^{-1}$ & \hrh{HookRH\.specializeT\_labelChar}\\
 ratio $Z(\vartheta)/Z(1)$ of chain determinants & bound for its height & $L$-value ratios, local Euler factors, Rallis determinants; $e=-2rtm$, no norm power left & \hrh{HookRH\.ExactFinal\.chainDeterminant\_div\_one\_eq\_euler}; $\det R_j$ not yet factored\\
-the exponent $999$ & three size conditions & $54$ (hook numbers, column fillings), $49$ (twist errors) & \hrh{HookRH\.ExplicitExponents\.hookNumberMinus\_le\_exp\_x54}\\
+the exponents $999$, $2000$, $4000$, and $x^{1000}\le x_1$ & size conditions & $54$, $49$; $298$; $918$; $x^{290}\le x_1$ (\hrh{scripts\slash{}scale\_audit.sh}) & \hrh{HookRH\.ExplicitExponents\.hookNumberMinus\_le\_exp\_x54}\\
 comparison determinant $\det(\mathrm{pr}\,U_1)$ & bound $e^{3dA}$ & --- & open\\
 constant term of a theta integral & a constant $C>0$ & archimedean part $\zeta_{\mathbb C}$ in Tate's normalisation & archimedean part \hrh{HookRH\.TateGaussian\.tateGaussian\_mellin}; rest open\\
 lower order terms & removed by the choice of data & located & open\\
