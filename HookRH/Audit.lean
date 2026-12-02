@@ -6,6 +6,7 @@ import HookRH.TateNormalization
 import HookRH.TateGaussian
 import HookRH.ExactChain
 import HookRH.ExactFinal
+import HookRH.ExactBoxes
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -212,3 +213,7 @@ import HookRH.Radial
 #print axioms HookRH.ExactE.div_chainDeterminant_one_eq
 #print axioms HookRH.ExactFinal.twistFactor_eq
 #print axioms HookRH.ExactFinal.chainDeterminant_div_one_eq_euler
+#print axioms HookRH.ExactBoxes.boxes_colsMinus_eq
+#print axioms HookRH.ExactBoxes.boxes_colsMinus_le
+#print axioms HookRH.ExactBoxes.two_mul_sq_t_mul_boxes_le
+#print axioms HookRH.ExactBoxes.hookNumberMinus_le_staircase

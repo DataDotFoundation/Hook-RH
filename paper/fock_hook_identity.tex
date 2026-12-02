@@ -104,7 +104,18 @@ L=f\,t^2\Delta=50\,f\,r^{10}
 boxes, with $t=5r$ and $\Delta=\mathrm{gap}=2r^8$ (\lean{sum\_mul\_colsMinus\_le}). Second, for a
 product of minors with $d$ boxes in all, expanding gives at most $d!$ monomials whose pairwise Fock
 pairings are at most $d!$, so $\mathrm{hk}\le(d!)^3\le(L^L)^3$ (\lean{hookNumber\_le}), and $3L^2\le
-x^{999}$. This bound is chosen to be absorbed without effort, while its exact value is a pure power $H(\lambda)^f$ of one local hook product, at most $L^L$,
+x^{999}$. Both steps are loose. The staircase has $q=m-j$ rows, not $t$, and its columns stop at
+height $q$: at each place
+\[
+|\mu^-_j|=qB+(\Delta-1)\binom q2\le\frac\Delta2\,q^2
+\]
+(\lean{boxes\_colsMinus\_eq}, \lean{boxes\_colsMinus\_le}), so the true size $f|\mu^-_j|$ is smaller
+than $L$ by a factor of at least $2t^2/q^2=50r^2/q^2$ (\lean{two\_mul\_sq\_t\_mul\_boxes\_le}), where
+$q<m<r/100$. Accordingly $\mathrm{hk}(\mu^-_j)\le(q\Delta+t)^{f\Delta q^2/2}$
+(\lean{hookNumberMinus\_le\_staircase}), against $(L^L)^3$. This alone does not relax the proof: the
+last step bounds every fixed polynomial in the parameters by $x^{999}$ at once
+(\lean{le\_of\_hasLogBound}), so a gain here shows only once that exponent is made explicit
+estimate by estimate. The bound is chosen to be absorbed without effort, while its exact value is a pure power $H(\lambda)^f$ of one local hook product, at most $L^L$,
 with $\log\mathrm{hk}(\mu^-_j)=f\bigl(\sum_{u<q}\log(B+gu)!-\binom q2\log g-\sum_{v<q}\log v!\bigr)$
 (Section~\ref{sec:consequences}). The bound is used once, in the archimedean bound for the comparison
 operator of one lift (\lean{LiftVolumeHeight.lean}), where it is absorbed into $e^{2A}$ by the size
