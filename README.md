@@ -56,6 +56,9 @@ The paper does not describe the formalization; it links here. This table maps it
 | `HookRH/Tableaux/Hooks.lean` | hook products and Frobenius's identity |
 | `HookRH/Tableaux/JacobiTrudi.lean` | the hook product as a determinant, the `R = ∞` Jacobi–Trudi form of the moments side: `H(ν) · det [1/(ℓ'_i − k)!] = 1` (`hookProd_mul_det_jacobiTrudi`), from Frobenius's identity and the falling-factorial Vandermonde determinant |
 | `HookRH/Tableaux/QHooks.lean` | Frobenius's identity weighted by any function `g` of the hook lengths (`hookProdWith_mul_prod`; `HookRH.row_identity_with` in `Hooks.lean`, from which `row_identity` now follows), and its `q`-analogue `∏_□ (1 − q^h) · ∏_{i<j} (1 − q^{ℓ_i−ℓ_j}) = ∏_i ∏_{k≤ℓ_i} (1 − q^k)` (`qHookProd_mul_prod`), also at `−q` for Ennola duality (`qHookProd_neg_mul_prod`): the candidate local factor at a finite place |
+| `HookRH/Tableaux/Cauchy.lean` | the Cauchy determinant `det[1/(x_i + y_j)] · ∏(x_i + y_j) = ∏_{i<j}(x_j − x_i)(y_j − y_i)` (`det_cauchy_mul`) |
+| `HookRH/Tableaux/Durfee.lean` | the Durfee decomposition: the hook product is the product of the hooks of the Durfee square, of the arm diagram and of the leg diagram (`hookProd_eq_durfee`) |
+| `HookRH/Tableaux/Giambelli.lean` | the Giambelli identity at `R = ∞`, the limit of the moments side: with Frobenius coordinates `(s \| t)`, `H(ν) · det[1/(s_i! t_j! (1 + s_i + t_j))]_{i,j<d} = 1` (`hookProd_mul_det_giambelli`): a full `d × d` determinant in which arms and legs interact through the Cauchy kernel |
 | `HookRH/ColourSplit.lean` | the Fock norm is multiplicative over places |
 | `HookRH/Bridge.lean` | the bookkeeping to `New.hookNumber`: pairings over ℤ and ℚ, one place, the places, the beta-number form |
 | `HookRH/RelativeFock.lean` | relative coordinates across the infinite places: centring, product one, relative Mellin moments, their nesting |

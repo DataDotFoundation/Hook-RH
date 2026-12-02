@@ -36,3 +36,5 @@ import HookRH.Tableaux.QHooks
 import HookRH.GreenDegree
 import HookRH.HallIdentity
 import HookRH.Tableaux.Cauchy
+import HookRH.Tableaux.Durfee
+import HookRH.Tableaux.Giambelli

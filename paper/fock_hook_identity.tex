@@ -211,6 +211,18 @@ $n\times n$ matrix, the identity reads $\F{v_\lambda}{v_\lambda}=H(\lambda)$.
 \begin{corollary}
 $f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
 \end{corollary}
+\begin{corollary}[Giambelli form]\label{cor:giambelli}
+Let $\lambda=(s\mid t)$ in Frobenius coordinates, of rank $d$. Then
+\[
+\F{v_\lambda}{v_\lambda}\cdot\det\Bigl[\frac{1}{s_i!\,t_j!\,(1+s_i+t_j)}\Bigr]_{i,j<d}=1 .
+\]
+\end{corollary}
+This is the limit $R\to\infty$ of the Giambelli identity that governs the normalised joint moments
+\cite[Prop.~17]{De}. It writes the hook number as a determinant of a full $d\times d$ matrix, in
+which the arm $s_i$ and the leg $t_j$ interact through the Cauchy kernel $1/(1+s_i+t_j)$, rather than
+as a product over boxes; it follows from the decomposition of the boxes into the Durfee square, the
+arm diagram and the leg diagram, Frobenius's identity for the latter two, and the Cauchy
+determinant.
 
 \section{One number, several readings}\label{sec:readings}
 
