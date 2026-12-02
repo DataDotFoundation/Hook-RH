@@ -299,8 +299,12 @@ Let $\lambda=(s\mid t)$ in Frobenius coordinates, of rank $d$. Then
 \F{v_\lambda}{v_\lambda}\cdot\det\Bigl[\frac{1}{s_i!\,t_j!\,(1+s_i+t_j)}\Bigr]_{i,j<d}=1 .
 \]
 \end{corollary}
-This is the limit $R\to\infty$ of the Giambelli identity that governs the normalised joint moments
-\cite[Prop.~17]{De}. It writes the hook number as a determinant of a full $d\times d$ matrix, in
+This is the limit $R\to\infty$ of the Giambelli identity for Macdonald's ninth variation of Schur
+functions that governs the normalised joint moments \cite[Prop.~18]{De}: there
+$\tilde s^{(R)}_\lambda=\det\bigl[\Gamma(R-t_j)/(\Gamma(R+s_i+1)\,s_i!\,t_j!\,(1+s_i+t_j))\bigr]$, whose
+entries differ from ours by a row and a column factor, so that
+$\tilde s^{(R)}_\lambda=1/\bigl(H(\lambda)\prod_{\square}(R+c(\square))\bigr)$ with $c$ the content; $R$
+is the rank of the dual group in the Howe duality behind the moments. It writes the hook number as a determinant of a full $d\times d$ matrix, in
 which the arm $s_i$ and the leg $t_j$ interact through the Cauchy kernel $1/(1+s_i+t_j)$, rather than
 as a product over boxes; it follows from the decomposition of the boxes into the Durfee square, the
 arm diagram and the leg diagram, Frobenius's identity for the latter two, and the Cauchy
@@ -409,6 +413,25 @@ $q=m-j$, $g=\mathrm{gap}$, $B=\mathrm{halfGap}-t/2-1$ and $f=|\Phi|$,
 \mathrm{hk}(\mu^-_j)\cdot\Bigl(g^{\binom{q}{2}}\prod_{v<q}v!\Bigr)^{f}=\Bigl(\prod_{u<q}(B+g u)!\Bigr)^{f},
 \]
 a ratio of Barnes-type products.
+\item \emph{A Giambelli form in the spirit of \cite{DeL}.} In \cite{DeL} the coefficients of the
+moment polynomial are sums, over pairs of partitions $(\kappa,\lambda)$, of an arithmetic factor
+times the number of standard tableaux of a $k\times k$ square with $\kappa$ and $\lambda$ removed at its two
+corners; by Olshanski--Regev--Vershik these numbers are Frobenius--Schur functions of the small
+partitions at the shifted Frobenius coordinates of the square, and the Giambelli formula for
+Frobenius--Schur functions makes them determinants of the size of the Frobenius rank of the small
+partition. The same mechanism applies to hook numbers: for $\nu$ inside an $a\times b$ box with
+complement $\nu^\circ$ (rotated), $H(\nu)=H(a\times b)\big/F\!s_{\nu^\circ}\bigl(x(a\times b);y(a\times b)\bigr)$,
+with $H(a\times b)=G(a+b+1)/(G(a+1)G(b+1))$. For the staircase $\mu^-_j$ the box is $q\times W$,
+$W=B+(g-1)(q-1)$, and the complement is the staircase $((q-1)(g-1),\dots,g-1)$, which depends on $q$
+and $g$ only: per place,
+\[
+\mathrm{hk}(\mu^-_j)^{1/f}=\frac{G(q+W+1)}{G(q+1)\,G(W+1)}\cdot\frac{1}{F\!s_{((q-1)(g-1),\dots,g-1)}\bigl(x(q\times W);y(q\times W)\bigr)},
+\]
+a Barnes $G$ factor in $B$ divided by a Giambelli determinant whose entries are polynomial in $B$;
+in the cases computed ($q\le4$, $g\le4$) the denominator is a polynomial in $B$ of degree the size of
+the complement. This is the shape of \cite[Theorem~4]{DeL},
+$g_k B(k)/(k^2)_N$, with $\mathrm{halfGap}$ in the role of $k$. (Checked in exact arithmetic, not
+formalized.)
 \item \emph{A sharper bound.} $\mathrm{hk}=|\lambda|!/f^\lambda\le |\lambda|!\le L!$ per place,
 against $(L^L)^3$.
 \item \emph{Arithmetic.} Only primes up to the largest hook length divide $\mathrm{hk}$, hence only
