@@ -3,6 +3,12 @@
 A partial Lean formalization accompanying the paper *Hook numbers in the Lean formalization of GRH:
 homogeneous structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
 
+Its inspiration is [arXiv:1201.4478](https://arxiv.org/abs/1201.4478) (P.-O. Dehaye, *Combinatorics of
+lower order terms in the moment conjectures for the Riemann zeta function*): there the moment
+computations reduce to determinants of much smaller size than expected, and behind them, though not
+made fully explicit, is a uniform view of the moment conjectures, lower order terms included, as a
+homogeneous description across places with an overall integral matching the factors by total weight.
+
 This is not a new proof of the Riemann hypothesis. It works inside an existing Lean formalization of
 GRH for Dirichlet L-functions, which it does not modify: it computes exactly a constant that proof
 only bounds, and reorganises its archimedean data so that every infinite place looks the same. At
