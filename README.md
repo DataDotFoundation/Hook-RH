@@ -1,7 +1,14 @@
 # Hook-RH
 
-A partial Lean formalization accompanying the paper *Hook numbers in the Lean formalization of GRH:
-homogeneous structure in Fock spaces across places* (P.-O. Dehaye, M. Fröhlich; draft in [`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
+A partial Lean formalization accompanying the paper *Symmetries across places in the Lean proof of
+GRH: normalisation, Giambelli identities and explicit bounds* (P.-O. Dehaye, M. Fröhlich; draft in
+[`paper/fock_hook_identity.tex`](paper/fock_hook_identity.tex)).
+
+In studies of the moment conjectures for the Riemann zeta function, the conjectures take a simpler form
+with the Hardy phase, a normalisation at the infinite places respectful of a global norm equal to 1, and
+lower order terms come out of Giambelli identities, which interleave factors at the infinite and the
+finite places. Aided by Lean, the paper rewrites a condensed version of the most mysterious parts of the
+GRH proof respecting those symmetries, with a more precise accounting of the bounds involved.
 
 The motivation for the Giambelli expressions is that they make lower order terms appear naturally,
 as in the inspiration below: there each lower order term is a determinant whose size is set by a small
