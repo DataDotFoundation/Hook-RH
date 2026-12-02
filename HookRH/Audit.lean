@@ -1,3 +1,4 @@
+import HookRH.Tableaux.Cauchy
 import HookRH.HallIdentity
 import HookRH.GreenDegree
 import HookRH.Tableaux.QHooks
@@ -133,3 +134,4 @@ import HookRH.Radial
 #print axioms HookRH.HallIdentity.specialize_mul
 #print axioms HookRH.HallIdentity.specialize_triv
 #print axioms HookRH.HallIdentity.specialize_triv_mul_triv
+#print axioms HookRH.det_cauchy_mul
