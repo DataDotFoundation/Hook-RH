@@ -87,9 +87,24 @@ remains. We want to compute these quantities, the lower order terms included, ra
 them, in order to understand better this part of the proof: which quantities it actually controls,
 what their exact values are, and what is lost in each estimate.
 
-The hook number is the first test case. The proof bounds it by $e^{x^{999}}$
-(\lean{hookNumberMinus\_le}, from $\mathrm{hk}\le(L^L)^3$), a bound chosen to be absorbed without
-effort, while its exact value is a pure power $H(\lambda)^f$ of one local hook product, at most $L^L$,
+The hook number is the first test case. In the comparison operator of the $j$-th lift, the
+forms on the auxiliary space $V^\circ$ carry the weight of a diagram $\mu^-_j$: at each infinite
+place $\tau$ the archimedean weight of the $j$-th descent pair (the lift from $U(W_j)$, $W_j$ definite
+of rank $r$, to $U(V_j)$, $V_j=I_{r+t}$) is a pair of diagrams $\mu^\pm$, one for each sign of the
+basis of $W_j$, and \lean{colsMinus} gives the number of columns of $\mu^-$ of each height, read off
+from the target parameters and the weight of the lift. For the data of the proof $\mu^-_j$ is the
+same staircase at every place, with $q=m-j$ rows (Section~\ref{sec:consequences}). Its hook number
+$\mathrm{hk}(\mu^-_j)=\langle v,v\rangle$ is the Fock norm of the highest-weight polynomial
+$v=v_{\mu^-_j}$, a product of leading principal minors, and normalises these forms. The proof bounds it
+by $e^{x^{999}}$ (\lean{hookNumberMinus\_le}) in two crude steps. First, $\mu^-$ has at most $t$ rows
+and at most $\Delta$ columns of each height, so over the $f=|\Phi|$ infinite places it has at most
+\[
+L=f\,t^2\Delta=50\,f\,r^{10}
+\]
+boxes, with $t=5r$ and $\Delta=\mathrm{gap}=2r^8$ (\lean{sum\_mul\_colsMinus\_le}). Second, for a
+product of minors with $d$ boxes in all, expanding gives at most $d!$ monomials whose pairwise Fock
+pairings are at most $d!$, so $\mathrm{hk}\le(d!)^3\le(L^L)^3$ (\lean{hookNumber\_le}), and $3L^2\le
+x^{999}$. This bound is chosen to be absorbed without effort, while its exact value is a pure power $H(\lambda)^f$ of one local hook product, at most $L^L$,
 with $\log\mathrm{hk}(\mu^-_j)=f\bigl(\sum_{u<q}\log(B+gu)!-\binom q2\log g-\sum_{v<q}\log v!\bigr)$
 (Section~\ref{sec:consequences}). The bound is used once, in the archimedean bound for the comparison
 operator of one lift (\lean{LiftVolumeHeight.lean}), where it is absorbed into $e^{2A}$ by the size
