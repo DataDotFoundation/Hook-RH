@@ -1,5 +1,6 @@
 import HookRH.HallJacobiTrudi
 import HookRH.HallGiambelli
+import HookRH.HallGiambelliIdentity
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -167,3 +168,8 @@ import HookRH.Radial
 #print axioms HookRH.sum_eq_frobenius
 #print axioms HookRH.sum_mul_eq_frobenius
 #print axioms HookRH.specialize_det_giambelli_eq
+#print axioms HookRH.dualSeq_conv
+#print axioms HookRH.det_of_unit_rows
+#print axioms HookRH.det_jtR_eq
+#print axioms HookRH.hookChar_eq
+#print axioms HookRH.schur_eq_det_giambelliMatrix

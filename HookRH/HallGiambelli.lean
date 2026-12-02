@@ -33,7 +33,9 @@ With `|ν| = ∑ s_i + ∑ (t_j + 1)` (`sum_eq_frobenius`) and
 `n(ν) = ∑_j t_j(t_j+1)/2 + ∑_{i<j} (s_j + t_j + 1)` (`sum_mul_eq_frobenius`), both from the
 double counting of the boxes below the Durfee square (`sum_leg_rows`), this is the **specialised
 Giambelli identity** `ψ_{|ν|}(det [s_{(s_i | t_j)}]) = ψ_{|ν|}(s_ν)` (`specialize_det_giambelli_eq`).
-The identity `det [s_{(s_i | t_j)}] = s_ν` itself, in the Hall algebra, is not proved here.
+The identity `det [s_{(s_i | t_j)}] = s_ν` itself, in the Hall algebra, is
+`HookRH.schur_eq_det_giambelliMatrix` (`HookRH/HallGiambelliIdentity.lean`), which uses this file
+to fix its sign.
 -/
 
 open Finset Matrix New New.Hall

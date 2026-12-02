@@ -499,8 +499,17 @@ kernel in place of the additive one. Since $|\nu|=\sum_i s_i+\sum_j(t_j+1)$ and
 $n(\nu)=\sum_j t_j(t_j+1)/2+\sum_{i<j}(s_j+t_j+1)$ (both by counting the boxes below the Durfee
 square by rows and by columns), the two evaluations agree:
 $\psi_{|\nu|}\bigl(\det[s_{(s_i\mid t_j)}]\bigr)=\psi_{|\nu|}(s_\nu)$, the Giambelli identity after
-specialisation. The identity $\det[s_{(s_i\mid t_j)}]=s_\nu$ in the Hall algebra itself is not
-formalized.
+specialisation. The Giambelli identity itself holds in the Hall algebra,
+\[
+s_\nu=\det\bigl[s_{(s_i\mid t_j)}\bigr]_{i,j<d}\qquad\text{as class functions.}
+\]
+Over any commutative ring and for any sequence $h$ with $h_0=1$, multiplying the Jacobi--Trudi matrix
+by the unitriangular Toeplitz matrix of the dual sequence $\varepsilon$ ($\sum_{m\le K}h_m\varepsilon_{K-m}
+=\delta_{K,0}$) turns the rows below the Durfee square into unit vectors, at columns that together with
+the leg coordinates $t_j$ partition the columns; what remains is the $d\times d$ determinant of
+$G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m}$, and for a hook it is a single entry, so
+$G(s_i+1,t_j)=\pm s_{(s_i\mid t_j)}$ with a sign depending only on $t_j$. This gives the identity up to a
+global sign, which is $+1$ because both sides have the same nonzero specialisation.
 
 \subsection*{What remains asymmetric}
 The frame is now the same at every place: one Gram determinant, a local bound at each place at its
