@@ -164,6 +164,19 @@ The Lean files, the audits and much of the paper were produced with Claude (Anth
 under the direction of the authors. What Lean checks is marked by `hook-rh:` anchors in the paper; see
 its section *Use of AI*.
 
+## License
+
+- Lean code, scripts and build files: Apache License 2.0 (`LICENSE`), © 2026 Paul-Olivier Dehaye.
+  This is the license of Mathlib, TauCeti and the condensed proof.
+- Paper (`paper/*.tex` and the PDFs built from them): Creative Commons Attribution 4.0 International
+  (`paper/LICENSE`), © 2026 Paul-Olivier Dehaye.
+
+Some files adapt proofs from the condensed proof
+([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
+Apache 2.0, © its authors), for instance `HookRH/Rewrite/Skeleton/ExactExchange.lean`,
+`HookRH/Rewrite/Bounds/ExplicitExponents.lean`, `KernelSize.lean` and `OtherExponents.lean`. These
+files have been modified from the originals; their docstrings name the declarations they adapt.
+
 ## Claude Code environment
 
 `scripts/setup.sh` sets up a machine: it installs elan if missing, fetches Mathlib's cache, runs

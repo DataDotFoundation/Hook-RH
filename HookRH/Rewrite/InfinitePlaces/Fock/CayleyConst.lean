@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Paul-Olivier Dehaye. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import HookRH.Rewrite.InfinitePlaces.Fock.Cayley
 /-!
 # The Cayley constant
