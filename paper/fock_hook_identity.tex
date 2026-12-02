@@ -43,7 +43,9 @@ the product formula, down to the hook numbers at the archimedean place. At the c
 the counterpart of the hook number is a Schur class in the Hall algebra of $GL_n(\mathbb F_q)$: its
 degree is given by the $q$-hook formula, and it satisfies Giambelli's identity, so the determinantal
 expression of the hook numbers in Frobenius coordinates has the same shape at every place, with the
-multiplicative Cauchy kernel in place of the additive one. A (currently partial)
+multiplicative Cauchy kernel in place of the additive one. We use Tate's self-dual normalisation of
+the local measures throughout; the normalisation of the formalization, which differs from it by
+characters of the degree, is recorded in an appendix. A (currently partial)
 formalization is available at \url{https://github.com/DataDotFoundation/Hook-RH/}.
 \end{abstract}
 
@@ -100,8 +102,8 @@ This is the polynomial $v_{\mu^-_j}$ below, whose beta-numbers form the progress
 $B+g u$, $u<q$.
 
 \subsection*{The relative Fock space}
-At each complex place take a standard complex Gaussian matrix $Z_v$, which is the Bargmann--Fock
-measure of the Fischer pairing (Section~\ref{sec:readings}). Weight the product measure by
+At each complex place take a matrix $Z_v$ with independent entries of Tate's Gaussian law
+$d\mu_T=e^{-2\pi|z|^2}\,2\,dx\,dy$ (see \emph{Two normalisations} below). Weight the product measure by
 $\prod_v|P_q(Z_v)|^2$. The radial coordinates are the squared diagonal entries $r_{u,v}$ of the $QR$
 factor of $Z_v$; their logarithms are centred across places, not across $u$. The proposal is that,
 for the weighted measure,
@@ -110,7 +112,10 @@ for the weighted measure,
 {\displaystyle\int\prod_v|P_q(Z_v)|^2\,d\mu}
 =\prod_{u<q}\prod_v\frac{\Gamma(a_u+\tilde\eta_{u,v})}{\Gamma(a_u)},\qquad a_u=B+1+g u .
 \]
-In the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage
+The right-hand side does not see the normalisation of the Gaussian: rescaling the $r_{u,v}$ by
+$2\pi$ multiplies the integrand by $(2\pi)^{-\sum_v\tilde\eta_{u,v}}=1$, since the exponents are
+centred. Written with Tate's local zeta integral $\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ the factors
+are $\zeta_{\mathbb C}(a_u+\tilde\eta_{u,v})/\zeta_{\mathbb C}(a_u)$, the same numbers. In the unweighted case this is a Bartlett-type law for the $QR$ factor. The stages are nested: stage
 $q+1$ multiplies stage $q$ by the factor at $u=q$. Centring removes the first cumulant, so the
 relative radial coordinates are, to second order, Gaussian with covariance
 $\sum_u\psi'(a_u)\,(I-\tfrac1f J)$, where $J$ is the all-ones matrix.
@@ -129,7 +134,8 @@ $\Gamma_3(\cdot\mid 1,g,g)$.
 In short: one Gamma per box, a $G$ (or $\Gamma_2$) per diagram, a $\Gamma_3$ per chain. For integer
 shifts $\delta$ the moments are ratios of hook products, $H(\lambda+\delta)/H(\lambda)$, which are
 purely combinatorial. This is the pattern of the joint moments recalled in the motivation above. The denominator of the relative moment is the hook number itself: by the
-Bargmann--Fock reading, $\int|P_q|^2d\mu=\mathrm{hk}(\mu^-_j)$. Theorem~\ref{thm:main} evaluates it
+Gaussian reading, $(2\pi)^{|\mu^-_j|}\int|P_q|^2d\mu_T=\mathrm{hk}(\mu^-_j)$, with $|\mu^-_j|$ the
+total number of boxes over the places. Theorem~\ref{thm:main} evaluates it
 as a hook product, in closed form (Section~\ref{sec:consequences}); this is the algebraic part of the proposal that is
 proved here.
 
@@ -167,6 +173,24 @@ the variance is of order $(\log q)/g$, astronomically small. The content is in t
 is linear in $g$ and Barnes-exact.
 \end{itemize}
 
+\subsection*{Two normalisations}
+Tate's thesis fixes the local measures by self-duality \cite{Ta}. At a complex place the measure is
+$2\,dx\,dy$, self-dual for the character $e^{-2\pi i\,\mathrm{Tr}(zw)}$, and the Gaussian
+$e^{-2\pi|z|^2}$ is its own Fourier transform; $d\mu_T=e^{-2\pi|z|^2}\,2\,dx\,dy$ is a probability
+measure, with moments $\int|z|^{2a}d\mu_T=a!/(2\pi)^a=\zeta_{\mathbb C}(a+1)$, where
+$\zeta_{\mathbb C}(s)=(2\pi)^{1-s}\Gamma(s)$ is Tate's local zeta integral of this Gaussian. At a finite
+place $w$ with residue field $\mathbb F_q$ the self-dual measure gives $\mathcal O_w$ volume $1$, so
+$\mathrm{vol}\,GL_n(\mathcal O_w)=(q^{-1};q^{-1})_n$, and the local factors are power series in $q^{-1}$.
+The main text uses this normalisation. The formalization uses the one in which the algebra is
+exact: the Fischer pairing, which is the Gaussian $\pi^{-1}e^{-|z|^2}dx\,dy$ with moments $a!$, and at
+the finite places the specialisation $\psi_n(f)=f(1_n)/(q;q)_n$ in base $q$. The two differ by
+characters of the degree, $\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P}$ for homogeneous $P$ and
+$\psi^T_n=(-q)^n\psi_n$, so quantities of product one, centred across the places, are the same in
+both; the second also exchanges the roles of $h_n$ and $e_n$, so that at the finite places Tate's
+normalisation transposes the diagrams. The statements in the formalized normalisation are collected
+in Appendix~\ref{app:formal}. The absolute values are Tate's normalised ones in both: grouping the
+embeddings of a number field $K$ by place gives $|\cdot|_v^{[K_v:\mathbb Q_p]}$.
+
 \subsection*{Status}
 The moment identity itself is a proposal, not proved here. Two algebraic links hold. First, the
 Fock space of all places is the product of identical one-place Fock spaces,
@@ -176,7 +200,7 @@ angular part, and for place-dependent integer shifts of the staircase, centred a
 the ratio of radial parts is exactly the product of Gamma ratios above. So at integer points the
 relative moments are ratios of hook numbers of place-dependent diagrams, corrected by their angular
 parts. Its denominator is the subject of this note: Theorem~\ref{thm:main} identifies
-$\int|P|^2\,d\mu$, read through the Fischer pairing, with a product of hook lengths.
+$(2\pi)^{\deg P}\int|P|^2\,d\mu_T$, the Fischer norm of $P$, with a product of hook lengths.
 
 \section{The object}
 
@@ -195,7 +219,8 @@ P_\kappa=\prod_{\tau\in\Phi}\ \prod_{h<N_\tau}\Delta_{\tau,h}^{\kappa_\tau(h)},\
 \mathrm{hk}(\kappa,N)=\F{P_\kappa}{P_\kappa}\in\mathbb{Z}_{>0}.
 \]
 The number $\kappa_\tau(h)$ counts the columns of height $h$ of a Young diagram $\lambda_\tau$,
-whose rows are $\lambda_\tau(i)=\sum_{i<h<N_\tau}\kappa_\tau(h)$. In Lean this is
+whose rows are $\lambda_\tau(i)=\sum_{i<h<N_\tau}\kappa_\tau(h)$, and $P_\kappa$ is homogeneous of degree
+$|\lambda|=\sum_\tau|\lambda_\tau|$, so that $\mathrm{hk}(\kappa,N)=(2\pi)^{|\lambda|}\int|P_\kappa|^2d\mu_T$. In Lean this is
 \lean{New.hookNumber} (\lean{src/Lib/GLn/SchurModule/Basic.lean}).
 
 \begin{remark}[Role in the GRH proof]
@@ -220,7 +245,8 @@ Equivalently, with beta-numbers $\beta^\tau_i=\lambda_\tau(i)+N_\tau-1-i$,
 \end{theorem}
 
 For one matrix ($|\Phi|=1$) and $v_\lambda=\prod_i\Delta_{i+1}^{\lambda_i-\lambda_{i+1}}$ on the generic
-$n\times n$ matrix, the identity reads $\F{v_\lambda}{v_\lambda}=H(\lambda)$.
+$n\times n$ matrix, the identity reads $\F{v_\lambda}{v_\lambda}=H(\lambda)$; with Tate's Gaussian,
+$\int|v_\lambda|^2d\mu_T=\prod_{\square\in\lambda}h(\square)/2\pi$, one factor $h/2\pi$ per box.
 
 \begin{corollary}
 $f^\lambda\cdot\F{v_\lambda}{v_\lambda}=|\lambda|!$.
@@ -248,7 +274,7 @@ following equivalent descriptions. Each gives a different meaning to Theorem~\re
 \hline
 Reading & $\mathrm{hk}(\lambda)$ equals\\\hline
 Fischer (apolar) & $v_\lambda(\partial)\,v_\lambda\big|_0=\sum_\alpha\alpha!\,(v_\lambda)_\alpha^2$\\
-Bargmann--Fock (Ginibre) & $\displaystyle\mathbb{E}\,|v_\lambda(Z)|^2$, $Z$ a matrix of i.i.d.\ standard complex Gaussians ($\mathbb{E}|z|^{2a}=a!$)\\
+Tate's Gaussian & $\displaystyle(2\pi)^{|\lambda|}\int|v_\lambda(Z)|^2d\mu_T$, $Z$ a matrix of i.i.d.\ entries of law $\mu_T$ ($\int|z|^{2a}d\mu_T=\zeta_{\mathbb C}(a+1)$)\\
 Hook product & $\prod_{\square\in\lambda}h(\square)$\\
 Beta-numbers (Frobenius) & $\prod_i\beta_i!\,/\prod_{i<j}(\beta_i-\beta_j)$\\
 Tableaux & $|\lambda|!/f^\lambda$\\
@@ -259,17 +285,18 @@ Evaluation at $I$ & product over columns of $\bigl(\det(\partial)(v_\mu\det X)\b
 \end{tabular}
 
 \medskip
-\noindent\emph{Fischer vs.\ Bargmann--Fock.} On polynomials with real coefficients,
-$\F{p}{q}=\pi^{-d}\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,e^{-|z|^2}\,dz$, since the monomials are
-orthogonal for both and $\pi^{-1}\int|z|^{2a}e^{-|z|^2}dz=a!$ \cite{Ba,Fi}. So
-Theorem~\ref{thm:main} is a moment identity for the complex Ginibre ensemble,
+\noindent\emph{Fischer vs.\ Tate's Gaussian.} On polynomials with real coefficients, homogeneous of
+degree $D$, $\F{p}{q}=(2\pi)^D\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,d\mu_T(z)$, since the monomials are
+orthogonal for both and $\int|z|^{2a}d\mu_T=a!/(2\pi)^a$ \cite{Ba,Fi,Ta}. So Theorem~\ref{thm:main} is a
+moment identity for matrices with independent entries of Tate's law,
 \[
-\mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
+\int\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}d\mu_T=\prod_{\square\in\lambda}\frac{h(\square)}{2\pi},
 \]
-whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$. Compare the unitary joint moments recalled
-in Section~\ref{sec:context}. We work throughout with
-the Fischer form, which needs no analysis. The Gaussian reading is the one in which the frame
-constants of the GRH proof are mean squares.
+whose case $\lambda=(1^n)$ is $\int|\det Z|^2d\mu_T=n!/(2\pi)^n$.
+Compare the unitary joint moments recalled in Section~\ref{sec:context}. We work throughout with the
+Fischer form, which needs no analysis; the Gaussian reading is the one in which the frame constants
+of the GRH proof are mean squares. Its probability normalisation, without the factors $2\pi$, is in
+Appendix~\ref{app:formal}.
 
 \noindent\emph{Fock vs.\ Fischer, in the proof.} The adjunctions $x_v^*=\partial_v$ and
 $\det X^*=\det(\partial)$ are the Fischer reading. The uniqueness step is the representation-theoretic
@@ -432,20 +459,24 @@ the places of $\mathbb Q$.
 \subsection*{At the archimedean place: hook numbers}
 The size of a derivative of order $j$ is $s_\infty(j)=\log j!+j\log(M/\Omega)$, and $j!$ is the hook
 number of the one-row diagram $(j)$: the squared norm of a lift from $U(1)$ has hook number
-$\prod_\tau(\text{row length at }\tau)!$, the one-row case of Theorem~\ref{thm:main}. So
+$\prod_\tau(\text{row length at }\tau)!$, the one-row case of Theorem~\ref{thm:main}. In Tate's
+normalisation $j!=(2\pi)^j\zeta_{\mathbb C}(j+1)$, the factor $(2\pi)^j$ moves into the scale, and
 \[
-\delta_\infty=\sum_\tau\bigl(\log H((\kappa_\tau))+\kappa_\tau\log(M/\Omega)\bigr),
+s_\infty(j)=\log\zeta_{\mathbb C}(j+1)+j\log(2\pi M/\Omega),\qquad
+\delta_\infty=\sum_\tau\bigl(\log\zeta_{\mathbb C}(\kappa_\tau+1)+\kappa_\tau\log(2\pi M/\Omega)\bigr):
 \]
-and at the archimedean place the chain of local terms ends in the hook numbers of this note.
-Splitting the weights into their mean and a centred part, $\kappa_\tau=\bar\kappa+\tilde\kappa_\tau$
-with $\sum_\tau\tilde\kappa_\tau=0$,
+at the archimedean place the chain of local terms ends in the hook numbers of this note, read as
+moments of Tate's Gaussian, that is, as values of Tate's local zeta integral. Splitting the weights
+into their mean and a centred part, $\kappa_\tau=\bar\kappa+\tilde\kappa_\tau$ with
+$\sum_\tau\tilde\kappa_\tau=0$,
 \[
-\delta_\infty=f\bigl(\log\Gamma(\bar\kappa+1)+\bar\kappa\log(M/\Omega)\bigr)
-+\sum_\tau\log\frac{\Gamma(\bar\kappa+1+\tilde\kappa_\tau)}{\Gamma(\bar\kappa+1)} :
+\delta_\infty=f\bigl(\log\zeta_{\mathbb C}(\bar\kappa+1)+\bar\kappa\log(2\pi M/\Omega)\bigr)
++\sum_\tau\log\frac{\zeta_{\mathbb C}(\bar\kappa+1+\tilde\kappa_\tau)}{\zeta_{\mathbb C}(\bar\kappa+1)} :
 \]
 a term for the mean weight, the same at every place, plus the logarithm of the one-row ($q=1$)
-relative moment of Section~\ref{sec:context}, which carries all the dependence on the place. The
-linear term sees only the mean.
+relative moment of Section~\ref{sec:context}, which carries all the dependence on the place; in it
+the factors $2\pi$ cancel, since the $\tilde\kappa_\tau$ are centred. The linear term sees only the
+mean.
 
 \subsection*{The finite-place counterpart of the hook number}
 The diagrams $\lambda$ and $\mu^-_j$ live at the infinite places only; at the unramified finite
@@ -464,28 +495,155 @@ bound for the hook number. Its lower bound follows from the exact degree and $|T
 
 In the Hall algebra of class functions on all $GL_n(\mathbb F_q)$, with parabolic induction as
 product, the value at the identity of a product of functions of degrees $a$ and $b$ is the Gaussian
-binomial $\binom{a+b}{a}_q$ times the product of their values at the identity. So $f\mapsto
-f(1_n)/|GL_n(\mathbb F_q)|$ is multiplicative up to $q^{ab}$: a $q$-analogue of the specialisation
-$s_\lambda\mapsto f^\lambda/n!=1/H(\lambda)$ that turns the Jacobi--Trudi and Giambelli identities into
-determinantal expressions for the hook numbers. This is where a determinantal expression at the
-chosen places would come from. At the level of numbers it holds: with $H_q(\nu)=\prod_\square(q^{h(\square)}-1)$,
+binomial $\binom{a+b}{a}_q$ times the product of their values at the identity. In Tate's normalisation,
+with $\mathrm{vol}\,GL_n(\mathcal O_w)=(q^{-1};q^{-1})_n$ as above, this makes
 \[
-H_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(q^m-1)}\Bigr]_{i,k<N}=q^{E},\qquad
+\psi^T_n(f)=q^{-n(n-1)/2}\,\frac{f(1_n)}{\mathrm{vol}\,GL_n(\mathcal O_w)}
+\]
+exactly multiplicative on homogeneous class functions: a $q$-analogue of the specialisation
+$s_\lambda\mapsto f^\lambda/n!=1/H(\lambda)$ that turns the Jacobi--Trudi and Giambelli identities into
+determinantal expressions. It sends the trivial character $h_n$ of $GL_n(\mathbb F_q)$ to
+$q^{-n(n-1)/2}/(q^{-1};q^{-1})_n$, which is the value of $e_n$, not of $h_n$, at
+$(1,q^{-1},q^{-2},\dots)$: Tate's normalisation transposes the diagrams. At the level of numbers the
+identities hold for any base $x$ that is not a root of unity, in particular for $x=q^{-1}$. With
+$H_x(\nu)=\prod_\square(1-x^{h(\square)})$, $(x;x)_n=\prod_{m\le n}(1-x^m)$ and $\ell'_i=\ell_{N-1-i}$,
+\[
+H_x(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(x^{\ell'_i}-x^j)}{\prod_{m\le\ell'_i}(x^m-1)}\Bigr]_{i,k<N}=(-1)^{|\nu|}x^{E},\qquad
 E=\sum_{i<j}\ell'_i,
 \]
 the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, by the same proof from the
-$q$-analogue of Frobenius's identity. The Giambelli form has a $q$-analogue too: with
-$(q;q)_n=\prod_{m\le n}(1-q^m)$ and $H_q(\nu)=\prod_\square(1-q^{h(\square)})$,
+$q$-analogue of Frobenius's identity; and the Giambelli form,
+\[
+H_x(\nu)\cdot\det\Bigl[\frac{1}{(x;x)_{s_i}\,(x;x)_{t_j}\,(1-x^{1+s_i+t_j})}\Bigr]_{i,j<d}
+=x^{\sum_{i<j}(s_j+t_j+1)},
+\]
+with the multiplicative Cauchy kernel $1/(1-x_iy_j)$, $x_i=x^{1+s_i}$, $y_j=x^{t_j}$, in place of
+$1/(1+s_i+t_j)$.
+
+\subsection*{Schur classes and Giambelli's identity in the Hall algebra}
+These numeric identities are the images of identities among class functions. The Jacobi--Trudi
+determinant of trivial characters, with the columns in the standard order, is the Schur class
+$s_\nu$, homogeneous of degree $|\nu|$. Its value at the identity does not depend on any
+normalisation: with $n(\nu)=\sum_i i\,\nu_i$,
+\[
+s_\nu(1_n)\cdot\prod_\square\bigl(q^{h(\square)}-1\bigr)=q^{n(\nu)}\prod_{m\le n}(q^m-1),
+\]
+Green's degree formula for the unipotent character of $GL_n(\mathbb F_q)$ attached to $\nu$. That
+$s_\nu$ is that character (up to sign) is Green's theorem, which is not formalized here; its degree
+is. In Tate's normalisation,
+\[
+\psi^T_{|\nu|}(s_\nu)\cdot H_{q^{-1}}(\nu)=q^{-n(\nu')},
+\]
+the principal specialisation $s_{\nu'}(1,q^{-1},q^{-2},\dots)$ of the transposed diagram. (The
+formalized form is $\psi^T(s_\nu)\,H_{q^{-1}}(\nu)\prod_\square q^{h(\square)}=q^{|\nu|+n(\nu)}$; the form
+above uses $\sum_\square h(\square)=n(\nu)+n(\nu')+|\nu|$.)
+
+The Giambelli identity holds in the Hall algebra, as class functions and in any normalisation:
+for $\nu$ of Durfee rank $d$ with Frobenius coordinates $(s\mid t)$ and the hook classes
+$s_{(a\mid b)}=s_{(a+1,1^b)}$,
+\[
+s_\nu=\det\bigl[s_{(s_i\mid t_j)}\bigr]_{i,j<d}.
+\]
+Over any commutative ring and for any sequence $h$ with $h_0=1$, multiplying the Jacobi--Trudi matrix
+by the unitriangular Toeplitz matrix of the dual sequence $\varepsilon$ ($\sum_{m\le K}h_m\varepsilon_{K-m}
+=\delta_{K,0}$) turns the rows below the Durfee square into unit vectors, at columns that together with
+the leg coordinates $t_j$ partition the columns; what remains is the $d\times d$ determinant of
+$G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m}$, and for a hook it is a single entry, so
+$G(s_i+1,t_j)=(-1)^{t_j}s_{(s_i\mid t_j)}$. This gives the identity up to a global sign, which is $+1$
+because both sides have the same nonzero specialisation. In Tate's normalisation the hook classes
+specialise to the entries of the $q^{-1}$-Giambelli matrix up to a row factor,
+$\psi^T(s_{(a\mid b)})\,(q^{-1};q^{-1})_a(q^{-1};q^{-1})_b(1-q^{-1-a-b})=q^{-a(a+1)/2}$, and
+\[
+\psi^T\bigl(\det[s_{(s_i\mid t_j)}]_{i,j<d}\bigr)\cdot H_{q^{-1}}(\nu)
+=\prod_i q^{-s_i(s_i+1)/2}\cdot q^{-\sum_{i<j}(s_j+t_j+1)}:
+\]
+at the chosen finite places, the Giambelli determinant of class functions has the same shape as the
+Giambelli expression of the hook numbers at the infinite places, with the multiplicative Cauchy
+kernel in place of the additive one. (The row factor, where the formalized normalisation has a
+column factor, is the transposition.)
+
+\subsection*{The label characters of the proof: power sums}
+The characters $\Xi_c$ that the proof uses at the chosen places are class functions in the same
+Hall algebra, and their exact degree gives their specialisation: for a label $c$ of degree $r$,
+\[
+\psi^T_r(\Xi_c)=\prod_{P\mid c}\frac{1}{1-q^{-\deg P}},
+\]
+a product of local Euler factors, the counterpart of $\psi^T(s_\nu)\,H_{q^{-1}}(\nu)=q^{-n(\nu')}$. This
+is the specialisation of a product of power sums, not of a Schur class. Define the power-sum
+classes through the hooks, by the Murnaghan--Nakayama rule for a single border strip,
+$p_n=\sum_{a+b+1=n}(-1)^b s_{(a\mid b)}$. Cauchy's $q$-binomial theorem gives
+$\psi^T(p_n)=(-1)^{n-1}/(1-q^{-n})$, the local factor $(1-q^{-s})^{-1}$ at $s=n$ up to sign. Hence
+\[
+\psi^T_r(\Xi_c)=\prod_{P\mid c}(-1)^{\deg P-1}\psi^T(p_{\deg P})
+=\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^{b+\deg P-1}\,\psi^T\bigl(s_{(a\mid b)}\bigr),
+\]
+with the sign $(-1)^{\deg P-1}$ of Green's correspondence between cuspidal characters and power sums:
+the identity coefficient that the proof bounds for its good-form idempotents is a product of local
+Euler factors, each an alternating sum over hooks. That $\Xi_c=\prod_{P\mid c}(-1)^{\deg P-1}p_{\deg P}$
+as class functions (Green's characteristic map) is not formalized; only the specialisations are
+compared.
+
+\subsection*{What remains asymmetric}
+The frame is now the same at every place: one Gram determinant, a local bound at each place at its
+local twist, and one product formula. The local combinatorics is parallel too: at the infinite
+places the hook numbers, moments of Tate's Gaussian, at the chosen finite places the Schur classes,
+each with a Jacobi--Trudi and a Giambelli expression, and in Tate's normalisation the local factors
+are values of local zeta integrals at both kinds of places. The local computations of the proof are
+not yet parallel. At the archimedean places the bounds are exact formulas (Rallis' inner product
+formula, hook products); at the finite places they are inequalities (integrality, divisibility of
+derivatives, the prime sums). The label characters of the proof are tied to the hooks only through
+their specialisations; that $s_\nu$ is the unipotent character attached to $\nu$ and that $\Xi_c$ is a
+product of power sums (Green's theorem), and the full change of basis between power sums and Schur
+classes, are not formalized. The archimedean scales themselves are already homogeneous for the
+fields of the proof (Section~\ref{sec:context}).
+
+\appendix
+\section{The formalized normalisation}\label{app:formal}
+
+The formalization works in the normalisation in which the algebra is exact; the statements of the
+main text in Tate's normalisation follow from these by characters of the degree,
+\[
+\int|P|^2d\mu_T=(2\pi)^{-\deg P}\F{P}{P},\qquad \psi^T_n=(-q)^n\psi_n,\qquad
+\zeta_{\mathbb C}(a+1)=a!/(2\pi)^a .
+\]
+
+\subsection*{At the archimedean places}
+On polynomials with real coefficients,
+$\F{p}{q}=\pi^{-d}\int_{\mathbb{C}^d}p(z)\overline{q(z)}\,e^{-|z|^2}\,dz$, since the monomials are
+orthogonal for both and $\pi^{-1}\int|z|^{2a}e^{-|z|^2}dz=a!$ \cite{Ba,Fi}. So Theorem~\ref{thm:main}
+is a moment identity for the complex Ginibre ensemble,
+\[
+\mathbb{E}\prod_{h}\bigl|\Delta_h(Z)\bigr|^{2\kappa(h)}=H(\lambda),
+\]
+whose case $\lambda=(1^n)$ is $\mathbb{E}|\det Z|^2=n!$, and the relative moments of
+Section~\ref{sec:context} are the ratios $\prod_{u,v}\Gamma(a_u+\tilde\eta_{u,v})/\Gamma(a_u)$. The archimedean term of
+the direction amount is, as in the GRH formalisation,
+\[
+\delta_\infty=\sum_\tau\bigl(\log\kappa_\tau!+\kappa_\tau\log(M/\Omega)\bigr)
+=f\bigl(\log\Gamma(\bar\kappa+1)+\bar\kappa\log(M/\Omega)\bigr)
++\sum_\tau\log\frac{\Gamma(\bar\kappa+1+\tilde\kappa_\tau)}{\Gamma(\bar\kappa+1)} .
+\]
+
+\subsection*{At the finite places}
+Since the value at the identity of a product of class functions of degrees $a$ and $b$ is
+$\binom{a+b}{a}_q$ times the product of their values, $f\mapsto f(1_n)/|GL_n(\mathbb F_q)|$ is
+multiplicative only up to $q^{ab}$. Dividing instead by $(q;q)_n=\prod_{m\le n}(1-q^m)$, the
+prime-to-$p$ part of $|GL_n(\mathbb F_q)|$ up to sign, makes $\psi_n(f)=f(1_n)/(q;q)_n$ exactly
+multiplicative, in base $q$; Tate's $\psi^T_n=(-q)^n\psi_n$ is the same up to a character of the degree.
+In this base the numeric identities read, with $H'_q(\nu)=\prod_\square(q^{h(\square)}-1)$,
+\[
+H'_q(\nu)\cdot\det\Bigl[\frac{\prod_{j<k}(q^{\ell'_i}-q^j)}{\prod_{m\le\ell'_i}(q^m-1)}\Bigr]_{i,k<N}=q^{E},\qquad
+E=\sum_{i<j}\ell'_i,
+\]
+the $q$-analogue of the Jacobi--Trudi expression $H(\nu)\det[1/(\ell'_i-k)!]=1$, by the same proof from the
+$q$-analogue of Frobenius's identity, and, with $H_q(\nu)=\prod_\square(1-q^{h(\square)})$,
 \[
 H_q(\nu)\cdot\det\Bigl[\frac{1}{(q;q)_{s_i}\,(q;q)_{t_j}\,(1-q^{1+s_i+t_j})}\Bigr]_{i,j<d}
 =q^{\sum_{i<j}(s_j+t_j+1)},
 \]
-with the multiplicative Cauchy kernel $1/(1-x_iy_j)$, $x_i=q^{1+s_i}$, $y_j=q^{t_j}$, in place of
-$1/(1+s_i+t_j)$.
+with the multiplicative Cauchy kernel at $x_i=q^{1+s_i}$, $y_j=q^{t_j}$.
 
-\subsection*{Schur classes and Giambelli's identity in the Hall algebra}
-These numeric identities are the images of identities among class functions. The specialisation
-$\psi_n(f)=f(1_n)/(q;q)_n$ is multiplicative on homogeneous class functions and sends the trivial
+The specialisation $\psi_n$ sends the trivial
 character $h_n$ of $GL_n(\mathbb F_q)$ to $1/(q;q)_n$, so it sends the Jacobi--Trudi determinant
 $\det[h_{\ell_i-c}]$ in the Hall algebra to $\det[1/(q;q)_{\ell_i-c}]$, which the $q$-Jacobi--Trudi
 identity evaluates: up to an explicit sign and power of $q$, the value at the identity of this class
@@ -516,19 +674,8 @@ kernel in place of the additive one. Since $|\nu|=\sum_i s_i+\sum_j(t_j+1)$ and
 $n(\nu)=\sum_j t_j(t_j+1)/2+\sum_{i<j}(s_j+t_j+1)$ (both by counting the boxes below the Durfee
 square by rows and by columns), the two evaluations agree:
 $\psi_{|\nu|}\bigl(\det[s_{(s_i\mid t_j)}]\bigr)=\psi_{|\nu|}(s_\nu)$, the Giambelli identity after
-specialisation. The Giambelli identity itself holds in the Hall algebra,
-\[
-s_\nu=\det\bigl[s_{(s_i\mid t_j)}\bigr]_{i,j<d}\qquad\text{as class functions.}
-\]
-Over any commutative ring and for any sequence $h$ with $h_0=1$, multiplying the Jacobi--Trudi matrix
-by the unitriangular Toeplitz matrix of the dual sequence $\varepsilon$ ($\sum_{m\le K}h_m\varepsilon_{K-m}
-=\delta_{K,0}$) turns the rows below the Durfee square into unit vectors, at columns that together with
-the leg coordinates $t_j$ partition the columns; what remains is the $d\times d$ determinant of
-$G(s_i+1,t_j)=\sum_{m\le t_j}h_{s_i+1+m}\varepsilon_{t_j-m}$, and for a hook it is a single entry, so
-$G(s_i+1,t_j)=\pm s_{(s_i\mid t_j)}$ with a sign depending only on $t_j$. This gives the identity up to a
-global sign, which is $+1$ because both sides have the same nonzero specialisation.
+specialisation, which fixes the sign in the proof of $s_\nu=\det[s_{(s_i\mid t_j)}]$ in the main text.
 
-\subsection*{The label characters of the proof: power sums}
 The characters $\Xi_c$ that the proof uses at the chosen places are class functions in the same
 Hall algebra, and their exact degree gives their specialisation: for a label $c$ of degree $r$,
 \[
@@ -537,10 +684,9 @@ Hall algebra, and their exact degree gives their specialisation: for a label $c$
 \]
 the counterpart of $\psi(s_\nu)\,H_q(\nu)=q^{n(\nu)}$. This is the specialisation of a product of
 power sums, not of a Schur class. Define the power-sum classes through the hooks, by the
-Murnaghan--Nakayama rule for a single border strip,
-$p_n=\sum_{a+b+1=n}(-1)^b s_{(a\mid b)}$. The hook signs of the Giambelli reduction are $(-1)^b$,
-$s_{(a\mid b)}=(-1)^b G(a+1,b)$ (the column permutation of a hook is a rotation), and Cauchy's
-$q$-binomial theorem at $z=-q$ gives $\psi_n(p_n)=1/(1-q^n)$, as for $p_n(1,q,q^2,\dots)$. Hence
+Murnaghan--Nakayama rule for a single border strip, $p_n=\sum_{a+b+1=n}(-1)^b s_{(a\mid b)}$. The hook
+signs of the Giambelli reduction are $(-1)^b$ (the column permutation of a hook is a rotation), and
+Cauchy's $q$-binomial theorem at $z=-q$ gives $\psi_n(p_n)=1/(1-q^n)$, as for $p_n(1,q,q^2,\dots)$. Hence
 \[
 \psi_r(\Xi_c)=(-1)^{r+\#\{P\mid c\}}\prod_{P\mid c}\psi(p_{\deg P})
 =\pm\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^b\,\psi\bigl(s_{(a\mid b)}\bigr):
@@ -550,18 +696,6 @@ irreducible factors of the labels, of alternating sums of reciprocal $q$-hook pr
 That $\Xi_c=\pm\prod_{P\mid c}p_{\deg P}$ as class functions (Green's characteristic map) is not
 formalized; only the specialisations are compared.
 
-\subsection*{What remains asymmetric}
-The frame is now the same at every place: one Gram determinant, a local bound at each place at its
-local twist, and one product formula. The local combinatorics is parallel too: at the infinite
-places the hook numbers, at the chosen finite places the Schur classes, each with a Jacobi--Trudi
-and a Giambelli expression, related by the specialisation $\psi$ and by $R=\infty$ against $q$. The
-local computations of the proof are not yet parallel. At the archimedean places the bounds are
-exact formulas (Rallis' inner product formula, hook products); at the finite places they are
-inequalities (integrality, divisibility of derivatives, the prime sums). The label characters of
-the proof are tied to the hooks only through their specialisations; that $s_\nu$ is the unipotent
-character attached to $\nu$ and that $\Xi_c$ is a product of power sums (Green's theorem), and the
-full change of basis between power sums and Schur classes, are not formalized. The archimedean scales themselves are already homogeneous for the fields of the proof
-(Section~\ref{sec:context}).
 
 \section*{Formalization}
 

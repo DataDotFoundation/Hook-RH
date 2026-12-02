@@ -2,6 +2,7 @@ import HookRH.HallJacobiTrudi
 import HookRH.HallGiambelli
 import HookRH.HallGiambelliIdentity
 import HookRH.HallPowerSums
+import HookRH.TateNormalization
 import HookRH.Tableaux.QGiambelli
 import HookRH.Tableaux.QJacobiTrudi
 import HookRH.Tableaux.Giambelli
@@ -181,3 +182,11 @@ import HookRH.Radial
 #print axioms HookRH.hookChar_eq_neg_one_pow
 #print axioms HookRH.specialize_powerSum
 #print axioms HookRH.specialize_labelChar_eq_prod_powerSum
+#print axioms HookRH.qPochhammer_inv_base
+#print axioms HookRH.specializeT_mul
+#print axioms HookRH.specializeT_triv
+#print axioms HookRH.specializeT_schur_mul
+#print axioms HookRH.specializeT_hookChar
+#print axioms HookRH.specializeT_det_giambelli_mul
+#print axioms HookRH.specializeT_powerSum
+#print axioms HookRH.specializeT_labelChar

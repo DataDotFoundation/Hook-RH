@@ -47,3 +47,4 @@ import HookRH.Tableaux.GiambelliRing
 import HookRH.HallGiambelliIdentity
 import HookRH.LabelSpecialize
 import HookRH.HallPowerSums
+import HookRH.TateNormalization
