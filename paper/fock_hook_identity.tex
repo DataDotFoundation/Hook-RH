@@ -59,68 +59,35 @@ of the results is available at \url{https://github.com/DataDotFoundation/Hook-RH
 
 \section{Introduction}\label{sec:intro}
 
-\subsection*{Two lessons from the moment conjectures}
-\emph{Hardy and Tate.} For the Riemann zeta function, the moment conjectures take their simplest
-form once the phase is removed: Hardy's function $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$ is real on the
-critical line. Its random-matrix model is the characteristic polynomial of a unitary matrix rotated in
-the same way, so that it is real on the unit circle, and the same normalisation simplifies the joint
-moment conjectures for $Z$ and its derivative $Z'$: in the unitary model these joint moments reduce to
-sums over partitions of explicit combinatorial weights, hook-type products, with Barnes $G$ values as
-the normalising factor \cite{De}. The Hardy phase is one half of a normalisation whose other half is
-Tate's \cite{Ta}. Tate fixes the local measures by self-duality, and with them the local factors, so
-that the functional equation $\zeta(s)=\chi(s)\zeta(1-s)$ comes out as a product of local functional
-equations; for $\zeta$ only the real place contributes, and $\chi=\gamma_{\mathbb R}$ is Tate's local
-$\gamma$-factor there. Hardy's phase is its square root on the critical line,
-$e^{i\theta(t)}=\gamma_{\mathbb R}(\tfrac12+it)^{-1/2}$. Tate normalises the absolute values; Hardy
-splits the remaining unimodular factor, $|\gamma_{\mathbb R}(\frac12+it)|=1$, symmetrically between $s$
-and $1-s$. Both express one global constraint of norm one, and both treat all the pieces alike, which is
-what brings hidden combinatorial structure to the surface (Section~\ref{sec:norm}).
+The Lean formalization of the generalized Riemann hypothesis for Dirichlet $L$-functions, in the
+condensed version pinned below, is long, and several of its steps are hard to see through: the
+normalisations of the auxiliary forms, the local factors that enter the Gram determinant of its lower
+bound, and the constants that it only bounds. We propose to read these parts through two layers of
+normalisation, and to rewrite them accordingly.
 
-\emph{Giambelli identities.} In \cite{DeL} the lower order terms of the moment conjectures, in the
-recipe of Conrey, Farmer, Keating, Rubinstein and Snaith, are computed with symmetric functions, and
-the computation reduces to determinants of much smaller size than one would expect. Each term is
-indexed by small partitions, the deviations from the shape that gives the leading term, and the
-Giambelli formula computes it as a determinant whose size is set by those small partitions alone, the
-Frobenius rank, not by the large shape; the leading term is the empty deviation. Behind it, though not
-made fully explicit in \cite{DeL}, is a uniform view of the moment conjectures, lower order terms
-included: a homogeneous description across the places, the archimedean factor treated like the local
-factors at the primes, and an overall integral that matches the factors according to their total
-weight. The Giambelli determinants are the interface at which the factors at the infinite and at the
-finite places are interleaved.
+The first layer is mathematical: how the places are normalised, and in particular how the archimedean
+places are put on the same footing as the finite ones. The second is computational: how the arguments
+recurse, by rows and columns or by the Durfee rank and the arms and legs of partitions, and how the
+libraries of Lean have fixed these choices. Section~\ref{sec:layers} describes the two layers. Both are
+suggested by earlier work on the moment conjectures for the Riemann zeta function, recalled in
+Section~\ref{sec:rmt}: the Hardy phase, which is one half of Tate's self-dual normalisation, makes the
+conjectures simpler; and the Giambelli identities, which recurse on the Durfee rank, remove the hard
+wall of the random-matrix model and organise the lower order terms, so that factors at the infinite and
+at the finite places can be interleaved. Section~\ref{sec:rewrite} rewrites, in the light of these
+insights and with Lean, the parts of the condensed proof where they apply: the skeleton of the lower
+bound place by place, with an exact formula for the ratio of chain determinants; the local factors at
+the infinite places (hook numbers) and at the finite places (Schur classes in the Hall algebra), both
+with Giambelli expressions; the places where the proof removes the lower order terms; and a more precise
+accounting of its bounds, in which the exponent $999$ of its size conditions can be replaced by $54$.
 
-We read the Giambelli formula as what allows the symmetry across places to re-emerge. The random-matrix
-conjectures are usually expressed as a limit $N\to\infty$ of averages over $U(N)$, expanded in Schur
-functions $s_\lambda(x_1,\dots,x_N)$, which vanish as soon as $\lambda$ has more than $N$ rows: a hard
-wall, which singles out the archimedean place, has no counterpart in the local factors at the primes,
-and breaks the symmetry between the rows and the columns of the partitions. The $2k$-th moment itself is
-a Schur function of a rectangle, $\mathbb E_{U(N)}|\Lambda_A(1)|^{2k}=s_{\langle N^k\rangle}(1^{2k})$
-\cite{BG}, $k$ rows of length $N$; for $N\ge k$ its Durfee rank is $k$, so the Giambelli formula writes it as a
-$k\times k$ determinant of hook Schur functions, in which $N$ enters only through the arm lengths and
-arms and legs play symmetric parts. The wall disappears from the expression, the size of the
-determinant is set by the moment rather than by the rank of the group, and the archimedean factor can
-be matched with the local factors at the primes.
-
-The lower order terms benefit from the same expression \cite{DeL}. Their coefficients are sums, over
-pairs $(\kappa,\lambda)$ of small partitions, of an arithmetic factor times the number of standard
-tableaux of the $k\times k$ square with $\kappa$ and $\lambda$ removed at its two corners. These numbers
-are Frobenius--Schur functions of the small partitions, evaluated at the Frobenius coordinates of the
-square, and the Giambelli formula computes them as determinants whose size is the Frobenius rank of the
-small partition, at most of order $\sqrt{|\lambda|}$. In this form they are visibly polynomial in $k$, of
-degree at most twice the size of the small partition, which gives their continuation in $k$; and the
-leading term is the empty pair, the full square, whose hook product $\prod_{i,j<k}(i+j+1)$ is the
-Barnes $G$ ratio of the leading coefficient. Every lower order term is thus a small perturbation of the
-same square, computed by a determinant set by the perturbation alone, with no reference to $N$. The same happens for the hook numbers of the GRH proof
-(Corollary~\ref{cor:giambelli}): the Giambelli form has the size of the Durfee square, not of the number
-of rows of the matrices.
-
-\subsection*{What we do}
-The Lean formalization of the generalized Riemann hypothesis for Dirichlet $L$-functions
-(\texttt{leanprover-community/riemann-hypothesis}, commit \texttt{1bdf7c8}) is long, and several of its
-steps are hard to see through: the normalisations of the auxiliary forms, the local factors that enter
-the Gram determinant of its lower bound, the constants that it only bounds. We rewrite a condensed
-version of these parts, respecting the two symmetries above, and account more precisely for the bounds.
-Every statement marked ``Lean'' is formalized in the repository, with the standard axioms only;
-``exact arithmetic'' means checked by computer on small cases.
+Every statement marked ``Lean'' is formalized, with the standard axioms only; ``exact arithmetic'' means
+checked by computer on small cases. Everything that is not needed for this line of argument is in the
+appendices: the conventions of the formalization (Appendix~\ref{app:places}), a conjectural relative Fock
+space (Appendix~\ref{app:relative}), the proof and the readings of the Fock hook identity
+(Appendix~\ref{app:fock}), complements at the finite places including a conjectural local moment
+formula (Appendix~\ref{app:finite}), the statements in the normalisation of the formalization
+(Appendix~\ref{app:formal}), further pieces of the skeleton (Appendix~\ref{app:skeleton}), and the status
+of each quantity, with what remains asymmetric (Appendix~\ref{app:status}).
 
 \subsection*{Referring to declarations}
 We write \crh{$\langle$name$\rangle$} for the declaration $\langle$name$\rangle$, fully qualified, in the
@@ -141,64 +108,18 @@ in the libraries; the qualified name also says which of the two proofs, the cond
 statement belongs to. Tactics and keywords of Lean are written plainly, as \lean{simp} or
 \lean{termination\_by}.
 
-\begin{itemize}
-\item \emph{Normalisation across places} (Section~\ref{sec:norm}). We use Tate's self-dual
-normalisation of the local measures throughout, and isolate what is global in constraints of product
-one, the half of the Tate--Hardy normalisation that the proof can see; we note where the conventions
-of Lean resist this symmetry.
-\item \emph{The skeleton of the lower bound, place by place} (Section~\ref{sec:gram}). One Gram
-determinant, a local bound at each place at its local twist, one product formula. The ratio of chain
-determinants whose height the proof bounds is assembled into one exact formula, with the exponent of
-the norm of the modulus computed ($e=-2rtm$), so that no power of the norm remains: ratios of Hecke
-$L$-values, local Euler factors, and Rallis determinants.
-\item \emph{Local factors at the infinite places} (Section~\ref{sec:arch}). The normalising constant of
-the auxiliary forms is a Fischer norm, which we identify with a product of hook lengths (the Fock hook
-identity), with a Giambelli form.
-\item \emph{Local factors at the finite places} (Section~\ref{sec:finite}). At the chosen places the
-counterpart is a Schur class in the Hall algebra of $GL_n(\mathbb F_q)$, with the same Jacobi--Trudi and
-Giambelli expressions, the multiplicative Cauchy kernel in place of the additive one; the label
-characters of the proof are products of power sums, alternating sums over hooks. A conjectural local
-moment formula has the same shape at every place.
-\item \emph{Lower order terms} (Section~\ref{sec:lower}). The proof removes them by its choice of data,
-in two places that we locate; for its staircase diagrams a Giambelli form of the type of \cite{DeL}
-appears.
-\item \emph{Accounting of the bounds} (Section~\ref{sec:bounds}). We replace the bounds of the proof
-for its hook numbers by exact values and by sharper bounds (the size of the staircase, its Durfee rank
-and its arms and legs), and make explicit the exponents hidden in the bound $x^{999}$: $x^{54}$
-suffices in all three places where it is used.
-\end{itemize}
-Section~\ref{sec:remains} lists what remains to be computed rather than bounded, and what remains
-asymmetric between the places. Material that is not needed for the argument is in the appendices: the
-conventions of the formalization (Appendix~\ref{app:places}), a conjectural relative Fock space
-(Appendix~\ref{app:relative}), the proof and the readings of the Fock hook identity
-(Appendix~\ref{app:fock}), complements at the finite places including a conjectural local moment formula
-(Appendix~\ref{app:finite}), the statements in the normalisation of the formalization
-(Appendix~\ref{app:formal}), and a discussion of recursion on partitions by rows or by hooks, of
-\lean{termination\_by}, and of the conventions chosen by the libraries (Appendix~\ref{app:recursion}).
+\section{Two layers of normalisation}\label{sec:layers}
 
-\subsection*{What the proof bounds, and what is computed here}
-The table lists the quantities of this part of the proof, how the proof uses them, and what is known
-exactly.
+A normalisation is a choice that does not change the mathematics but changes what is visible. We
+distinguish two layers. The mathematical layer fixes the local data at each place, measures, absolute
+values and local factors, and decides whether the places are treated alike. The computational layer
+fixes how arguments recurse and how objects are encoded, and in a formal library it decides which
+statements are definitions and which are theorems. In both layers a convenient choice can break a
+symmetry, which then has to be recovered through theorems.
 
-\medskip
-\noindent{\small\begin{tabular}{@{}P{0.22\textwidth}P{0.18\textwidth}P{0.36\textwidth}P{0.16\textwidth}@{}}
-\hline
-quantity & use in the proof & exact form here & status\\\hline
-hook number $\mathrm{hk}(\kappa,N)$ & $\mathrm{hk}>0$, $\mathrm{hk}\le e^{x^{999}}$ & $\prod_\tau H(\lambda_\tau)$; for $\mu^-_j$ a pure power, a Barnes-type ratio, and a Giambelli form of the type of \cite{DeL}; $\mathrm{hk}\le e^{x^{54}}$ & Lean; the Giambelli form in exact arithmetic\\
-degree of the label characters $\Xi_c$ & lower bound & $\Xi_c(1)q^{r(r-1)/2}|T_c|=|G|$; $\psi^T(\Xi_c)=\prod_{P\mid c}(1-q^{-\deg P})^{-1}$ & Lean\\
-ratio $Z(\vartheta)/Z(1)$ of chain determinants & bound for its height & $L$-value ratios, local Euler factors, Rallis determinants; $e=-2rtm$, no norm power left & Lean; $\det R_j$ not yet factored\\
-the exponent $999$ & three size conditions & $54$ (hook numbers, column fillings), $49$ (twist errors) & Lean\\
-comparison determinant $\det(\mathrm{pr}\,U_1)$ & bound $e^{3dA}$ & --- & open\\
-constant term of a theta integral & a constant $C>0$ & archimedean part $\zeta_{\mathbb C}$ in Tate's normalisation & archimedean part Lean; rest open\\
-lower order terms & removed by the choice of data & located & open\\
-Fock moments at a finite place & not used & Conjecture~\ref{conj:local} & exact arithmetic, Monte Carlo\\
-\hline
-\end{tabular}}
-\medskip
+\subsection{The mathematical layer: across places}\label{sec:norm}
 
-\section{Normalisation across places}\label{sec:norm}
-
-\subsection*{Tate's normalisation}
+\subsubsection*{Tate's normalisation}
 Tate's thesis fixes the local measures by self-duality \cite{Ta}. At a complex place the measure is
 $2\,dx\,dy$, self-dual for the character $e^{-2\pi i\,\mathrm{Tr}(zw)}$, and the Gaussian
 $e^{-2\pi|z|^2}$ is its own Fourier transform; $d\mu_T=e^{-2\pi|z|^2}\,2\,dx\,dy$ is a probability
@@ -209,8 +130,10 @@ $\mathrm{vol}\,GL_n(\mathcal O_w)=(q^{-1};q^{-1})_n$, and the local factors are 
 In the spirit of Tate's thesis, every place is treated by the same local recipe, global objects are
 products of local ones, and what is genuinely global is isolated in constraints of product one.
 
-\subsection*{Tate and Hardy}
-The two normalisations are two halves of one self-duality. Write $\zeta(s)=\chi(s)\zeta(1-s)$. In Tate's
+\subsubsection*{Tate and Hardy}
+For the Riemann zeta function, Hardy's function $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$ is real on the
+critical line, and the moment conjectures take a simpler form for $Z$ (Section~\ref{sec:rmt}). Hardy's
+normalisation and Tate's are two halves of one self-duality. Write $\zeta(s)=\chi(s)\zeta(1-s)$. In Tate's
 normalisation, with the self-dual measure $dx$ for the character $e^{2\pi ix}$ and the Gaussian
 $e^{-\pi x^2}$, $\chi$ is exactly the local $\gamma$-factor at the real place,
 $\gamma_{\mathbb R}(s)=\zeta_{\mathbb R}(1-s)/\zeta_{\mathbb R}(s)$ with $\zeta_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$
@@ -233,8 +156,7 @@ transcendental phase such as $e^{i\theta(t)}$ would break its $\ell$-adic height
 over from Hardy is the constraint of norm one, and the choice of normalisations in which the local
 pieces look the same at every place.
 
-\subsection*{The normalisation in the formalization}
-
+\subsubsection*{The normalisation in the formalization}
 The formalization uses the normalisation in which the algebra is exact: the Fischer pairing, which is
 the Gaussian $\pi^{-1}e^{-|z|^2}dx\,dy$ with moments $a!$, and at the finite places the specialisation
 $\psi_n(f)=f(1_n)/(q;q)_n$ in base $q$. The two differ by characters of the degree,
@@ -271,7 +193,7 @@ Dirichlet's unit theorem; we work around it, as we do for the measures, by stati
 versions alongside.
 \end{remark}
 
-\subsection*{Product one at the infinite places}
+\subsubsection*{Product one at the infinite places}
 Let $f$ be the number of infinite places $v$, and let $x=(x_v)_v$ be logarithmic sizes, one per place.
 Remove their common scale:
 \[
@@ -293,8 +215,7 @@ determinant twist of the descent is a power of the one global character $\prod_w
 What remains place-dependent is then visible as such: the weights of the characters at the infinite
 places.
 
-
-\subsection*{What the normalisation does and does not do}
+\subsubsection*{What the normalisation does and does not do}
 It does not improve the arithmetic estimates: product one is free for algebraic numbers, rescalings
 that do not depend on the twist cancel in the ratios the proof uses, and every quantity bounded is a
 Gram determinant or a squared absolute value, blind to unit-modulus phases (see \emph{Tate and Hardy}
@@ -304,8 +225,176 @@ are the same at every place. A conjectural relative Fock space built on it, in w
 a product of local zeta values along arithmetic progressions, is described in
 Appendix~\ref{app:relative}.
 
-\section{The skeleton of the lower bound, place by place}\label{sec:gram}
+\subsection{The computational layer: recursion}\label{sec:recursion}
 
+\subsubsection*{Two recursions on partitions}
+Most arguments about a partition $\lambda$ are recursions, and two kinds are natural. The first strips
+a row (or a column): Jacobi--Trudi determinants, the row-length encoding of Young diagrams, the
+branching $U(N-1)\subset U(N)$, and the proof of Theorem~\ref{thm:main} in the formalization
+(\hrh{HookRH\.Fock\.fischer\_hwv\_eq\_hookProd}), by structural recursion on the number of rows and then on the
+number of full columns. The second strips the outer hook $(a_1\mid b_1)$ and recurses on the diagram
+inside it, decreasing the Durfee rank by one: Frobenius coordinates, the Giambelli formula, the Durfee
+decomposition $H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\hrh{HookRH\.hookProd\_eq\_durfee}), and the
+bounds of Section~\ref{sec:bounds} by the Durfee rank and the first arm and leg
+(\hrh{HookRH\.hookProd\_le\_durfee}). The two differ in what they preserve. Transposition $\lambda\mapsto\lambda'$
+exchanges a recursion on rows with a recursion on columns, so a statement proved by rows must be
+proved again, or transported, for columns; it fixes the Durfee rank and only exchanges arms and legs, so
+a statement proved by peeling hooks is symmetric by construction. The hard wall of Section~\ref{sec:rmt} is
+the trace of a recursion on rows (at most $N$ of them); the $k\times k$ Giambelli determinant of the
+$2k$-th moment, and the determinants of the size of the Frobenius rank for the lower order terms
+\cite{DeL}, are the trace of a recursion on hooks. Durfee recursion also changes the cost: a Giambelli
+determinant has size $d\le\sqrt{|\lambda|}$, against $\ell(\lambda)$ for Jacobi--Trudi.
+
+\subsubsection*{\texttt{termination\_by}}
+In Lean the two recursions are of different kinds. Stripping the first row of a list of rows is
+structural recursion, which the kernel evaluates. Peeling the outer hook produces the list of the
+remaining rows shortened by one, which is not a sublist, so the definition needs a measure that
+decreases, given by \lean{termination\_by}, and is compiled to well-founded recursion
+(\hrh{HookRH\slash{}Recursion.lean}; Lean):
+\begin{verbatim}
+def frobenius : List Nat -> List (Nat x Nat)
+  | [] => []
+  | a :: rest =>
+    if a = 0 then [] else
+      let leg := (rest.filter (. > 0)).length
+      let inner := (rest.map (. - 1)).filter (. > 0)
+      (a - 1, leg) :: frobenius inner
+termination_by l => l.length
+\end{verbatim}
+For $\lambda=(4,3,3,1)$ it returns the coordinates $(3,1,0\mid3,1,0)$. The measure could equally be the
+number of boxes or the Durfee rank itself; the length of the list is the one for which the proof of
+decrease is shortest. The choice has consequences. Definitions by well-founded recursion are
+irreducible for the kernel: the number of boxes computed by rows, $11$, is checked by \lean{decide}, the
+same number computed from the Frobenius coordinates is not, and has to be obtained from the equation
+lemmas (\lean{simp}) or by the compiler (\lean{native\_decide}, which trusts the compiled code). Proofs
+about it go through functional induction on the measure rather than through the inductive type.
+
+The same separation appears in the core library. \core{Nat\.gcd} is defined by Euclid's algorithm with
+\lean{termination\_by m}, as ``the logical model'', and is overridden by an arbitrary-precision
+implementation both in the kernel and in the compiler (\lean{@[extern "lean\_nat\_gcd"]}). Other
+algorithms (binary gcd, subtractive Euclid) are equally valid mathematically; one was chosen as the
+definition, the others become theorems, and the efficient one is not a definition at all.
+
+\subsubsection*{Conventions chosen by the libraries}
+The same partition can be encoded by its rows or by its columns, and a library has to choose. Mathlib
+chooses the rows. Its Young diagrams are drawn in English notation, their canonical encoding is the
+list of row lengths (\ml{YoungDiagram\.equivListRowLens}), and its semistandard tableaux are weakly
+increasing along the rows and strictly increasing down the columns
+(\ml{SemistandardYoungTableau}); transposition is a separate order isomorphism
+(\ml{YoungDiagram\.transposeOrderIso}). The GRH formalization chooses the opposite. Its diagrams are
+encoded by the number of columns of each height (\crh{New\.DescentPair\.colsMinus}, $\kappa_\tau(h)$), its highest-weight
+vectors are products of leading minors, one per column, and the basis tensors it counts are column
+fillings, strictly increasing along the columns with no condition along the rows
+(\crh{New\.ColumnFilling}); Hook-RH translates between the two by $\lambda_i=\sum_{i<h<N}\kappa(h)$
+(\hrh{HookRH\.rowLen}). This is natural for the representation theory (a column of height $h$ is
+$\Lambda^h$ of the standard representation, a minor), and it is why the proof's bound on column
+fillings is $(t+1)^L$ rather than a dimension of a representation. At the finite places Tate's
+normalisation exchanges $h_n$ and $e_n$ and so transposes the diagrams (Section~\ref{sec:finite}):
+a convention of normalisation becomes a convention of encoding.
+
+The Robinson--Schensted--Knuth correspondence is the standard example of an algorithm with several
+equally valid forms. Its insertion can bump along rows or along columns, its tableaux can be drawn in
+English or French notation, and its dual form (for $0$--$1$ matrices) exchanges the roles of rows and
+columns \cite{Fu}. Symmetries such as the exchange of the two tableaux under inversion, or the effect of
+transposition, are then theorems about the chosen form rather than features of the definition. RSK is
+not formalized in Mathlib, in the GRH formalization or in TauCeti at the versions used here; whichever
+form is chosen first will fix which of these symmetries come for free.
+
+\subsubsection*{Trade-offs, and discovery}
+From a computational standpoint the trade-offs are concrete. Structural recursion on rows evaluates in
+the kernel, has the simplest induction principle, and matches the list encoding; recursion on hooks
+needs a measure, does not reduce by \lean{decide}, and its induction principle is generated rather
+than primitive, but it gives statements that are symmetric under transposition and determinants of size
+the Durfee rank. The same pattern holds beyond partitions: Mathlib's unit lattice drops a place
+(Section~\ref{sec:norm}), its Haar measures are normalised by an arbitrary compact set, its heights are
+suprema over conjugates; in each case a simple definition breaks a symmetry that is then recovered
+through theorems.
+
+It is uncertain how these choices bias discovery, now that much of the search for proofs is done with
+language models trained on the libraries. A model that has learned Mathlib will tend to recurse on rows,
+to drop a place, and to carry unnormalised constants, because that is where the lemmas are; proofs that
+need the other recursion or the symmetric normalisation are longer to find, and may not be looked for.
+Our own formalization followed the library: the Fock hook identity was proved by rows, and the Durfee
+decomposition, the Giambelli form and the Durfee bounds came afterwards, when the question of symmetry
+was asked. One valid goal is therefore to re-engineer the algorithms that combine analytic and
+arithmetic arguments in the light of normalisations that treat all places alike: Tate's self-dual local
+measures and product one; Arakelov's view of the archimedean places as fibres of an arithmetic
+surface, in which a height such as the budget of \tc{TauCeti\.PrimePadicIso\.HeightLe} is an arithmetic degree \cite{Ar}; and
+the condensed framework of Clausen and Scholze, which treats archimedean and non-archimedean analysis
+in one language \cite{CS}. Whether a recursion that respects these symmetries is also the one that
+computes best, or that a model finds first, is an open question, and the examples above suggest that
+the answer depends as much on the mathematics as on the Lean libraries, which follow historical
+preferences of mathematicians operating under Math 1.0, i.e.\ under incentive structures towards
+extreme specialization, that are very fast evolving.
+
+\section{Insights from the random matrix conjectures}\label{sec:rmt}
+
+\subsection*{The Hardy phase}
+For the Riemann zeta function, the moment conjectures take their simplest
+form once the phase is removed: Hardy's function $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$ is real on the
+critical line. Its random-matrix model is the characteristic polynomial of a unitary matrix rotated in
+the same way, so that it is real on the unit circle, and the same normalisation simplifies the joint
+moment conjectures for $Z$ and its derivative $Z'$: in the unitary model these joint moments reduce to
+sums over partitions of explicit combinatorial weights, hook-type products, with Barnes $G$ values as
+the normalising factor \cite{De}. As Section~\ref{sec:norm} explains, the Hardy phase is the square
+root of Tate's archimedean $\gamma$-factor on the critical line, the half of a self-dual normalisation
+that acts on phases. The insight is that a normalisation that treats all the pieces alike, here the
+archimedean factor and the functional equation, brings hidden combinatorial structure to the surface.
+
+\subsection*{Giambelli identities}
+In \cite{DeL} the lower order terms of the moment conjectures, in the
+recipe of Conrey, Farmer, Keating, Rubinstein and Snaith, are computed with symmetric functions, and
+the computation reduces to determinants of much smaller size than one would expect. Each term is
+indexed by small partitions, the deviations from the shape that gives the leading term, and the
+Giambelli formula computes it as a determinant whose size is set by those small partitions alone, the
+Frobenius rank, not by the large shape; the leading term is the empty deviation. Behind it, though not
+made fully explicit in \cite{DeL}, is a uniform view of the moment conjectures, lower order terms
+included: a homogeneous description across the places, the archimedean factor treated like the local
+factors at the primes, and an overall integral that matches the factors according to their total
+weight. The Giambelli determinants are the interface at which the factors at the infinite and at the
+finite places are interleaved.
+
+\subsection*{The hard wall}
+We read the Giambelli formula as what allows the symmetry across places to re-emerge. The random-matrix
+conjectures are usually expressed as a limit $N\to\infty$ of averages over $U(N)$, expanded in Schur
+functions $s_\lambda(x_1,\dots,x_N)$, which vanish as soon as $\lambda$ has more than $N$ rows: a hard
+wall, which singles out the archimedean place, has no counterpart in the local factors at the primes,
+and breaks the symmetry between the rows and the columns of the partitions. The $2k$-th moment itself is
+a Schur function of a rectangle, $\mathbb E_{U(N)}|\Lambda_A(1)|^{2k}=s_{\langle N^k\rangle}(1^{2k})$
+\cite{BG}, $k$ rows of length $N$; for $N\ge k$ its Durfee rank is $k$, so the Giambelli formula writes it as a
+$k\times k$ determinant of hook Schur functions, in which $N$ enters only through the arm lengths and
+arms and legs play symmetric parts. The wall disappears from the expression, the size of the
+determinant is set by the moment rather than by the rank of the group, and the archimedean factor can
+be matched with the local factors at the primes.
+
+\subsection*{Lower order terms}
+The lower order terms benefit from the same expression \cite{DeL}. Their coefficients are sums, over
+pairs $(\kappa,\lambda)$ of small partitions, of an arithmetic factor times the number of standard
+tableaux of the $k\times k$ square with $\kappa$ and $\lambda$ removed at its two corners. These numbers
+are Frobenius--Schur functions of the small partitions, evaluated at the Frobenius coordinates of the
+square, and the Giambelli formula computes them as determinants whose size is the Frobenius rank of the
+small partition, at most of order $\sqrt{|\lambda|}$. In this form they are visibly polynomial in $k$, of
+degree at most twice the size of the small partition, which gives their continuation in $k$; and the
+leading term is the empty pair, the full square, whose hook product $\prod_{i,j<k}(i+j+1)$ is the
+Barnes $G$ ratio of the leading coefficient. Every lower order term is thus a small perturbation of the
+same square, computed by a determinant set by the perturbation alone, with no reference to $N$. The same happens for the hook numbers of the GRH proof
+(Corollary~\ref{cor:giambelli}, Section~\ref{sec:arch}): the Giambelli form has the size of the Durfee square, not of the number
+of rows of the matrices.
+
+\subsection*{The two layers}
+The two insights fall into the two layers of Section~\ref{sec:layers}. The Hardy phase belongs to the
+mathematical layer: it is the half of a self-dual normalisation across places that acts on phases, and
+the GRH proof, which bounds only absolute values, can use the other half, Tate's. The Giambelli formula
+belongs to the computational layer: it is the recursion on the Durfee rank and on arms and legs, rather
+than on rows, and it is this recursion that makes the expressions symmetric under transposition, small,
+and free of the hard wall. Section~\ref{sec:rewrite} applies both to the condensed proof.
+
+\section{A formalized rewrite of parts of the condensed proof}\label{sec:rewrite}
+
+We now rewrite the parts of the condensed proof where the two insights apply, in Tate's normalisation and
+with Giambelli expressions where they exist, and with Lean.
+
+\subsection{The skeleton of the lower bound, place by place}\label{sec:gram}
 The lower bound of the GRH proof is a bound for one determinant: the Gram determinant of the lifts
 $\Theta_\xi y_1,\dots,\Theta_\xi y_n$ of a family of target forms, for twists $\xi$ (the main
 inequality, \crh{src\slash{}New\slash{}Reduction\slash{}MainInequality.lean}, bounds it from both sides). The formalization measures it in
@@ -313,7 +402,7 @@ two languages: by a \emph{covolume} at the archimedean places, for the untwisted
 an \emph{index} at the finite places, for a twist $\xi_\iota$ chosen at each prime. We present the
 argument homogeneously over all places.
 
-\subsection*{Places and local twists}
+\subsubsection*{Places and local twists}
 The places of $\mathbb C$ seen by the proof are the automorphisms $\sigma$ of $\mathbb C$ and the pairs
 $\iota\mid\ell$ of a prime and an isomorphism $\mathbb C\simeq\overline{\mathbb Q}_\ell$, with absolute
 values $|x|_\sigma=|\sigma x|$ and $|x|_\iota=|\iota x|_\ell$. At each place $v$ the proof uses a
@@ -341,19 +430,7 @@ and the two suppliers of local bounds (Lean). The proof is the product formula: 
 control $\mathrm{Gram}(1)^{-1}$, the finite ones $\lambda_\iota\,\mathrm{Gram}(\xi_\iota)$, and their product
 with $\lambda_\iota^{-1}$ and $Z(1)/Z(\xi_\iota)$ is $1$.
 
-\subsection*{The upper bound}
-The upper bound has the same form. The target forms of the proof are normalised by the rational number
-$c_B=\prod_l l^{-g_l}$, with $g_l$ the divisibility at $l$ guaranteed for the lifts. This adds $2\log
-c_B$ to the logarithmic size at every archimedean place and removes $g_l$ at $l$, where
-$|c_B|_l=l^{g_l}$; by the product formula $\log c_B+\sum_l g_l\log l=0$, so the normalisation moves
-budget between the places and does not change the total. The family of target forms used in the main
-inequality then has local bounds at every place, with archimedean budget
-$c=n(\mathrm{main}-m\,\mathrm{rem}+fa\log^4 b)$ and finite budget $d=2\,d_T\cdot\mathrm{indexBudget}$, and
-the lower bound bounds the same $c+d$ from below by $d_T(\mathrm{main}-3fa\log^4 b)$. The main
-inequality is a two-sided bound for the local budget of one Gram determinant; the main amount cancels
-between the two sides.
-
-\subsection*{The same pattern for one lift}
+\subsubsection*{The same pattern for one lift}
 The height of $Z(1)/Z(\xi_\iota)$ factors over the single lifts of the chain. For one lift the
 formalization compares the Gram determinant with the determinant $\Delta(\vartheta)=\det(\mathrm{pr}\,U_\vartheta)$
 of a comparison operator $U_\vartheta$, normalised by $\mathrm{hk}^2$, compressed to the lifts. It is
@@ -365,7 +442,7 @@ $\sum_a\langle f_a,\zeta\rangle f_a=\mathrm{hk}^2\zeta$. In the archimedean boun
 negligible: the bound $e^{3dA}$, $A=fmb\log^2 b$, is made of counts of classes and of denominators
 (Section~\ref{sec:bounds}).
 
-\subsection*{The whole ratio, exactly}
+\subsubsection*{The whole ratio, exactly}
 The formalization proves an exact identity for the ratio $Z(\vartheta)/Z(1)$ before bounding its height,
 and its pieces assemble into one formula with no bound: with $d$ the number of target forms,
 \[
@@ -396,38 +473,8 @@ the constant of the inner product formula) cancel in the ratio. This is the lead
 moment conjectures, an arithmetic factor times local factors, without lower order terms, which the data
 of the proof remove (Section~\ref{sec:lower}).
 
-\subsection*{The direction amount as a sum over the places of $\mathbb Q$}
-What remains of the cost of one lift is a ratio of Hecke values, whose height is governed by the
-direction amount $\sum_\sigma\bigl(s_\infty(\kappa_\sigma)-s_{\mathrm{fin}}(\kappa_\sigma,\sigma)\bigr)$: the
-size of derivatives of order $\kappa_\sigma$ against their guaranteed divisibility. It is a sum of local
-terms over the places of $\mathbb Q$,
-\[
-\delta_\infty=\sum_\tau s_\infty(\kappa_\tau),\qquad
-\delta_p=-2\log p\;F(p),\qquad F(p)=\sum_\sigma s_p(\kappa_\sigma,\sigma),
-\]
-with $\delta_p=0$ for $p\ge x_1$. The archimedean term enters through the size of the squared norm of an
-untwisted lift; the term at $p$ through the valuations at $\iota\mid p$ of pairings with test forms, each
-of which loses at most $e^{\delta_p/2}=p^{-F(p)}$. The height of the inverse ratio of Hecke values is then
-at most $6B-\sum_v\delta_v$, with $B$ the denominator budget, as a ledger over the places of $\mathbb Q$.
-
-At the archimedean place the size of a derivative of order $j$ is $s_\infty(j)=\log j!+j\log(M/\Omega)$,
-and $j!$ is the hook number of the one-row diagram $(j)$: the squared norm of a lift from $U(1)$ has hook
-number $\prod_\tau(\text{row length at }\tau)!$, the one-row case of Theorem~\ref{thm:main} (Lean). In
-Tate's normalisation $j!=(2\pi)^j\zeta_{\mathbb C}(j+1)$, the factor $(2\pi)^j$ moves into the scale, and,
-splitting the weights into their mean and a centred part, $\kappa_\tau=\bar\kappa+\tilde\kappa_\tau$ with
-$\sum_\tau\tilde\kappa_\tau=0$,
-\[
-\delta_\infty=f\bigl(\log\zeta_{\mathbb C}(\bar\kappa+1)+\bar\kappa\log(2\pi M/\Omega)\bigr)
-+\sum_\tau\log\frac{\zeta_{\mathbb C}(\bar\kappa+1+\tilde\kappa_\tau)}{\zeta_{\mathbb C}(\bar\kappa+1)} :
-\]
-a term for the mean weight, the same at every place, plus the logarithm of the one-row ($q=1$) relative
-moment of Appendix~\ref{app:relative}, which carries all the dependence on the place, and in which the factors
-$2\pi$ cancel. The chain of local terms ends, at the archimedean place, in the hook numbers of the next
-section, read as values of Tate's local zeta integral.
-
-\section{Local factors at the infinite places: hook numbers}\label{sec:arch}
-
-\subsection*{The object}
+\subsection{Local factors at the infinite places: hook numbers}\label{sec:arch}
+\subsubsection*{The object}
 Let $\sigma$ be a set of variables. The \emph{Fischer} (Bargmann--Fock) pairing on
 $\mathbb{Q}[x_v : v\in\sigma]$ is
 \[
@@ -455,7 +502,7 @@ uses exactly two facts: \crh{New\.hookNumber\_pos} and \crh{New\.hookNumber\_le}
 diagrams with at most $L$ boxes in total.
 \end{remark}
 
-\subsection*{The statement}
+\subsubsection*{The statement}
 For a partition $\lambda$, write $H(\lambda)=\prod_{\square\in\lambda}h(\square)$ for the product of its hook
 lengths, and $f^\lambda$ for the number of standard tableaux of shape $\lambda$.
 
@@ -493,9 +540,9 @@ its finite-place side is in Section~\ref{sec:finite}.
 
 The proof, by induction on the columns with a Cayley--Capelli count, and several equivalent readings
 of $\mathrm{hk}$ are in Appendix~\ref{app:fock}.
-\section{Local factors at the finite places: the Hall algebra}\label{sec:finite}
 
-\subsection*{The finite-place counterpart of the hook number}
+\subsection{Local factors at the finite places: the Hall algebra}\label{sec:finite}
+\subsubsection*{The finite-place counterpart of the hook number}
 The diagrams $\lambda$ and $\mu^-_j$ live at the infinite places only; at the unramified finite places the
 local factors of Rallis' formula depend on the rank alone and tend to $1$ in the stable range. The
 counterpart of the hook number is at the chosen places, where the good forms are cut out by the
@@ -531,7 +578,7 @@ H_x(\nu)\cdot\det\Bigl[\frac{1}{(x;x)_{s_i}\,(x;x)_{t_j}\,(1-x^{1+s_i+t_j})}\Big
 with the multiplicative Cauchy kernel $1/(1-x_iy_j)$, $x_i=x^{1+s_i}$, $y_j=x^{t_j}$, in place of
 $1/(1+s_i+t_j)$ (Lean).
 
-\subsection*{Schur classes and Giambelli's identity in the Hall algebra}
+\subsubsection*{Schur classes and Giambelli's identity in the Hall algebra}
 These numeric identities are the images of identities among class functions. The Jacobi--Trudi
 determinant of trivial characters, with the columns in the standard order, is the Schur class $s_\nu$,
 homogeneous of degree $|\nu|$. Its value at the identity does not depend on any normalisation: with
@@ -562,7 +609,7 @@ Giambelli expression of the hook numbers at the infinite places (Corollary~\ref{
 the multiplicative Cauchy kernel in place of the additive one. This is the interface at which
 infinite and finite places can be interleaved.
 
-\subsection*{The label characters of the proof: power sums}
+\subsubsection*{The label characters of the proof: power sums}
 The characters $\Xi_c$ that the proof uses at the chosen places are class functions in the same Hall
 algebra, and their exact degree gives their specialisation: for a label $c$ of degree $r$,
 \[
@@ -580,15 +627,14 @@ the identity coefficient that the proof bounds for its good-form idempotents is 
 factors, each an alternating sum over hooks. That $\Xi_c=\prod_{P\mid c}(-1)^{\deg P-1}p_{\deg P}$ as class
 functions (Green's characteristic map) is not formalized; only the specialisations are compared.
 
-\subsection*{The same shape at every place}
+\subsubsection*{The same shape at every place}
 In Tate's normalisation the archimedean Fock moment has a conjectural counterpart at every finite place,
 whose radial and angular parts are the Godement--Jacquet and Gindikin--Karpelevich local factors
 (Conjecture~\ref{conj:local}, Appendix~\ref{app:finite}); the specialisations above are its depth-zero
 shadow, matching the infinite places in shape (Giambelli, Cauchy kernel).
 
-\section{Lower order terms}\label{sec:lower}
-
-\subsection*{Where the proof removes them}
+\subsection{Lower order terms}\label{sec:lower}
+\subsubsection*{Where the proof removes them}
 The exact formula of Section~\ref{sec:gram} has only a leading term. The lower order terms exist in the
 formalization, and the proof removes them by its choice of data, at two places.
 
@@ -618,7 +664,7 @@ double cosets $P\backslash G/(G\times G)$ rather than Weyl group elements; the a
 not in an identity.) Computing the other terms, for data that do not remove them, is the counterpart
 here of the lower order terms of \cite{DeL}.
 
-\subsection*{A Giambelli form of the type of \cite{DeL}}
+\subsubsection*{A Giambelli form of the type of \cite{DeL}}
 In \cite{DeL} the coefficients of the moment polynomial are sums, over pairs of partitions
 $(\kappa,\lambda)$, of an arithmetic factor times the number of standard tableaux of a $k\times k$ square
 with $\kappa$ and $\lambda$ removed at its two corners; by Olshanski--Regev--Vershik these numbers are
@@ -639,13 +685,12 @@ complement (exact arithmetic). This is the shape of \cite[Theorem~4]{DeL}, $g_k 
 $\mathrm{halfGap}$ in the role of $k$: the leading term is the box, the lower order terms are indexed by
 the small complement.
 
-\section{Accounting of the bounds}\label{sec:bounds}
-
+\subsection{Accounting of the bounds}\label{sec:bounds}
 The proof bounds every constant that we have computed exactly, and it bounds them generously; the
 conclusion is not affected, but the size conditions on the parameters are. We take the hook number of
 the auxiliary forms as the test case, and follow its bound to the size conditions of the proof.
 
-\subsection*{The diagram $\mu^-_j$}
+\subsubsection*{The diagram $\mu^-_j$}
 In the comparison operator of the $j$-th lift, the forms on the auxiliary space $V^\circ$ carry the
 weight of a diagram $\mu^-_j$: at each infinite place $\tau$ the archimedean weight of the $j$-th descent
 pair (the lift from $U(W_j)$, $W_j$ definite of rank $r$, to $U(V_j)$, $V_j=I_{r+t}$) is a pair of diagrams
@@ -660,7 +705,7 @@ $\mathrm{hk}(\mu^-_j)=H(\lambda)^f$ is a pure power of one local hook product
 \]
 a ratio of Barnes-type products.
 
-\subsection*{The bound of the proof, and sharper ones}
+\subsubsection*{The bound of the proof, and sharper ones}
 The proof bounds $\mathrm{hk}(\mu^-_j)$ by $e^{x^{999}}$ (\crh{New\.Rows\.hookNumberMinus\_le}) in two crude steps.
 First, $\mu^-$ has at most $t$ rows and at most $\Delta=g$ columns of each height, so over the $f=|\Phi|$
 infinite places it has at most
@@ -694,7 +739,7 @@ v!\bigr)$, of order $f\frac\Delta2q^2\log(q\Delta)\approx x^{52}$ up to logarith
 rank, carry the size.
 \end{itemize}
 
-\subsection*{The exponent $999$}
+\subsubsection*{The exponent $999$}
 The last step of the proof bounds every fixed polynomial in the parameters by $x^{999}$ at once
 (\crh{New\.Data\.le\_of\_hasLogBound}), so these gains show only once that exponent is made explicit, estimate by
 estimate. The exponent is used three times, with the sizes $f\approx x^{11}$, $r,t\approx x^5$,
@@ -724,27 +769,13 @@ exponent $4000$, which are compared with the denominator budget and not with $x_
 proof does not change; what changes is the range of parameters in which it runs, and our understanding
 of which of its estimates are tight.
 
-\section{What remains}\label{sec:remains}
-
-\subsection*{To be computed rather than bounded}
+\subsection{What remains}\label{sec:remains}
 The determinants $\det R_j$ of the series of Rallis' formula, which should factor through the Hecke
 eigenvalues on the target forms into local factors, starting from the multiplicativity of the Rallis
 series over the places (\crh{New\.SiegelWeil\.rallisSeries\_union}); the comparison determinant, which the proof bounds by
 counts of classes and denominators; the lower order terms, for data that do not remove them; a proof of
 Conjecture~\ref{conj:local}; the other uses of the hierarchy of scales; and, in the formalization,
-explicit Haar measures, without which the constants of the constant term are not numbers.
-
-\subsection*{What remains asymmetric}
-The frame is now the same at every place: one Gram determinant, a local bound at each place at its local
-twist, and one product formula. The local combinatorics is parallel too: at the infinite places the hook
-numbers, moments of Tate's Gaussian, at the chosen finite places the Schur classes, each with a
-Jacobi--Trudi and a Giambelli expression, and in Tate's normalisation the local factors are values of
-local zeta integrals at both kinds of places. The local computations of the proof are not yet parallel.
-At the archimedean places the bounds are exact formulas (Rallis' inner product formula, hook products);
-at the finite places they are inequalities (integrality, divisibility of derivatives, the prime sums).
-The label characters of the proof are tied to the hooks only through their specialisations; that $s_\nu$
-is the unipotent character attached to $\nu$ and that $\Xi_c$ is a product of power sums (Green's
-theorem), and the full change of basis between power sums and Schur classes, are not formalized.
+explicit Haar measures, without which the constants of the constant term are not numbers. What remains asymmetric between the places is listed in Appendix~\ref{app:status}.
 
 \appendix
 \section{Normalisations in the formalization}\label{app:places}
@@ -1036,107 +1067,79 @@ $\psi_n(p_n)=1/(1-q^n)$,
 =\pm\prod_{P\mid c}\ \sum_{a+b+1=\deg P}(-1)^b\,\psi\bigl(s_{(a\mid b)}\bigr).
 \]
 
-\section{Recursion and the conventions of the libraries}\label{app:recursion}
+\section{Further pieces of the skeleton}\label{app:skeleton}
 
-\subsection*{Two recursions on partitions}
-Most arguments about a partition $\lambda$ are recursions, and two kinds are natural. The first strips
-a row (or a column): Jacobi--Trudi determinants, the row-length encoding of Young diagrams, the
-branching $U(N-1)\subset U(N)$, and the proof of Theorem~\ref{thm:main} in the formalization
-(\hrh{HookRH\.Fock\.fischer\_hwv\_eq\_hookProd}), by structural recursion on the number of rows and then on the
-number of full columns. The second strips the outer hook $(a_1\mid b_1)$ and recurses on the diagram
-inside it, decreasing the Durfee rank by one: Frobenius coordinates, the Giambelli formula, the Durfee
-decomposition $H(\lambda)=\prod_{i,c<d}(s_i+t_c+1)\,H(\mu)H(\rho)$ (\hrh{HookRH\.hookProd\_eq\_durfee}), and the
-bounds of Section~\ref{sec:bounds} by the Durfee rank and the first arm and leg
-(\hrh{HookRH\.hookProd\_le\_durfee}). The two differ in what they preserve. Transposition $\lambda\mapsto\lambda'$
-exchanges a recursion on rows with a recursion on columns, so a statement proved by rows must be
-proved again, or transported, for columns; it fixes the Durfee rank and only exchanges arms and legs, so
-a statement proved by peeling hooks is symmetric by construction. The hard wall of the introduction is
-the trace of a recursion on rows (at most $N$ of them); the $k\times k$ Giambelli determinant of the
-$2k$-th moment, and the determinants of the size of the Frobenius rank for the lower order terms
-\cite{DeL}, are the trace of a recursion on hooks. Durfee recursion also changes the cost: a Giambelli
-determinant has size $d\le\sqrt{|\lambda|}$, against $\ell(\lambda)$ for Jacobi--Trudi.
+\subsection*{The upper bound}
+The upper bound has the same form. The target forms of the proof are normalised by the rational number
+$c_B=\prod_l l^{-g_l}$, with $g_l$ the divisibility at $l$ guaranteed for the lifts. This adds $2\log
+c_B$ to the logarithmic size at every archimedean place and removes $g_l$ at $l$, where
+$|c_B|_l=l^{g_l}$; by the product formula $\log c_B+\sum_l g_l\log l=0$, so the normalisation moves
+budget between the places and does not change the total. The family of target forms used in the main
+inequality then has local bounds at every place, with archimedean budget
+$c=n(\mathrm{main}-m\,\mathrm{rem}+fa\log^4 b)$ and finite budget $d=2\,d_T\cdot\mathrm{indexBudget}$, and
+the lower bound bounds the same $c+d$ from below by $d_T(\mathrm{main}-3fa\log^4 b)$. The main
+inequality is a two-sided bound for the local budget of one Gram determinant; the main amount cancels
+between the two sides.
 
-\subsection*{\texttt{termination\_by}}
-In Lean the two recursions are of different kinds. Stripping the first row of a list of rows is
-structural recursion, which the kernel evaluates. Peeling the outer hook produces the list of the
-remaining rows shortened by one, which is not a sublist, so the definition needs a measure that
-decreases, given by \lean{termination\_by}, and is compiled to well-founded recursion
-(\hrh{HookRH\slash{}Recursion.lean}; Lean):
-\begin{verbatim}
-def frobenius : List Nat -> List (Nat x Nat)
-  | [] => []
-  | a :: rest =>
-    if a = 0 then [] else
-      let leg := (rest.filter (. > 0)).length
-      let inner := (rest.map (. - 1)).filter (. > 0)
-      (a - 1, leg) :: frobenius inner
-termination_by l => l.length
-\end{verbatim}
-For $\lambda=(4,3,3,1)$ it returns the coordinates $(3,1,0\mid3,1,0)$. The measure could equally be the
-number of boxes or the Durfee rank itself; the length of the list is the one for which the proof of
-decrease is shortest. The choice has consequences. Definitions by well-founded recursion are
-irreducible for the kernel: the number of boxes computed by rows, $11$, is checked by \lean{decide}, the
-same number computed from the Frobenius coordinates is not, and has to be obtained from the equation
-lemmas (\lean{simp}) or by the compiler (\lean{native\_decide}, which trusts the compiled code). Proofs
-about it go through functional induction on the measure rather than through the inductive type.
+\subsection*{The direction amount as a sum over the places of $\mathbb Q$}
+What remains of the cost of one lift is a ratio of Hecke values, whose height is governed by the
+direction amount $\sum_\sigma\bigl(s_\infty(\kappa_\sigma)-s_{\mathrm{fin}}(\kappa_\sigma,\sigma)\bigr)$: the
+size of derivatives of order $\kappa_\sigma$ against their guaranteed divisibility. It is a sum of local
+terms over the places of $\mathbb Q$,
+\[
+\delta_\infty=\sum_\tau s_\infty(\kappa_\tau),\qquad
+\delta_p=-2\log p\;F(p),\qquad F(p)=\sum_\sigma s_p(\kappa_\sigma,\sigma),
+\]
+with $\delta_p=0$ for $p\ge x_1$. The archimedean term enters through the size of the squared norm of an
+untwisted lift; the term at $p$ through the valuations at $\iota\mid p$ of pairings with test forms, each
+of which loses at most $e^{\delta_p/2}=p^{-F(p)}$. The height of the inverse ratio of Hecke values is then
+at most $6B-\sum_v\delta_v$, with $B$ the denominator budget, as a ledger over the places of $\mathbb Q$.
 
-The same separation appears in the core library. \core{Nat\.gcd} is defined by Euclid's algorithm with
-\lean{termination\_by m}, as ``the logical model'', and is overridden by an arbitrary-precision
-implementation both in the kernel and in the compiler (\lean{@[extern "lean\_nat\_gcd"]}). Other
-algorithms (binary gcd, subtractive Euclid) are equally valid mathematically; one was chosen as the
-definition, the others become theorems, and the efficient one is not a definition at all.
+At the archimedean place the size of a derivative of order $j$ is $s_\infty(j)=\log j!+j\log(M/\Omega)$,
+and $j!$ is the hook number of the one-row diagram $(j)$: the squared norm of a lift from $U(1)$ has hook
+number $\prod_\tau(\text{row length at }\tau)!$, the one-row case of Theorem~\ref{thm:main} (Lean). In
+Tate's normalisation $j!=(2\pi)^j\zeta_{\mathbb C}(j+1)$, the factor $(2\pi)^j$ moves into the scale, and,
+splitting the weights into their mean and a centred part, $\kappa_\tau=\bar\kappa+\tilde\kappa_\tau$ with
+$\sum_\tau\tilde\kappa_\tau=0$,
+\[
+\delta_\infty=f\bigl(\log\zeta_{\mathbb C}(\bar\kappa+1)+\bar\kappa\log(2\pi M/\Omega)\bigr)
++\sum_\tau\log\frac{\zeta_{\mathbb C}(\bar\kappa+1+\tilde\kappa_\tau)}{\zeta_{\mathbb C}(\bar\kappa+1)} :
+\]
+a term for the mean weight, the same at every place, plus the logarithm of the one-row ($q=1$) relative
+moment of Appendix~\ref{app:relative}, which carries all the dependence on the place, and in which the factors
+$2\pi$ cancel. The chain of local terms ends, at the archimedean place, in the hook numbers of Section~\ref{sec:arch}, read as values of Tate's local zeta integral.
 
-\subsection*{Conventions chosen by the libraries}
-The same partition can be encoded by its rows or by its columns, and a library has to choose. Mathlib
-chooses the rows. Its Young diagrams are drawn in English notation, their canonical encoding is the
-list of row lengths (\ml{YoungDiagram\.equivListRowLens}), and its semistandard tableaux are weakly
-increasing along the rows and strictly increasing down the columns
-(\ml{SemistandardYoungTableau}); transposition is a separate order isomorphism
-(\ml{YoungDiagram\.transposeOrderIso}). The GRH formalization chooses the opposite. Its diagrams are
-encoded by the number of columns of each height (\crh{New\.DescentPair\.colsMinus}, $\kappa_\tau(h)$), its highest-weight
-vectors are products of leading minors, one per column, and the basis tensors it counts are column
-fillings, strictly increasing along the columns with no condition along the rows
-(\crh{New\.ColumnFilling}); Hook-RH translates between the two by $\lambda_i=\sum_{i<h<N}\kappa(h)$
-(\hrh{HookRH\.rowLen}). This is natural for the representation theory (a column of height $h$ is
-$\Lambda^h$ of the standard representation, a minor), and it is why the proof's bound on column
-fillings is $(t+1)^L$ rather than a dimension of a representation. At the finite places Tate's
-normalisation exchanges $h_n$ and $e_n$ and so transposes the diagrams (Section~\ref{sec:finite}):
-a convention of normalisation becomes a convention of encoding.
+\section{Status of the quantities}\label{app:status}
+The table lists the quantities of this part of the proof, how the proof uses them, and what is known
+exactly.
 
-The Robinson--Schensted--Knuth correspondence is the standard example of an algorithm with several
-equally valid forms. Its insertion can bump along rows or along columns, its tableaux can be drawn in
-English or French notation, and its dual form (for $0$--$1$ matrices) exchanges the roles of rows and
-columns \cite{Fu}. Symmetries such as the exchange of the two tableaux under inversion, or the effect of
-transposition, are then theorems about the chosen form rather than features of the definition. RSK is
-not formalized in Mathlib, in the GRH formalization or in TauCeti at the versions used here; whichever
-form is chosen first will fix which of these symmetries come for free.
+\medskip
+\noindent{\small\begin{tabular}{@{}P{0.22\textwidth}P{0.18\textwidth}P{0.36\textwidth}P{0.16\textwidth}@{}}
+\hline
+quantity & use in the proof & exact form here & status\\\hline
+hook number $\mathrm{hk}(\kappa,N)$ & $\mathrm{hk}>0$, $\mathrm{hk}\le e^{x^{999}}$ & $\prod_\tau H(\lambda_\tau)$; for $\mu^-_j$ a pure power, a Barnes-type ratio, and a Giambelli form of the type of \cite{DeL}; $\mathrm{hk}\le e^{x^{54}}$ & Lean; the Giambelli form in exact arithmetic\\
+degree of the label characters $\Xi_c$ & lower bound & $\Xi_c(1)q^{r(r-1)/2}|T_c|=|G|$; $\psi^T(\Xi_c)=\prod_{P\mid c}(1-q^{-\deg P})^{-1}$ & Lean\\
+ratio $Z(\vartheta)/Z(1)$ of chain determinants & bound for its height & $L$-value ratios, local Euler factors, Rallis determinants; $e=-2rtm$, no norm power left & Lean; $\det R_j$ not yet factored\\
+the exponent $999$ & three size conditions & $54$ (hook numbers, column fillings), $49$ (twist errors) & Lean\\
+comparison determinant $\det(\mathrm{pr}\,U_1)$ & bound $e^{3dA}$ & --- & open\\
+constant term of a theta integral & a constant $C>0$ & archimedean part $\zeta_{\mathbb C}$ in Tate's normalisation & archimedean part Lean; rest open\\
+lower order terms & removed by the choice of data & located & open\\
+Fock moments at a finite place & not used & Conjecture~\ref{conj:local} & exact arithmetic, Monte Carlo\\
+\hline
+\end{tabular}}
+\medskip
 
-\subsection*{Trade-offs, and discovery}
-From a computational standpoint the trade-offs are concrete. Structural recursion on rows evaluates in
-the kernel, has the simplest induction principle, and matches the list encoding; recursion on hooks
-needs a measure, does not reduce by \lean{decide}, and its induction principle is generated rather
-than primitive, but it gives statements that are symmetric under transposition and determinants of size
-the Durfee rank. The same pattern holds beyond partitions: Mathlib's unit lattice drops a place
-(Section~\ref{sec:norm}), its Haar measures are normalised by an arbitrary compact set, its heights are
-suprema over conjugates; in each case a simple definition breaks a symmetry that is then recovered
-through theorems.
-
-It is uncertain how these choices bias discovery, now that much of the search for proofs is done with
-language models trained on the libraries. A model that has learned Mathlib will tend to recurse on rows,
-to drop a place, and to carry unnormalised constants, because that is where the lemmas are; proofs that
-need the other recursion or the symmetric normalisation are longer to find, and may not be looked for.
-Our own formalization followed the library: the Fock hook identity was proved by rows, and the Durfee
-decomposition, the Giambelli form and the Durfee bounds came afterwards, when the question of symmetry
-was asked. One valid goal is therefore to re-engineer the algorithms that combine analytic and
-arithmetic arguments in the light of normalisations that treat all places alike: Tate's self-dual local
-measures and product one; Arakelov's view of the archimedean places as fibres of an arithmetic
-surface, in which a height such as the budget of \tc{TauCeti\.PrimePadicIso\.HeightLe} is an arithmetic degree \cite{Ar}; and
-the condensed framework of Clausen and Scholze, which treats archimedean and non-archimedean analysis
-in one language \cite{CS}. Whether a recursion that respects these symmetries is also the one that
-computes best, or that a model finds first, is an open question, and the examples above suggest that
-the answer depends as much on the mathematics as on the Lean libraries, which follow historical
-preferences of mathematicians operating under Math 1.0, i.e.\ under incentive structures towards
-extreme specialization, that are very fast evolving.
+\subsection*{What remains asymmetric}
+The frame is now the same at every place: one Gram determinant, a local bound at each place at its local
+twist, and one product formula. The local combinatorics is parallel too: at the infinite places the hook
+numbers, moments of Tate's Gaussian, at the chosen finite places the Schur classes, each with a
+Jacobi--Trudi and a Giambelli expression, and in Tate's normalisation the local factors are values of
+local zeta integrals at both kinds of places. The local computations of the proof are not yet parallel.
+At the archimedean places the bounds are exact formulas (Rallis' inner product formula, hook products);
+at the finite places they are inequalities (integrality, divisibility of derivatives, the prime sums).
+The label characters of the proof are tied to the hooks only through their specialisations; that $s_\nu$
+is the unipotent character attached to $\nu$ and that $\Xi_c$ is a product of power sums (Green's
+theorem), and the full change of basis between power sums and Schur classes, are not formalized.
 
 \section*{Formalization}
 
@@ -1144,7 +1147,7 @@ A (currently partial) formalization of the results of this note is available at
 \url{https://github.com/DataDotFoundation/Hook-RH/}; its declarations are cited as
 \hrh{$\langle$name$\rangle$}, and the version of this paper should be read against the Hook-RH commit
 that builds it. The references \crh{$\langle$name$\rangle$} are to commit \texttt{1bdf7c87\allowbreak d73f19f6\allowbreak bea0143f\allowbreak 94fce770\allowbreak 1e342d29} of
-\nolinkurl{leanprover-community/riemann-hypothesis}. The table of Section~\ref{sec:intro} records, for each
+\nolinkurl{leanprover-community/riemann-hypothesis}. The table of Appendix~\ref{app:status} records, for each
 quantity of this part of the proof, what is formalized, what is checked in exact arithmetic, and what is
 open.
 
