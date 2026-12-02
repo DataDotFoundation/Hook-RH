@@ -28,6 +28,12 @@ The **hook classes** `s_{(a|b)} = s_{(a+1, 1^b)}` (`hookChar`) specialise to the
 (`specialize_det_giambelli_mul`), from the `q`-Giambelli identity `HookRH.qHookProd_mul_det_qGiambelli`:
 the finite-place counterpart, in the Hall algebra, of the Giambelli form of the hook numbers at the
 infinite places (`HookRH.hookProd_mul_det_giambelli`).
+
+With `|ν| = ∑ s_i + ∑ (t_j + 1)` (`sum_eq_frobenius`) and
+`n(ν) = ∑_j t_j(t_j+1)/2 + ∑_{i<j} (s_j + t_j + 1)` (`sum_mul_eq_frobenius`), both from the
+double counting of the boxes below the Durfee square (`sum_leg_rows`), this is the **specialised
+Giambelli identity** `ψ_{|ν|}(det [s_{(s_i | t_j)}]) = ψ_{|ν|}(s_ν)` (`specialize_det_giambelli_eq`).
+The identity `det [s_{(s_i | t_j)}] = s_ν` itself, in the Hall algebra, is not proved here.
 -/
 
 open Finset Matrix New New.Hall
@@ -330,5 +336,140 @@ theorem specialize_det_giambelli_mul {d e : ℕ} {ν : Fin (d + e) → ℕ} (hν
   have hG := qHookProd_mul_det_qGiambelli q card_ne_zero' card_pow_ne_one hν hD
   rw [← hG]
   ring
+
+/-! ## The specialised Giambelli identity -/
+
+section Frobenius
+
+variable {d e : ℕ} {ν : Fin (d + e) → ℕ}
+
+/-- **Double counting of the leg region.** `∑_{r<e} w(d+r) ν_{d+r} = ∑_{c<d} ∑_{d ≤ m < ν'_c} w(m)`:
+the boxes below the Durfee square, counted by rows and by columns. -/
+theorem sum_leg_rows (w : ℕ → ℕ) (hν : Antitone ν) (hD : IsDurfee ν) :
+    ∑ r : Fin e, w (d + r) * ν (Fin.natAdd d r) = ∑ c : Fin d, ∑ m ∈ Ico d (tr ν c), w m := by
+  have h_row (r : Fin e) : w (d + r) * ν (Fin.natAdd d r) =
+      ∑ c : Fin d, if d + (r : ℕ) < tr ν c then w (d + r) else 0 := by
+    rw [← sum_filter, sum_const, smul_eq_mul, mul_comm]
+    congr 1
+    rw [← card_filter_fin_lt (le_d_of_isDurfee hν hD r)]
+    congr 1
+    ext c
+    simp only [mem_filter, mem_univ, true_and]
+    have := lt_iff_lt_tr hν (Fin.natAdd d r) c
+    simp only [Fin.val_natAdd] at this
+    exact this
+  rw [sum_congr rfl fun r _ => h_row r, sum_comm]
+  refine sum_congr rfl fun c _ => ?_
+  have hM1 := le_tr_of_isDurfee hν hD c
+  have hM2 : tr ν c ≤ d + e := tr_le ν c
+  rw [Fin.sum_univ_eq_sum_range (fun r => if d + r < tr ν c then w (d + r) else 0), ← sum_filter,
+    sum_Ico_eq_sum_range]
+  congr 1
+  ext r
+  simp only [mem_filter, mem_range]
+  omega
+
+/-- `∑_{j<d} (2j + 1) = d²`. -/
+theorem sum_two_mul_add_one (d : ℕ) : ∑ j : Fin d, (2 * (j : ℕ) + 1) = d * d := by
+  rw [Fin.sum_univ_eq_sum_range (fun j => 2 * j + 1)]
+  induction d with
+  | zero => simp
+  | succ d ih => rw [sum_range_succ, ih]; ring
+
+/-- **The size in Frobenius coordinates.** `|ν| = ∑_i s_i + ∑_j (t_j + 1)`. -/
+theorem sum_eq_frobenius (hν : Antitone ν) (hD : IsDurfee ν) :
+    ∑ i, ν i = ∑ i, ell (armDiagram ν) i + ∑ j, (ell (legDiagram ν) j + 1) := by
+  have h_leg := sum_leg_rows (fun _ => 1) hν hD
+  simp only [one_mul, sum_const, Nat.card_Ico, smul_eq_mul, mul_one] at h_leg
+  rw [Fin.sum_univ_add, h_leg]
+  refine Nat.add_right_cancel (m := d * d) ?_
+  have h_pt (j : Fin d) : ν (Fin.castAdd e j) + (tr ν j - d) + d =
+      ell (armDiagram ν) j + (ell (legDiagram ν) j + 1) + (2 * (j : ℕ) + 1) := by
+    have := le_of_isDurfee hν hD j
+    have := le_tr_of_isDurfee hν hD j
+    have := j.isLt
+    rw [ell_armDiagram hν hD, ell_legDiagram hν hD]
+    omega
+  have h_sum := sum_congr rfl fun j (_ : j ∈ (univ : Finset (Fin d))) => h_pt j
+  have h2 := sum_two_mul_add_one d
+  simp only [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h_sum h2 ⊢
+  omega
+
+/-- `∑_i ∑_{j>i} f(j) = ∑_j j f(j)`. -/
+theorem sum_Ioi_eq_sum_mul (f : Fin d → ℕ) :
+    ∑ i : Fin d, ∑ j ∈ Ioi i, f j = ∑ j : Fin d, (j : ℕ) * f j := by
+  rw [show ∑ i : Fin d, ∑ j ∈ Ioi i, f j = ∑ i : Fin d, ∑ j : Fin d, if i < j then f j else 0 by
+    refine sum_congr rfl fun i _ => ?_
+    rw [← sum_filter]; congr 1; ext j; simp]
+  rw [sum_comm]
+  refine sum_congr rfl fun j _ => ?_
+  rw [← sum_filter, sum_const, smul_eq_mul]
+  congr 1
+  rw [← card_filter_fin_lt (d := d) (m := j) j.isLt.le]
+  rfl
+
+/-- `∑_{j<d} (j(j+1) + ∑_{m<j} m) = d ∑_{m<d} m`. -/
+theorem sum_aux_triangle (d : ℕ) :
+    ∑ j : Fin d, ((j : ℕ) * (j + 1) + ∑ m ∈ range j, m) = d * ∑ m ∈ range d, m := by
+  rw [Fin.sum_univ_eq_sum_range (fun j => j * (j + 1) + ∑ m ∈ range j, m)]
+  induction d with
+  | zero => simp
+  | succ d ih => rw [sum_range_succ, ih, sum_range_succ]; ring
+
+/-- One column of the Durfee square: with `V = ν_j`, `M = ν'_j`, `s = V - j - 1`, `t = M - j - 1`,
+`j V + ∑_{d ≤ m < M} m + T(d) = T(t + 1) + j (s + t + 1) + j (j + 1) + T(j)`, `T(n) = ∑_{m<n} m`. -/
+theorem column_identity (j V M d : ℕ) (hV : j < V) (hM : j < M) (hdM : d ≤ M) :
+    j * V + ∑ m ∈ Ico d M, m + ∑ m ∈ range d, m =
+      ∑ m ∈ range (1 + (M - j - 1)), m + j * ((V - j - 1) + (M - j - 1) + 1) +
+        j * (j + 1) + ∑ m ∈ range j, m := by
+  rw [add_assoc, add_comm (∑ m ∈ Ico d M, m), sum_range_add_sum_Ico _ hdM]
+  obtain ⟨u, rfl⟩ : ∃ u, V = u + j + 1 := ⟨V - j - 1, by omega⟩
+  obtain ⟨b, rfl⟩ : ∃ b, M = b + 1 + j := ⟨M - j - 1, by omega⟩
+  rw [show u + j + 1 - j - 1 = u by omega, show b + 1 + j - j - 1 = b by omega,
+    show 1 + b = b + 1 by omega, sum_range_add, sum_add_distrib, sum_const, card_range, smul_eq_mul]
+  ring
+
+/-- **`n(ν)` in Frobenius coordinates.**
+`∑_i i ν_i = ∑_j t_j (t_j + 1)/2 + ∑_{i<j} (s_j + t_j + 1)`, with `t(t+1)/2 = ∑_{c ≤ t} c`. -/
+theorem sum_mul_eq_frobenius (hν : Antitone ν) (hD : IsDurfee ν) :
+    ∑ i : Fin (d + e), (i : ℕ) * ν i =
+      ∑ j : Fin d, ∑ c : Fin (1 + ell (legDiagram ν) j), (c : ℕ) +
+        ∑ i : Fin d, ∑ j ∈ Ioi i, (ell (armDiagram ν) j + ell (legDiagram ν) j + 1) := by
+  have h_leg := sum_leg_rows (fun m => m) hν hD
+  rw [Fin.sum_univ_add]
+  simp only [Fin.val_castAdd, Fin.val_natAdd]
+  rw [h_leg, sum_Ioi_eq_sum_mul]
+  simp only [Fin.sum_univ_eq_sum_range (fun c => c)]
+  refine Nat.add_right_cancel (m := d * ∑ m ∈ range d, m) ?_
+  have h3 := sum_aux_triangle d
+  have h_pt (j : Fin d) : (j : ℕ) * ν (Fin.castAdd e j) + ∑ m ∈ Ico d (tr ν j), m +
+      ∑ m ∈ range d, m =
+      ∑ m ∈ range (1 + ell (legDiagram ν) j), m +
+        (j : ℕ) * (ell (armDiagram ν) j + ell (legDiagram ν) j + 1) +
+        ((j : ℕ) * (j + 1) + ∑ m ∈ range j, m) := by
+    have h1 := le_of_isDurfee hν hD j
+    have h2 := le_tr_of_isDurfee hν hD j
+    rw [ell_armDiagram hν hD, ell_legDiagram hν hD, ← add_assoc]
+    exact column_identity j _ _ d (by omega) (by omega) h2
+  have h_sum := sum_congr rfl fun j (_ : j ∈ (univ : Finset (Fin d))) => h_pt j
+  simp only [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h_sum h3 ⊢
+  omega
+
+end Frobenius
+
+/-- **The specialised Giambelli identity.** For a diagram `ν` with Frobenius coordinates `(s | t)`,
+the Giambelli determinant of hook classes and the Schur class have the same specialisation:
+`ψ_{|ν|}(det [s_{(s_i | t_j)}]) = ψ_{|ν|}(s_ν)`. -/
+theorem specialize_det_giambelli_eq {d e : ℕ} {ν : Fin (d + e) → ℕ} (hν : Antitone ν)
+    (hD : IsDurfee ν) :
+    specialize (∑ i, ν i) (giambelliMatrix (k := k) ν).det =
+      specialize (∑ i, ν i) (schur (k := k) ν) := by
+  have h1 := specialize_det_giambelli_mul (k := k) hν hD
+  have h2 := specialize_schur_mul_hookProd (k := k) ν hν
+  rw [← sum_eq_frobenius hν hD, prod_pow_eq_pow_sum, ← pow_add, ← sum_mul_eq_frobenius hν hD]
+    at h1
+  have hH : hookProdWith (fun m => 1 - (Nat.card k : ℂ) ^ m) ν ≠ 0 :=
+    right_ne_zero_of_mul (h2 ▸ pow_ne_zero _ card_ne_zero')
+  exact mul_right_cancel₀ hH (h1.trans h2.symm)
 
 end HookRH

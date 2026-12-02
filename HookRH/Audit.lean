@@ -163,3 +163,7 @@ import HookRH.Radial
 #print axioms HookRH.hookProdWith_hookShape
 #print axioms HookRH.specialize_hookChar
 #print axioms HookRH.specialize_det_giambelli_mul
+#print axioms HookRH.sum_leg_rows
+#print axioms HookRH.sum_eq_frobenius
+#print axioms HookRH.sum_mul_eq_frobenius
+#print axioms HookRH.specialize_det_giambelli_eq

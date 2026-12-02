@@ -495,7 +495,12 @@ So for $\nu$ of Durfee rank $d$ with Frobenius coordinates $(s\mid t)$,
 \]
 at the chosen finite places, the Giambelli determinant of class functions has the same shape as the
 Giambelli expression of the hook numbers at the infinite places, with the multiplicative Cauchy
-kernel in place of the additive one.
+kernel in place of the additive one. Since $|\nu|=\sum_i s_i+\sum_j(t_j+1)$ and
+$n(\nu)=\sum_j t_j(t_j+1)/2+\sum_{i<j}(s_j+t_j+1)$ (both by counting the boxes below the Durfee
+square by rows and by columns), the two evaluations agree:
+$\psi_{|\nu|}\bigl(\det[s_{(s_i\mid t_j)}]\bigr)=\psi_{|\nu|}(s_\nu)$, the Giambelli identity after
+specialisation. The identity $\det[s_{(s_i\mid t_j)}]=s_\nu$ in the Hall algebra itself is not
+formalized.
 
 \subsection*{What remains asymmetric}
 The frame is now the same at every place: one Gram determinant, a local bound at each place at its
